@@ -1,0 +1,2500 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DRAM ARCHIVE — 위스키 보관함 &amp; 모임 테이스팅 노트</title>
+  <style>
+    :root {
+      --bg: #12100E;
+      --bg-elev: #171411;
+      --card: #1B1714;
+      --card-2: #241F1B;
+      --input: #14110E;
+      --border: #2E2721;
+      --border-hi: #473B31;
+      --text: #F5EFE6;
+      --text-2: #D8CEC1;
+      --muted: #A3988C;
+      --accent: #D4A359;
+      --accent-hi: #E6BC78;
+      --accent-dim: rgba(212, 163, 89, 0.14);
+      --v-seon: #D4A359;
+      --v-jae: #4F9A7A;
+      --v-tae: #5A88C9;
+      --v-club: #D9779B;
+      --ok: #34D399;
+      --ok-bg: rgba(52, 211, 153, 0.12);
+      --warn: #F59E0B;
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --danger: #E06C65;
+      --danger-bg: rgba(224, 108, 101, 0.14);
+      --r-sm: 8px;
+      --r-md: 12px;
+      --r-lg: 16px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: radial-gradient(circle at 18% 0%, #1F1914 0%, var(--bg) 52%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .serif { font-family: Georgia, "Times New Roman", "Noto Serif KR", serif; letter-spacing: 0.02em; }
+    .hidden { display: none !important; }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(18, 16, 14, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, rgba(212,163,89,0.28), rgba(212,163,89,0.06));
+      border: 1px solid rgba(212,163,89,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-hi);
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 1.05rem; font-weight: 700; color: var(--accent-hi); line-height: 1.1; }
+    .brand-sub { font-size: 0.7rem; color: var(--muted); }
+
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .nav-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-2);
+      padding: 8px 12px;
+      border-radius: var(--r-sm);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .nav-btn:hover { background: var(--card-2); color: var(--text); }
+    .nav-btn.is-active {
+      background: var(--accent-dim);
+      border-color: rgba(212,163,89,0.55);
+      color: var(--accent-hi);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 18px;
+      padding: 0 6px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: var(--card-2);
+      color: var(--text-2);
+      border: 1px solid var(--border);
+    }
+    .nav-btn.is-active .pill { background: var(--accent); color: #12100E; border-color: var(--accent); }
+
+    /* Layout */
+    .container { max-width: 1180px; margin: 0 auto; padding: 20px 16px 64px; }
+    .page-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .page-title { font-size: 1.42rem; color: var(--text); font-weight: 700; }
+    .page-desc { font-size: 0.83rem; color: var(--muted); margin-top: 3px; }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 18px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+    }
+    .card + .card { margin-top: 16px; }
+    .card-soft {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 13px;
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: var(--r-sm);
+      padding: 9px 14px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s, background 0.15s, border-color 0.15s, opacity 0.15s;
+      white-space: nowrap;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
+    .btn-xs { padding: 4px 8px; font-size: 0.72rem; }
+    .btn-primary {
+      background: linear-gradient(135deg, #D4A359, #B98338);
+      color: #12100E;
+      border-color: #E6BC78;
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border-color: var(--border-hi);
+    }
+    .btn-secondary:hover { background: #2D2722; }
+    .btn-soft {
+      background: var(--accent-dim);
+      color: var(--accent-hi);
+      border-color: rgba(212,163,89,0.45);
+    }
+    .btn-soft:hover { background: rgba(212,163,89,0.22); }
+    .btn-danger-out {
+      background: transparent;
+      color: #F2A09B;
+      border-color: rgba(224,108,101,0.45);
+    }
+    .btn-danger-out:hover { background: var(--danger-bg); }
+    .btn-danger { background: var(--danger); color: #12100E; border-color: var(--danger); }
+
+    /* Forms */
+    .label {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+    .input, .select, .textarea {
+      width: 100%;
+      background: var(--input);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      color: var(--text);
+      padding: 9px 11px;
+      font-size: 0.85rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--accent); }
+    .textarea { resize: vertical; min-height: 92px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+
+    /* Dots & Badges */
+    .v-dot { width: 8px; height: 8px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
+    .v-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .v-seon { color: #F2CC8F; background: rgba(212,163,89,0.14); border-color: rgba(212,163,89,0.45); }
+    .v-jae { color: #8DE0C2; background: rgba(79,154,122,0.16); border-color: rgba(79,154,122,0.45); }
+    .v-tae { color: #A2C4F5; background: rgba(90,136,201,0.16); border-color: rgba(90,136,201,0.45); }
+    .v-club { color: #F4A9C4; background: rgba(217,119,155,0.16); border-color: rgba(217,119,155,0.45); }
+
+    .st-btn {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border-hi);
+      background: var(--card-2);
+      color: var(--text);
+    }
+    .st-sealed { color: #FDE68A; background: rgba(245,158,11,0.14); border-color: rgba(245,158,11,0.45); }
+    .st-open { color: #6EE7B7; background: rgba(16,185,129,0.14); border-color: rgba(16,185,129,0.45); }
+    .st-kill { color: #D4C8B8; background: rgba(163,152,140,0.14); border-color: rgba(163,152,140,0.4); }
+
+    .sub-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .sub-tab {
+      appearance: none;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sub-tab:hover { border-color: var(--border-hi); color: var(--text); }
+    .sub-tab.is-active {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+      color: var(--accent-hi);
+    }
+
+    /* Banners */
+    .banner {
+      padding: 10px 13px;
+      border-radius: var(--r-sm);
+      font-size: 0.8rem;
+      border: 1px solid var(--border);
+      background: var(--input);
+      color: var(--text-2);
+      margin-top: 10px;
+    }
+    .banner-ok { background: var(--ok-bg); border-color: rgba(52,211,153,0.4); color: #A7F3D0; }
+    .banner-warn { background: var(--warn-bg); border-color: rgba(245,158,11,0.45); color: #FDE68A; }
+    .banner-err { background: var(--danger-bg); border-color: rgba(224,108,101,0.45); color: #F6B8B3; }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat-box {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 11px 12px;
+    }
+    .stat-lbl { font-size: 0.72rem; color: var(--muted); }
+    .stat-val { font-size: 1.12rem; font-weight: 700; color: var(--text); margin-top: 2px; }
+    .stat-val.gold { color: var(--accent-hi); }
+
+    /* Photo Drop */
+    .photo-box {
+      border: 1px dashed var(--border-hi);
+      border-radius: var(--r-md);
+      padding: 12px;
+      background: rgba(20,17,14,0.7);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .photo-box.is-drag { border-color: var(--accent); background: rgba(212,163,89,0.08); }
+    .thumb-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    .thumb-item {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      border-radius: var(--r-sm);
+      overflow: hidden;
+      border: 1px solid var(--border-hi);
+      background: #0e0c0a;
+    }
+    .thumb-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb-del {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(18,16,14,0.86);
+      color: #F6B8B3;
+      cursor: pointer;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--r-md); }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      font-size: 0.8rem;
+      vertical-align: middle;
+    }
+    th { background: var(--bg-elev); color: var(--muted); font-weight: 600; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+
+    /* Cellar & Meeting Grids */
+    .cellar-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+    .bottle-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .bottle-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .bottle-name { font-size: 0.96rem; font-weight: 700; color: var(--text); }
+    .bottle-meta { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .qty-ctrl {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-hi);
+      border-radius: var(--r-sm);
+      overflow: hidden;
+      background: var(--input);
+    }
+    .qty-ctrl button {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      width: 26px;
+      height: 24px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .qty-ctrl button:hover { background: var(--card-2); }
+    .qty-ctrl span { padding: 0 8px; font-size: 0.8rem; font-weight: 700; }
+
+    .result-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; align-items: start; }
+    .spec-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+    .spec-cell { background: var(--input); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 8px 10px; }
+    .spec-k { font-size: 0.69rem; color: var(--muted); }
+    .spec-v { font-size: 0.84rem; font-weight: 700; color: var(--text); margin-top: 2px; }
+    .note-box { background: var(--input); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 10px 12px; margin-bottom: 8px; }
+    .note-k { font-size: 0.72rem; color: var(--accent-hi); font-weight: 700; margin-bottom: 2px; }
+
+    .meeting-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .best-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(212,163,89,0.18);
+      border: 1px solid rgba(212,163,89,0.55);
+      color: var(--accent-hi);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .slider-row { display: grid; grid-template-columns: 60px 1fr 26px; align-items: center; gap: 8px; font-size: 0.76rem; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+    /* Modals — strictly non-blocking when closed */
+    .modal-bg {
+      display: none;
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+      overflow-y: auto;
+    }
+    .modal-bg.is-open { display: flex; pointer-events: auto; }
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      border: 1px solid var(--border-hi);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-box.lg { max-width: 920px; }
+    .modal-h {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-elev);
+    }
+    .modal-b { padding: 16px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+    .modal-f {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      background: var(--bg-elev);
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast {
+      background: #241F1B;
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: var(--r-sm);
+      font-size: 0.82rem;
+      box-shadow: var(--shadow);
+      max-width: 320px;
+    }
+    .toast.is-err { border-color: var(--danger); color: #F9C6C2; }
+
+    @media (max-width: 960px) {
+      .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .cellar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .result-grid, .meeting-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cellar-grid { grid-template-columns: 1fr; }
+      .spec-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .header-inner { padding: 10px 12px; }
+      .nav-btn { padding: 7px 9px; font-size: 0.77rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <button type="button" class="brand" data-action="nav" data-page="search">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M7 4h10l-1.5 9a4.5 4.5 0 0 1-7 0L7 4z"/>
+            <path d="M12 13v7"/>
+            <path d="M8 20h8"/>
+            <path d="M6.5 9h11" stroke-opacity="0.6"/>
+          </svg>
+        </span>
+        <span>
+          <div class="brand-title serif">DRAM ARCHIVE</div>
+          <div class="brand-sub">위스키 시세 · 4인 보관함 · 모임 테이스팅 노트</div>
+        </span>
+      </button>
+
+      <nav class="nav-tabs" aria-label="주요 메뉴">
+        <button type="button" class="nav-btn is-active" data-action="nav" data-page="search">위스키 검색</button>
+        <button type="button" class="nav-btn" data-action="nav" data-page="batch">일괄 등록</button>
+        <button type="button" class="nav-btn" data-action="nav" data-page="cellar">
+          보관함 <span id="navCellarCnt" class="pill">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-action="nav" data-page="meeting">
+          위스키모임 테이스팅 노트 <span id="navMeetingCnt" class="pill">0</span>
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" data-action="open-api">
+          <span id="apiDot" class="v-dot" style="background: var(--muted);"></span>
+          <span id="apiBtnText">API 설정</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: 위스키 검색 -->
+    <section id="page-search">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title serif">위스키 검색</h1>
+          <p class="page-desc">보틀 정보나 라벨 사진으로 데일리샷 국내가·해외가·위스키베이스 평점·테이스팅 노트를 조회합니다.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <form id="searchForm" style="display:flex; flex-direction:column; gap:12px;">
+          <div id="singleDropZone" class="photo-box">
+            <div>
+              <strong style="font-size:0.86rem; color:var(--accent-hi);">라벨 사진 업로드 (촬영 · 파일 선택 · 드래그 앤 드롭)</strong>
+              <p style="font-size:0.74rem; color:var(--muted);">API 키가 설정되어 있으면 Gemini Vision으로 라벨 정보를 자동 추출합니다.</p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <input id="singlePhotoInput" type="file" accept="image/*" capture="environment" class="hidden" />
+              <button type="button" class="btn btn-secondary btn-sm" data-action="pick-single-photo">사진 촬영 / 파일 선택</button>
+              <button type="button" id="btnFillFromPhoto" class="btn btn-soft btn-sm hidden" data-action="fill-from-photo">라벨 정보만 채우기</button>
+              <button type="button" id="btnSearchFromPhoto" class="btn btn-primary btn-sm hidden" data-action="search-from-photo">사진으로 바로 검색</button>
+              <button type="button" id="btnClearSinglePhoto" class="btn btn-danger-out btn-sm hidden" data-action="clear-single-photo">사진 제거</button>
+            </div>
+          </div>
+
+          <div id="singlePhotoPreviewWrap" class="hidden" style="display:flex; align-items:center; gap:12px;">
+            <img id="singlePhotoPreview" alt="업로드된 위스키 라벨 미리보기" style="width:76px; height:76px; object-fit:cover; border-radius:8px; border:1px solid var(--border-hi);" />
+            <div id="singlePhotoMeta" style="font-size:0.78rem; color:var(--muted);"></div>
+          </div>
+          <div id="singlePhotoBanner" class="banner hidden"></div>
+
+          <div class="grid-3">
+            <div>
+              <label for="qName" class="label">위스키 이름 *</label>
+              <input id="qName" class="input" placeholder="예: 맥캘란 18년 쉐리 오크" />
+            </div>
+            <div>
+              <label for="qDistillery" class="label">증류소</label>
+              <input id="qDistillery" class="input" placeholder="예: Macallan" />
+            </div>
+            <div>
+              <label for="qAge" class="label">숙성년도</label>
+              <input id="qAge" class="input" placeholder="예: 18년, NAS" />
+            </div>
+          </div>
+          <div class="grid-3">
+            <div>
+              <label for="qDistilled" class="label">숙성시작년도 (Distilled Year)</label>
+              <input id="qDistilled" class="input" placeholder="예: 2005" />
+            </div>
+            <div>
+              <label for="qBottled" class="label">병입년도 (Bottled Year)</label>
+              <input id="qBottled" class="input" placeholder="예: 2023" />
+            </div>
+            <div>
+              <label for="qNotes" class="label">특이사항</label>
+              <input id="qNotes" class="input" placeholder="예: 쉐리 캐스크, CS, 싱글 캐스크" />
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding-top:4px;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:7px;">
+              <span style="font-size:0.75rem; color:var(--muted);">빠른 검색:</span>
+              <button type="button" class="btn btn-secondary btn-xs" data-action="preset" data-preset="macallan18">맥캘란 18년 쉐리</button>
+              <button type="button" class="btn btn-secondary btn-xs" data-action="preset" data-preset="glendronach18">글렌드로낙 18년 알라다이스</button>
+              <button type="button" class="btn btn-secondary btn-xs" data-action="preset" data-preset="ardbeg10">아드벡 10년</button>
+              <button type="button" class="btn btn-secondary btn-xs" data-action="preset" data-preset="yamazaki12">야마자키 12년</button>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn btn-danger-out" data-action="reset-search">초기화</button>
+              <button type="submit" id="btnSearchSubmit" class="btn btn-primary">검색</button>
+            </div>
+          </div>
+        </form>
+        <div id="searchBanner" class="banner hidden"></div>
+      </div>
+
+      <div id="searchResultWrap" class="hidden" style="margin-top:16px;"></div>
+    </section>
+
+    <!-- TAB 2: 일괄 등록 -->
+    <section id="page-batch" class="hidden">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title serif">일괄 등록</h1>
+          <p class="page-desc">텍스트·CSV 목록(API 불필요) 또는 여러 장의 사진(API 필요)으로 검토 후 보관함에 한 번에 저장합니다.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sub-tabs">
+          <button type="button" class="sub-tab is-active" data-action="batch-mode" data-mode="text">Mode A · 텍스트 / CSV (API 불필요)</button>
+          <button type="button" class="sub-tab" data-action="batch-mode" data-mode="photo">Mode B · 사진 일괄 인식 (API 필요)</button>
+        </div>
+
+        <div id="batchTextPanel">
+          <label for="batchTextarea" class="label">위스키 목록 입력 (줄바꿈으로 구분)</label>
+          <textarea id="batchTextarea" class="textarea" rows="5" placeholder="예시:&#10;맥캘란 18 쉐리 | 18년 | 미개봉 | 1병&#10;글렌드로낙 18 개봉 2019 병입&#10;아드벡 10년, NAS, 바틀킬, 1"></textarea>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin-top:10px;">
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn btn-secondary btn-sm" data-action="batch-sample">예시 채우기</button>
+              <button type="button" class="btn btn-danger-out btn-sm" data-action="batch-clear-text">지우기</button>
+            </div>
+            <button type="button" class="btn btn-primary" data-action="batch-parse-text">간단 텍스트·CSV로 바로 분리 (API 불필요)</button>
+          </div>
+        </div>
+
+        <div id="batchPhotoPanel" class="hidden">
+          <div class="photo-box">
+            <div>
+              <strong style="font-size:0.86rem; color:var(--accent-hi);">다중 사진 업로드 (Gemini Vision)</strong>
+              <p style="font-size:0.74rem; color:var(--muted);">API 키가 설정되어 있으면 장식장 단체 사진이나 개별 보틀 사진 여러 장에서 라벨을 추출합니다.</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <input id="batchPhotoInput" type="file" accept="image/*" multiple class="hidden" />
+              <button type="button" class="btn btn-secondary btn-sm" data-action="pick-batch-photos">사진 여러 장 선택</button>
+              <button type="button" id="btnBatchClearPhotos" class="btn btn-danger-out btn-sm hidden" data-action="batch-clear-photos">전체 삭제</button>
+              <button type="button" id="btnBatchAnalyzePhotos" class="btn btn-primary btn-sm" data-action="batch-analyze-photos">AI로 라벨 추출</button>
+            </div>
+          </div>
+          <div id="batchPhotoThumbs" class="thumb-row"></div>
+          <div id="batchPhotoBanner" class="banner hidden"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+          <div>
+            <strong class="serif" style="font-size:1.05rem;">등록 검토 목록 (<span id="batchCount">0</span>건)</strong>
+            <p style="font-size:0.75rem; color:var(--muted);">항목별 보관함·상태·수량을 확인하고 수정한 뒤 일괄 저장하세요.</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+            <button type="button" class="btn btn-secondary btn-sm" data-action="batch-add-row">+ 빈 행 추가</button>
+            <button type="button" class="btn btn-primary" data-action="batch-commit">선택 항목 보관함에 일괄 저장</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:36px;"><input type="checkbox" id="batchCheckAll" checked /></th>
+                <th>위스키 이름</th>
+                <th style="width:128px;">보관함</th>
+                <th style="width:82px;">숙성</th>
+                <th style="width:82px;">증류년도</th>
+                <th style="width:82px;">병입년도</th>
+                <th style="width:98px;">상태</th>
+                <th style="width:68px;">수량</th>
+                <th style="width:58px;">삭제</th>
+              </tr>
+            </thead>
+            <tbody id="batchTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 보관함 -->
+    <section id="page-cellar" class="hidden">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title serif">위스키 보관함</h1>
+          <p class="page-desc">선용보관함 · 재호보관함 · 태환보관함 · 모임바틀을 관리하고 JSON/CSV로 백업할 수 있습니다.</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <button type="button" class="btn btn-secondary btn-sm" data-action="export-json">JSON 백업</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-action="export-csv">CSV 백업</button>
+          <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+          <button type="button" class="btn btn-secondary btn-sm" data-action="trigger-import-json">JSON 복원</button>
+          <button type="button" id="btnCellarResetAll" class="btn btn-danger-out btn-sm" data-action="ask-reset-all" data-scope="cellar">전체 데이터 초기화</button>
+          <span id="cellarResetConfirm" class="hidden" style="display:inline-flex; align-items:center; gap:6px;">
+            <span style="font-size:0.75rem; color:#F6B8B3;">모든 데이터 삭제?</span>
+            <button type="button" class="btn btn-secondary btn-xs" data-action="cancel-reset-all">취소</button>
+            <button type="button" class="btn btn-danger btn-xs" data-action="confirm-reset-all">삭제 확인</button>
+          </span>
+          <button type="button" class="btn btn-primary" data-action="open-cellar-new">+ 직접 위스키 등록</button>
+        </div>
+      </div>
+
+      <div id="cellarVaultTabs" class="sub-tabs"></div>
+      <div id="cellarStats" class="stats-grid"></div>
+
+      <div class="card" style="padding:13px;">
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;">
+          <div style="display:flex; flex-wrap:wrap; gap:8px; flex:1; min-width:220px;">
+            <input id="cellarSearchInput" class="input" style="max-width:260px;" placeholder="보관함 내 이름·증류소 검색..." />
+            <select id="cellarStatusFilter" class="select" style="width:auto; min-width:120px;">
+              <option value="전체">상태: 전체</option>
+              <option value="미개봉">미개봉</option>
+              <option value="개봉">개봉</option>
+              <option value="바틀킬">바틀킬</option>
+            </select>
+          </div>
+          <span id="cellarFilterInfo" style="font-size:0.78rem; color:var(--muted);"></span>
+        </div>
+      </div>
+
+      <div id="cellarGrid" class="cellar-grid" style="margin-top:14px;"></div>
+    </section>
+
+    <!-- TAB 4: 위스키모임 테이스팅 노트 -->
+    <section id="page-meeting" class="hidden">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title serif">위스키모임 테이스팅 노트</h1>
+          <p class="page-desc">보관함에서 여러 병을 골라 선용·재호·태환의 평점과 테이스팅 노트를 비교 기록합니다.</p>
+        </div>
+        <button type="button" class="btn btn-primary" data-action="open-meeting-new">+ 새 모임 노트 작성</button>
+      </div>
+
+      <div id="meetingGrid" class="meeting-grid"></div>
+    </section>
+  </main>
+
+  <!-- MODAL: 보관함 저장 / 수정 / 직접 등록 -->
+  <div id="cellarModalBg" class="modal-bg" data-close-modal="cellarModalBg">
+    <div class="modal-box">
+      <div class="modal-h">
+        <strong id="cellarModalTitle" class="serif" style="font-size:1.05rem;">보관함에 저장</strong>
+        <button type="button" class="btn btn-secondary btn-xs" data-action="close-modal" data-target="cellarModalBg">✕</button>
+      </div>
+      <form id="cellarForm">
+        <div class="modal-b">
+          <div class="grid-2">
+            <div>
+              <label class="label" for="cmName">위스키 이름 *</label>
+              <input id="cmName" class="input" required />
+            </div>
+            <div>
+              <label class="label" for="cmDistillery">증류소</label>
+              <input id="cmDistillery" class="input" />
+            </div>
+          </div>
+          <div class="grid-3">
+            <div>
+              <label class="label" for="cmAge">숙성년도</label>
+              <input id="cmAge" class="input" placeholder="18년 / NAS" />
+            </div>
+            <div>
+              <label class="label" for="cmDistilled">숙성시작년도</label>
+              <input id="cmDistilled" class="input" placeholder="2005" />
+            </div>
+            <div>
+              <label class="label" for="cmBottled">병입년도</label>
+              <input id="cmBottled" class="input" placeholder="2023" />
+            </div>
+          </div>
+          <div class="grid-3">
+            <div>
+              <label class="label" for="cmVault">보관함 선택</label>
+              <select id="cmVault" class="select">
+                <option value="선용보관함">선용보관함</option>
+                <option value="재호보관함">재호보관함</option>
+                <option value="태환보관함">태환보관함</option>
+                <option value="모임바틀">모임바틀</option>
+              </select>
+            </div>
+            <div>
+              <label class="label" for="cmStatus">상태</label>
+              <select id="cmStatus" class="select">
+                <option value="미개봉">미개봉</option>
+                <option value="개봉">개봉</option>
+                <option value="바틀킬">바틀킬</option>
+              </select>
+            </div>
+            <div>
+              <label class="label" for="cmQty">수량 (병)</label>
+              <input id="cmQty" type="number" min="1" value="1" class="input" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="label" for="cmPrice">구매가 / 추정가 (원)</label>
+              <input id="cmPrice" type="number" min="0" step="1000" placeholder="예: 550000" class="input" />
+            </div>
+            <div>
+              <label class="label" for="cmScore">위스키베이스 평점</label>
+              <input id="cmScore" placeholder="예: 89.4" class="input" />
+            </div>
+          </div>
+          <div>
+            <label class="label" for="cmMemo">개인 메모</label>
+            <textarea id="cmMemo" class="textarea" style="min-height:68px;" placeholder="구매처, 오픈일, 테이스팅 소감 등"></textarea>
+          </div>
+        </div>
+        <div class="modal-f">
+          <button type="button" class="btn btn-secondary" data-action="close-modal" data-target="cellarModalBg">취소</button>
+          <button type="submit" class="btn btn-primary">저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: 모임 노트 작성 / 수정 -->
+  <div id="meetingModalBg" class="modal-bg" data-close-modal="meetingModalBg">
+    <div class="modal-box lg">
+      <div class="modal-h">
+        <strong id="meetingModalTitle" class="serif" style="font-size:1.05rem;">새 모임 테이스팅 노트 작성</strong>
+        <button type="button" class="btn btn-secondary btn-xs" data-action="close-modal" data-target="meetingModalBg">✕</button>
+      </div>
+      <div class="modal-b">
+        <div class="grid-3">
+          <div>
+            <label class="label" for="mmTitle">모임 제목 *</label>
+            <input id="mmTitle" class="input" placeholder="예: 2026 연말 쉐리 버티컬" />
+          </div>
+          <div>
+            <label class="label" for="mmDate">날짜</label>
+            <input id="mmDate" type="date" class="input" />
+          </div>
+          <div>
+            <label class="label" for="mmLocation">장소</label>
+            <input id="mmLocation" class="input" placeholder="예: 선용네 홈바" />
+          </div>
+        </div>
+
+        <div class="card-soft">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+            <strong style="font-size:0.86rem; color:var(--accent-hi);">1. 보관함별 위스키 불러오기 (다중 선택)</strong>
+            <span style="font-size:0.75rem; color:var(--muted);">선택됨: <strong id="mmSelectedCount" style="color:var(--accent-hi);">0</strong>병</span>
+          </div>
+          <div id="mmPickerVaultTabs" class="sub-tabs" style="margin-bottom:8px;"></div>
+          <div id="mmPickerList" style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:7px; max-height:160px; overflow-y:auto;"></div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; padding-top:10px; border-top:1px solid var(--border);">
+            <input id="mmCustomBottleName" class="input" style="flex:1; min-width:180px;" placeholder="보관함에 없는 위스키 이름 입력" />
+            <select id="mmCustomBottleProvider" class="select" style="width:auto;">
+              <option value="선용">제공: 선용</option>
+              <option value="재호">제공: 재호</option>
+              <option value="태환">제공: 태환</option>
+              <option value="모임바틀">제공: 모임바틀</option>
+            </select>
+            <button type="button" class="btn btn-soft btn-sm" data-action="mm-add-custom">+ 직접 라인업 추가</button>
+          </div>
+        </div>
+
+        <div class="card-soft">
+          <strong style="font-size:0.86rem; color:var(--accent-hi); display:block; margin-bottom:8px;">2. 보틀별 평점 · 노트 · 플레이버 기록</strong>
+          <div id="mmLineupEditor"></div>
+        </div>
+      </div>
+      <div class="modal-f">
+        <button type="button" class="btn btn-secondary" data-action="close-modal" data-target="meetingModalBg">취소</button>
+        <button type="button" class="btn btn-primary" data-action="save-meeting">모임 노트 저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: 모임 상세 비교 -->
+  <div id="meetingDetailBg" class="modal-bg" data-close-modal="meetingDetailBg">
+    <div class="modal-box lg">
+      <div class="modal-h">
+        <div>
+          <strong id="mdTitle" class="serif" style="font-size:1.05rem;"></strong>
+          <div id="mdSub" style="font-size:0.75rem; color:var(--muted);"></div>
+        </div>
+        <button type="button" class="btn btn-secondary btn-xs" data-action="close-modal" data-target="meetingDetailBg">✕</button>
+      </div>
+      <div id="mdBody" class="modal-b"></div>
+      <div class="modal-f">
+        <button type="button" class="btn btn-secondary" data-action="close-modal" data-target="meetingDetailBg">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: API 설정 -->
+  <div id="apiModalBg" class="modal-bg" data-close-modal="apiModalBg">
+    <div class="modal-box">
+      <div class="modal-h">
+        <strong class="serif" style="font-size:1.05rem;">API 설정 및 진단</strong>
+        <button type="button" class="btn btn-secondary btn-xs" data-action="close-modal" data-target="apiModalBg">✕</button>
+      </div>
+      <div class="modal-b">
+        <div class="card-soft" style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:0.82rem; color:var(--muted);">현재 상태</span>
+          <strong id="apiStateText" style="font-size:0.84rem;">미설정</strong>
+        </div>
+        <div>
+          <label class="label" for="apiKeyInput">Gemini API Key (브라우저 localStorage 저장)</label>
+          <input id="apiKeyInput" type="password" class="input" placeholder="AIza..." autocomplete="off" />
+          <p style="font-size:0.74rem; color:var(--muted); margin-top:5px;">API 키가 없어도 빠른 검색 프리셋, 간단 텍스트·CSV 일괄 등록, 4인 보관함, 모임 노트는 모두 정상 동작합니다.</p>
+        </div>
+        <div id="apiTestBanner" class="banner hidden"></div>
+        <div class="card-soft" style="border-color:rgba(224,108,101,0.45); background:rgba(224,108,101,0.08); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+          <div>
+            <strong style="font-size:0.82rem; color:#F6B8B3;">전체 데이터 초기화</strong>
+            <p style="font-size:0.74rem; color:var(--muted);">보관함, 모임 노트, API 키를 모두 삭제합니다.</p>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <button type="button" id="btnApiResetAll" class="btn btn-danger-out btn-sm" data-action="ask-reset-all" data-scope="api">전체 데이터 초기화</button>
+            <span id="apiResetConfirm" class="hidden" style="display:inline-flex; align-items:center; gap:6px;">
+              <button type="button" class="btn btn-secondary btn-xs" data-action="cancel-reset-all">취소</button>
+              <button type="button" class="btn btn-danger btn-xs" data-action="confirm-reset-all">삭제 확인</button>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-f" style="justify-content:space-between;">
+        <button type="button" class="btn btn-danger-out btn-sm" data-action="clear-api-key">키 삭제</button>
+        <div style="display:flex; gap:8px;">
+          <button type="button" id="btnApiTest" class="btn btn-soft btn-sm" data-action="test-api-key">연결 테스트</button>
+          <button type="button" class="btn btn-primary btn-sm" data-action="save-api-key">저장</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastWrap" class="toast-wrap"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const KEYS = {
+        CELLARS: 'dram_archive_cellars_v4',
+        MEETINGS: 'dram_archive_meetings_v4',
+        API_KEY: 'dram_archive_api_key'
+      };
+      const VAULTS = ['선용보관함', '재호보관함', '태환보관함', '모임바틀'];
+      const VAULT_META = {
+        '선용보관함': { cls: 'v-seon', color: '#D4A359', short: '선용' },
+        '재호보관함': { cls: 'v-jae', color: '#4F9A7A', short: '재호' },
+        '태환보관함': { cls: 'v-tae', color: '#5A88C9', short: '태환' },
+        '모임바틀': { cls: 'v-club', color: '#D9779B', short: '모임바틀' }
+      };
+      const STATUS_CYCLE = ['미개봉', '개봉', '바틀킬'];
+      const FLAVOR_KEYS = [
+        ['sweet', 'Sweet'],
+        ['smoky', 'Smoky'],
+        ['spicy', 'Spicy'],
+        ['fruity', 'Fruity'],
+        ['woody', 'Woody'],
+        ['peat', 'Peat']
+      ];
+
+      const PRESETS = {
+        macallan18: {
+          name: '맥캘란 18년 쉐리 오크',
+          distillery: 'The Macallan',
+          age: '18년',
+          distilledYear: '2005',
+          bottledYear: '2023',
+          notes: '올로로소 쉐리 오크 캐스크',
+          krPrice: '580,000원 ~ 650,000원 (데일리샷 기준)',
+          krPriceNum: 615000,
+          globalPrice: '£310 ~ $395 (약 54~60만원)',
+          wbScore: '88.7',
+          nose: '건포도, 말린 무화과, 오렌지 필, 다크 초콜릿, 정향과 시나몬 스파이스.',
+          palate: '묵직한 올로로소 쉐리, 구운 오크, 토피, 생강, 에스프레소 뉘앙스.',
+          finish: '길고 따뜻한 여운, 말린 과일과 은은한 나무 향신료.',
+          flavor: { sweet: 8, smoky: 2, spicy: 7, fruity: 8, woody: 8, peat: 1 }
+        },
+        glendronach18: {
+          name: '글렌드로낙 18년 알라다이스',
+          distillery: 'GlenDronach',
+          age: '18년',
+          distilledYear: '1995',
+          bottledYear: '2019',
+          notes: '100% 올로로소 쉐리 캐스크, 비냉각여과',
+          krPrice: '340,000원 ~ 420,000원 (데일리샷 기준)',
+          krPriceNum: 380000,
+          globalPrice: '£170 ~ $230 (약 30~35만원)',
+          wbScore: '89.6',
+          nose: '다크 체리, 블랙커런트, 카카오 닙스, 마호가니 가구, 호두.',
+          palate: '진한 쉐리 밤, 블랙페퍼, 가죽, 캐러멜라이즈드 배.',
+          finish: '드라이하면서도 긴 여운, 견과류와 쌉싸름한 다크 초콜릿.',
+          flavor: { sweet: 7, smoky: 2, spicy: 8, fruity: 9, woody: 9, peat: 1 }
+        },
+        ardbeg10: {
+          name: '아드벡 10년',
+          distillery: 'Ardbeg',
+          age: '10년',
+          distilledYear: '2014',
+          bottledYear: '2024',
+          notes: '아일라 피트, 46%, 비냉각여과',
+          krPrice: '89,000원 ~ 105,000원 (데일리샷 기준)',
+          krPriceNum: 95000,
+          globalPrice: '£42 ~ $58 (약 7~8만원)',
+          wbScore: '86.4',
+          nose: '강렬한 피트 연기, 바닷바람, 라임 껍질, 바닐라 아이스크림.',
+          palate: '후추 스파이스, 에스프레소, 타르, 레몬 시트러스와 달콤한 맥아.',
+          finish: '길고 강렬한 스모키 여운, 아몬드와 소금기.',
+          flavor: { sweet: 4, smoky: 10, spicy: 7, fruity: 4, woody: 5, peat: 10 }
+        },
+        yamazaki12: {
+          name: '야마자키 12년',
+          distillery: 'Suntory Yamazaki',
+          age: '12년',
+          distilledYear: '2012',
+          bottledYear: '2024',
+          notes: '미즈나라 오크 숙성 원액 블렌딩',
+          krPrice: '310,000원 ~ 360,000원 (데일리샷 기준)',
+          krPriceNum: 335000,
+          globalPrice: '£165 ~ $220 (약 28~33만원)',
+          wbScore: '86.8',
+          nose: '백도, 파인애플, 꿀, 미즈나라 향나무, 오렌지 블라썸.',
+          palate: '부드러운 코코넛, 크랜베리, 버터, 은은한 생강과 백단향.',
+          finish: '달콤한 시나몬과 깔끔하고 우아한 오크 여운.',
+          flavor: { sweet: 8, smoky: 1, spicy: 5, fruity: 8, woody: 7, peat: 1 }
+        }
+      };
+
+      const state = {
+        page: 'search',
+        cellarVault: '전체 보기',
+        batchMode: 'text',
+        batchRows: [],
+        batchPhotos: [],
+        singlePhoto: null,
+        lastResult: null,
+        editingCellarId: null,
+        deleteConfirmId: null,
+        editingMeetingId: null,
+        meetingDraft: null,
+        pickerVault: '전체'
+      };
+
+      let cellars = [];
+      let meetings = [];
+
+      function $(id) { return document.getElementById(id); }
+      function uid(prefix) { return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`; }
+      function todayStr() { return new Date().toISOString().slice(0, 10); }
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      function fmtKRW(n) {
+        const num = Number(n) || 0;
+        return num > 0 ? `${num.toLocaleString('ko-KR')}원` : '0원';
+      }
+
+      function safeRead(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          return parsed == null ? fallback : parsed;
+        } catch (e) {
+          return fallback;
+        }
+      }
+      function safeWrite(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+      function getApiKey() {
+        try { return (localStorage.getItem(KEYS.API_KEY) || '').trim(); }
+        catch (e) { return ''; }
+      }
+
+      function migrateLegacyData() {
+        let changedC = false;
+        cellars = cellars.map(c => {
+          const copy = Object.assign({}, c);
+          if (copy.status === '완음') { copy.status = '바틀킬'; changedC = true; }
+          if (copy.vault === '계비바틀') { copy.vault = '모임바틀'; changedC = true; }
+          return copy;
+        });
+        if (changedC) safeWrite(KEYS.CELLARS, cellars);
+
+        let changedM = false;
+        meetings = meetings.map(m => {
+          const copy = Object.assign({}, m);
+          if (Array.isArray(copy.bottles)) {
+            copy.bottles = copy.bottles.map(b => {
+              const nb = Object.assign({}, b);
+              if (nb.provider === '계비바틀') { nb.provider = '모임바틀'; changedM = true; }
+              return nb;
+            });
+          }
+          return copy;
+        });
+        if (changedM) safeWrite(KEYS.MEETINGS, meetings);
+      }
+
+      function loadData() {
+        const c = safeRead(KEYS.CELLARS, []);
+        cellars = Array.isArray(c) ? c : [];
+        const m = safeRead(KEYS.MEETINGS, []);
+        meetings = Array.isArray(m) ? m : [];
+        migrateLegacyData();
+      }
+
+      function toast(msg, isErr) {
+        const wrap = $('toastWrap');
+        if (!wrap) return;
+        const el = document.createElement('div');
+        el.className = 'toast' + (isErr ? ' is-err' : '');
+        el.textContent = msg;
+        wrap.appendChild(el);
+        setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 3200);
+      }
+
+      function setBanner(id, msg, type) {
+        const el = $(id);
+        if (!el) return;
+        if (!msg) { el.className = 'banner hidden'; el.textContent = ''; return; }
+        el.className = 'banner ' + (type === 'ok' ? 'banner-ok' : type === 'warn' ? 'banner-warn' : type === 'err' ? 'banner-err' : '');
+        el.textContent = msg;
+      }
+
+      function hideResetConfirms() {
+        if ($('btnCellarResetAll')) $('btnCellarResetAll').classList.remove('hidden');
+        if ($('cellarResetConfirm')) $('cellarResetConfirm').classList.add('hidden');
+        if ($('btnApiResetAll')) $('btnApiResetAll').classList.remove('hidden');
+        if ($('apiResetConfirm')) $('apiResetConfirm').classList.add('hidden');
+      }
+
+      function wipeAllAppData() {
+        try {
+          Object.values(KEYS).forEach(k => localStorage.removeItem(k));
+        } catch (e) {}
+        cellars = [];
+        meetings = [];
+        state.batchRows = [];
+        state.batchPhotos = [];
+        state.singlePhoto = null;
+        state.lastResult = null;
+        state.editingCellarId = null;
+        state.deleteConfirmId = null;
+        state.editingMeetingId = null;
+        state.meetingDraft = null;
+
+        if ($('searchForm')) $('searchForm').reset();
+        if ($('singlePhotoInput')) $('singlePhotoInput').value = '';
+        if ($('singlePhotoPreviewWrap')) $('singlePhotoPreviewWrap').classList.add('hidden');
+        if ($('btnFillFromPhoto')) $('btnFillFromPhoto').classList.add('hidden');
+        if ($('btnSearchFromPhoto')) $('btnSearchFromPhoto').classList.add('hidden');
+        if ($('btnClearSinglePhoto')) $('btnClearSinglePhoto').classList.add('hidden');
+        if ($('searchResultWrap')) $('searchResultWrap').classList.add('hidden');
+        setBanner('singlePhotoBanner', '', '');
+        setBanner('searchBanner', '', '');
+
+        if ($('batchTextarea')) $('batchTextarea').value = '';
+        if ($('batchPhotoInput')) $('batchPhotoInput').value = '';
+        setBanner('batchPhotoBanner', '', '');
+        if ($('apiKeyInput')) $('apiKeyInput').value = '';
+        setBanner('apiTestBanner', '', '');
+
+        hideResetConfirms();
+        updateHeaderCountsAndApi();
+        renderBatchPhotos();
+        renderBatchTable();
+        renderCellars();
+        renderMeetings();
+        closeModal('apiModalBg');
+        toast('모든 데이터를 초기화했습니다.');
+      }
+
+      function updateHeaderCountsAndApi() {
+        const totalQty = cellars.reduce((s, x) => s + (Number(x.qty) || 1), 0);
+        if ($('navCellarCnt')) $('navCellarCnt').textContent = String(totalQty);
+        if ($('navMeetingCnt')) $('navMeetingCnt').textContent = String(meetings.length);
+
+        const key = getApiKey();
+        if ($('apiDot')) $('apiDot').style.background = key ? 'var(--ok)' : 'var(--muted)';
+        if ($('apiBtnText')) $('apiBtnText').textContent = key ? 'API 연결됨' : 'API 설정';
+        if ($('apiStateText')) {
+          $('apiStateText').textContent = key ? `키 설정됨 (…${key.slice(-4)})` : '미설정 (내장 프리셋 / 로컬 파서 사용)';
+          $('apiStateText').style.color = key ? 'var(--ok)' : 'var(--accent-hi)';
+        }
+      }
+
+      function renderRadarSVG(flavor, size) {
+        const s = size || 230;
+        const cx = s / 2;
+        const cy = s / 2;
+        const r = s * 0.34;
+        const f = flavor || { sweet: 5, smoky: 5, spicy: 5, fruity: 5, woody: 5, peat: 5 };
+        const pts = (ratio) => FLAVOR_KEYS.map(([k], i) => {
+          const ang = (Math.PI * 2 * i) / 6 - Math.PI / 2;
+          const v = ratio != null ? ratio : Math.max(0, Math.min(10, Number(f[k]) || 0)) / 10;
+          return `${(cx + Math.cos(ang) * r * v).toFixed(1)},${(cy + Math.sin(ang) * r * v).toFixed(1)}`;
+        }).join(' ');
+
+        const rings = [0.25, 0.5, 0.75, 1].map(rv => `<polygon points="${pts(rv)}" fill="none" stroke="#3A3129" stroke-width="1" />`).join('');
+        const axes = FLAVOR_KEYS.map((_, i) => {
+          const ang = (Math.PI * 2 * i) / 6 - Math.PI / 2;
+          return `<line x1="${cx}" y1="${cy}" x2="${(cx + Math.cos(ang) * r).toFixed(1)}" y2="${(cy + Math.sin(ang) * r).toFixed(1)}" stroke="#3A3129" stroke-width="1" />`;
+        }).join('');
+        const labels = FLAVOR_KEYS.map(([k, lbl], i) => {
+          const ang = (Math.PI * 2 * i) / 6 - Math.PI / 2;
+          const lx = cx + Math.cos(ang) * (r + 22);
+          const ly = cy + Math.sin(ang) * (r + 18);
+          return `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" fill="#D8CEC1" font-size="10.5" font-weight="600">${lbl} ${Number(f[k]) || 0}</text>`;
+        }).join('');
+
+        return `<svg viewBox="0 0 ${s} ${s}" width="100%" style="max-width:${s}px; display:block; margin:0 auto;" role="img" aria-label="플레이버 레이더 차트">
+          ${rings}
+          ${axes}
+          <polygon points="${pts(null)}" fill="rgba(212,163,89,0.28)" stroke="#E6BC78" stroke-width="2" />
+          ${labels}
+        </svg>`;
+      }
+
+      function avgBottleScore(bottle) {
+        const vals = ['선용', '재호', '태환']
+          .map(m => bottle.members && bottle.members[m])
+          .filter(x => x && x.attended && Number(x.score) > 0)
+          .map(x => Number(x.score));
+        if (!vals.length) return 0;
+        return Math.round((vals.reduce((a, b) => a + b, 0) / vals.length) * 10) / 10;
+      }
+
+      function resizeImageToBase64(file, maxSize) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('파일을 읽지 못했습니다.'));
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onerror = () => reject(new Error('이미지 디코딩 실패'));
+            img.onload = () => {
+              const limit = maxSize || 1000;
+              let w = img.width;
+              let h = img.height;
+              if (w > limit || h > limit) {
+                if (w >= h) { h = Math.round((h * limit) / w); w = limit; }
+                else { w = Math.round((w * limit) / h); h = limit; }
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+              const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+              resolve({ dataUrl, base64: dataUrl.split(',')[1] || '', width: w, height: h });
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function extractJsonBlock(text) {
+        const s = String(text || '').trim();
+        try { return JSON.parse(s); } catch (e) {}
+        const fence = s.match(/```(?:json)?\s*([\s\S]*?)```/i);
+        if (fence) { try { return JSON.parse(fence[1].trim()); } catch (e) {} }
+        const start = s.indexOf('{');
+        const end = s.lastIndexOf('}');
+        if (start >= 0 && end > start) { try { return JSON.parse(s.slice(start, end + 1)); } catch (e) {} }
+        const aStart = s.indexOf('[');
+        const aEnd = s.lastIndexOf(']');
+        if (aStart >= 0 && aEnd > aStart) { try { return JSON.parse(s.slice(aStart, aEnd + 1)); } catch (e) {} }
+        return null;
+      }
+
+      async function callGemini(payload) {
+        const key = getApiKey();
+        if (!key) throw new Error('API 키가 설정되지 않았습니다.');
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(key)}`;
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return await res.json();
+      }
+
+      function switchPage(page) {
+        state.page = page;
+        ['search', 'batch', 'cellar', 'meeting'].forEach(p => {
+          const sec = $('page-' + p);
+          if (sec) sec.classList.toggle('hidden', p !== page);
+        });
+        document.querySelectorAll('.nav-btn[data-page]').forEach(btn => {
+          btn.classList.toggle('is-active', btn.dataset.page === page);
+        });
+        if (page === 'cellar') renderCellars();
+        if (page === 'meeting') renderMeetings();
+        if (page === 'batch') renderBatchTable();
+      }
+
+      function openModal(id) { const el = $(id); if (el) el.classList.add('is-open'); }
+      function closeModal(id) { const el = $(id); if (el) el.classList.remove('is-open'); }
+
+      // TAB 1: SEARCH
+      function renderSearchResult(data, sourceLabel) {
+        state.lastResult = data;
+        const wrap = $('searchResultWrap');
+        if (!wrap) return;
+        wrap.classList.remove('hidden');
+        wrap.innerHTML = `
+          <div class="card">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:10px;">
+              <div>
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                  <h2 class="serif" style="font-size:1.35rem; color:var(--accent-hi);">${esc(data.name)}</h2>
+                  <span class="pill" style="background:var(--accent-dim); color:var(--accent-hi); border-color:rgba(212,163,89,0.4);">${esc(sourceLabel)}</span>
+                </div>
+                <p style="font-size:0.82rem; color:var(--muted); margin-top:2px;">${esc(data.distillery || '증류소 정보 없음')} · ${esc(data.notes || '특이사항 없음')}</p>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn btn-primary" data-action="save-result-to-cellar">보관함에 저장</button>
+                <button type="button" class="btn btn-danger-out btn-sm" data-action="reset-search">결과 닫기</button>
+              </div>
+            </div>
+
+            <div class="spec-strip">
+              <div class="spec-cell"><div class="spec-k">숙성년도</div><div class="spec-v">${esc(data.age || '-')}</div></div>
+              <div class="spec-cell"><div class="spec-k">숙성시작년도</div><div class="spec-v">${esc(data.distilledYear || '-')}</div></div>
+              <div class="spec-cell"><div class="spec-k">병입년도</div><div class="spec-v">${esc(data.bottledYear || '-')}</div></div>
+              <div class="spec-cell"><div class="spec-k">위스키베이스 평점</div><div class="spec-v" style="color:var(--accent-hi);">${esc(data.wbScore || '-')} / 100</div></div>
+              <div class="spec-cell"><div class="spec-k">해외 시세</div><div class="spec-v" style="font-size:0.78rem;">${esc(data.globalPrice || '-')}</div></div>
+            </div>
+
+            <div class="note-box" style="border-color:rgba(212,163,89,0.45); background:rgba(212,163,89,0.07);">
+              <div class="note-k">국내가격 (데일리샷 기준)</div>
+              <div style="font-size:1.05rem; font-weight:700; color:var(--text);">${esc(data.krPrice || '시세 정보 확인 필요')}</div>
+            </div>
+
+            <div class="result-grid" style="margin-top:12px;">
+              <div>
+                <div class="note-box"><div class="note-k">NOSE (향)</div><div>${esc(data.nose || '-')}</div></div>
+                <div class="note-box"><div class="note-k">PALATE (맛)</div><div>${esc(data.palate || '-')}</div></div>
+                <div class="note-box"><div class="note-k">FINISH (여운)</div><div>${esc(data.finish || '-')}</div></div>
+              </div>
+              <div class="card-soft">
+                <div style="text-align:center; font-size:0.8rem; color:var(--muted); font-weight:700; margin-bottom:6px;">플레이버 프로파일 (6축)</div>
+                ${renderRadarSVG(data.flavor, 250)}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      async function handleSearchSubmit() {
+        const name = $('qName').value.trim();
+        if (!name) { toast('위스키 이름을 입력하세요.', true); $('qName').focus(); return; }
+        const req = {
+          name,
+          distillery: $('qDistillery').value.trim(),
+          age: $('qAge').value.trim(),
+          distilledYear: $('qDistilled').value.trim(),
+          bottledYear: $('qBottled').value.trim(),
+          notes: $('qNotes').value.trim()
+        };
+
+        const presetMatch = Object.values(PRESETS).find(p => p.name.replace(/\s+/g, '').includes(name.replace(/\s+/g, '').slice(0, 4)));
+        if (!getApiKey()) {
+          if (presetMatch) {
+            setBanner('searchBanner', 'API 키가 미설정되어 내장 참고 데이터를 표시했습니다. 상단 [API 설정]에서 키를 입력하면 실시간 Gemini 검색을 쓸 수 있습니다.', 'warn');
+            renderSearchResult(presetMatch, '내장 참고 데이터');
+          } else {
+            const fallback = Object.assign({}, req, {
+              krPrice: 'API 키 미설정 (실시간 데일리샷 조회 필요)',
+              krPriceNum: 0,
+              globalPrice: 'API 키 미설정',
+              wbScore: '-',
+              nose: '상단 [API 설정]에서 Gemini 키를 입력하면 상세 테이스팅 노트를 자동으로 조회합니다.',
+              palate: '입력한 스펙 그대로 [보관함에 저장]할 수 있습니다.',
+              finish: '-',
+              flavor: { sweet: 6, smoky: 4, spicy: 5, fruity: 6, woody: 6, peat: 3 }
+            });
+            setBanner('searchBanner', 'API 키가 없어 기본 스펙 카드를 생성했습니다. 실시간 검색은 [API 설정]에서 키를 입력하세요.', 'warn');
+            renderSearchResult(fallback, '기본 스펙 카드');
+          }
+          return;
+        }
+
+        const btn = $('btnSearchSubmit');
+        btn.disabled = true;
+        btn.textContent = '검색 중...';
+        setBanner('searchBanner', 'Gemini API로 위스키 시세 및 테이스팅 노트를 조회 중입니다...', '');
+        try {
+          const prompt = `당신은 위스키 전문가입니다. 다음 위스키의 정보를 한국어 JSON 객체로만 답하세요.\n입력: ${JSON.stringify(req)}\n형식: {"name":"","distillery":"","age":"","distilledYear":"","bottledYear":"","notes":"","krPrice":"데일리샷 기준 국내가","krPriceNum":0,"globalPrice":"해외가","wbScore":"위스키베이스 평점","nose":"","palate":"","finish":"","flavor":{"sweet":7,"smoky":2,"spicy":6,"fruity":8,"woody":7,"peat":1}}`;
+          const res = await callGemini({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { responseMimeType: 'application/json' }
+          });
+          const text = res && res.candidates && res.candidates[0] && res.candidates[0].content && res.candidates[0].content.parts && res.candidates[0].content.parts[0] ? res.candidates[0].content.parts[0].text : '';
+          const parsed = extractJsonBlock(text);
+          if (!parsed || !parsed.name) throw new Error('응답 JSON 파싱 실패');
+          setBanner('searchBanner', 'Gemini API 검색이 완료되었습니다.', 'ok');
+          renderSearchResult(parsed, 'Gemini 실시간 조회');
+        } catch (err) {
+          const hint = /400/.test(err.message) ? '잘못된 요청 또는 키 형식' : (/401|403/.test(err.message) ? '유효하지 않은 API 키' : (/429/.test(err.message) ? '요청 한도 초과' : err.message));
+          setBanner('searchBanner', `API 호출 실패 (${hint}). [API 설정]에서 키 상태를 확인해 주세요.`, 'err');
+          if (presetMatch) renderSearchResult(presetMatch, '내장 참고 데이터(폴백)');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '검색';
+        }
+      }
+
+      async function handleSinglePhotoFile(file) {
+        if (!file) return;
+        try {
+          const resized = await resizeImageToBase64(file, 1000);
+          state.singlePhoto = resized;
+          $('singlePhotoPreview').src = resized.dataUrl;
+          $('singlePhotoMeta').textContent = `리사이즈 완료 (${resized.width}×${resized.height}px)`;
+          $('singlePhotoPreviewWrap').classList.remove('hidden');
+          $('btnFillFromPhoto').classList.remove('hidden');
+          $('btnSearchFromPhoto').classList.remove('hidden');
+          $('btnClearSinglePhoto').classList.remove('hidden');
+          setBanner('singlePhotoBanner', '사진이 준비되었습니다. [라벨 정보만 채우기] 또는 [사진으로 바로 검색]을 선택하세요.', 'ok');
+        } catch (err) {
+          toast(err.message, true);
+        }
+      }
+
+      async function handlePhotoVision(autoSearch) {
+        if (!state.singlePhoto) return;
+        if (!getApiKey()) {
+          setBanner('singlePhotoBanner', 'API 키가 설정되지 않아 사진 자동 인식을 실행할 수 없습니다. 상단 [API 설정]에서 Gemini 키를 입력해 주세요.', 'warn');
+          return;
+        }
+        const btn = autoSearch ? $('btnSearchFromPhoto') : $('btnFillFromPhoto');
+        const origText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = '인식 중...';
+        setBanner('singlePhotoBanner', '라벨 사진을 분석하고 있습니다...', '');
+        try {
+          const prompt = '이 위스키 라벨 사진에서 정보를 추출해 JSON 객체로만 답하세요: {"name":"","distillery":"","age":"","distilledYear":"","bottledYear":"","notes":""}';
+          const res = await callGemini({
+            contents: [{ role: 'user', parts: [{ text: prompt }, { inlineData: { mimeType: 'image/jpeg', data: state.singlePhoto.base64 } }] }],
+            generationConfig: { responseMimeType: 'application/json' }
+          });
+          const text = res && res.candidates && res.candidates[0] && res.candidates[0].content && res.candidates[0].content.parts && res.candidates[0].content.parts[0] ? res.candidates[0].content.parts[0].text : '';
+          const parsed = extractJsonBlock(text);
+          if (!parsed) throw new Error('라벨을 인식하지 못했습니다.');
+          if (parsed.name) $('qName').value = parsed.name;
+          if (parsed.distillery) $('qDistillery').value = parsed.distillery;
+          if (parsed.age) $('qAge').value = parsed.age;
+          if (parsed.distilledYear) $('qDistilled').value = parsed.distilledYear;
+          if (parsed.bottledYear) $('qBottled').value = parsed.bottledYear;
+          if (parsed.notes) $('qNotes').value = parsed.notes;
+          setBanner('singlePhotoBanner', '라벨 정보를 입력란에 채웠습니다.', 'ok');
+          if (autoSearch && $('qName').value.trim()) {
+            await handleSearchSubmit();
+          }
+        } catch (err) {
+          setBanner('singlePhotoBanner', `라벨 인식 실패: ${err.message}`, 'err');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = origText;
+        }
+      }
+
+      // TAB 2: BATCH
+      function parseBatchTextLines(raw) {
+        const lines = String(raw || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        const rows = [];
+        for (const line of lines) {
+          if (line.includes('|') || line.split(',').length >= 3 || line.includes('\t')) {
+            const sep = line.includes('|') ? '|' : line.includes('\t') ? '\t' : ',';
+            const parts = line.split(sep).map(s => s.trim());
+            const name = parts[0] || '';
+            if (!name) continue;
+            let status = '미개봉';
+            if (/바틀킬|완음/.test(line)) status = '바틀킬';
+            else if (/개봉/.test(line) && !/미개봉/.test(line)) status = '개봉';
+            const qtyMatch = line.match(/(\d+)\s*병/) || (parts[3] ? parts[3].match(/(\d+)/) : null);
+            const ageMatch = line.match(/(\d{1,2})\s*년|\bNAS\b/i);
+            const distMatch = line.match(/(19\d{2}|20\d{2})\s*증류/);
+            const botMatch = line.match(/(19\d{2}|20\d{2})\s*병입/);
+            rows.push({
+              id: uid('r'),
+              checked: true,
+              name,
+              vault: '선용보관함',
+              age: parts[1] && /\d+년|NAS/i.test(parts[1]) ? parts[1] : (ageMatch ? (ageMatch[0].toUpperCase() === 'NAS' ? 'NAS' : `${ageMatch[1]}년`) : ''),
+              distilledYear: distMatch ? distMatch[1] : '',
+              bottledYear: botMatch ? botMatch[1] : '',
+              status: STATUS_CYCLE.includes(parts[2]) ? parts[2] : status,
+              qty: qtyMatch ? Math.max(1, Number(qtyMatch[1]) || 1) : 1
+            });
+            continue;
+          }
+          let txt = line;
+          let status = '미개봉';
+          if (/바틀킬|완음/.test(txt)) { status = '바틀킬'; txt = txt.replace(/바틀킬|완음/g, ''); }
+          else if (/미개봉/.test(txt)) { status = '미개봉'; txt = txt.replace(/미개봉/g, ''); }
+          else if (/개봉/.test(txt)) { status = '개봉'; txt = txt.replace(/개봉/g, ''); }
+          let qty = 1;
+          const qm = txt.match(/(\d+)\s*병/);
+          if (qm) { qty = Math.max(1, Number(qm[1]) || 1); txt = txt.replace(qm[0], ''); }
+          let distilledYear = '';
+          const dm = txt.match(/(19\d{2}|20\d{2})\s*증류/);
+          if (dm) { distilledYear = dm[1]; txt = txt.replace(dm[0], ''); }
+          let bottledYear = '';
+          const bm = txt.match(/(19\d{2}|20\d{2})\s*병입/);
+          if (bm) { bottledYear = bm[1]; txt = txt.replace(bm[0], ''); }
+          let age = '';
+          const am = txt.match(/(\d{1,2})\s*년|\bNAS\b/i);
+          if (am) age = am[0].toUpperCase() === 'NAS' ? 'NAS' : `${am[1]}년`;
+          const name = txt.replace(/\s{2,}/g, ' ').replace(/^[,\s-]+|[,\s-]+$/g, '').trim();
+          if (name) rows.push({ id: uid('r'), checked: true, name, vault: '선용보관함', age, distilledYear, bottledYear, status, qty });
+        }
+        return rows;
+      }
+
+      function renderBatchTable() {
+        const tbody = $('batchTableBody');
+        if ($('batchCount')) $('batchCount').textContent = String(state.batchRows.length);
+        if (!tbody) return;
+        if (!state.batchRows.length) {
+          tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; padding:22px; color:var(--muted);">분리된 항목이 없습니다. 위에서 텍스트를 분리하거나 빈 행을 추가하세요.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = state.batchRows.map(r => `
+          <tr data-row-id="${esc(r.id)}">
+            <td><input type="checkbox" data-batch-field="checked" ${r.checked ? 'checked' : ''} /></td>
+            <td><input class="input" style="padding:5px 8px;" data-batch-field="name" value="${esc(r.name)}" /></td>
+            <td>
+              <select class="select" style="padding:5px 6px;" data-batch-field="vault">
+                ${VAULTS.map(v => `<option value="${v}" ${r.vault === v ? 'selected' : ''}>${v}</option>`).join('')}
+              </select>
+            </td>
+            <td><input class="input" style="padding:5px 8px;" data-batch-field="age" value="${esc(r.age)}" placeholder="18년" /></td>
+            <td><input class="input" style="padding:5px 8px;" data-batch-field="distilledYear" value="${esc(r.distilledYear)}" placeholder="2005" /></td>
+            <td><input class="input" style="padding:5px 8px;" data-batch-field="bottledYear" value="${esc(r.bottledYear)}" placeholder="2023" /></td>
+            <td>
+              <select class="select" style="padding:5px 6px;" data-batch-field="status">
+                ${STATUS_CYCLE.map(s => `<option value="${s}" ${r.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+              </select>
+            </td>
+            <td><input type="number" min="1" class="input" style="padding:5px 6px;" data-batch-field="qty" value="${esc(r.qty)}" /></td>
+            <td><button type="button" class="btn btn-danger-out btn-xs" data-action="batch-del-row" data-id="${esc(r.id)}">삭제</button></td>
+          </tr>
+        `).join('');
+      }
+
+      function renderBatchPhotos() {
+        const wrap = $('batchPhotoThumbs');
+        if (!wrap) return;
+        $('btnBatchClearPhotos').classList.toggle('hidden', state.batchPhotos.length === 0);
+        wrap.innerHTML = state.batchPhotos.map(p => `
+          <div class="thumb-item">
+            <img src="${esc(p.dataUrl)}" alt="업로드 사진" />
+            <button type="button" class="thumb-del" data-action="batch-del-photo" data-id="${esc(p.id)}">✕</button>
+          </div>
+        `).join('');
+      }
+
+      async function handleBatchAnalyzePhotos() {
+        if (!state.batchPhotos.length) { toast('사진을 1장 이상 선택하세요.', true); return; }
+        if (!getApiKey()) {
+          setBanner('batchPhotoBanner', 'API 키가 미설정 상태입니다. 상단 [API 설정]에서 Gemini 키를 입력하면 사진 속 라벨을 자동 추출합니다.', 'warn');
+          return;
+        }
+        const btn = $('btnBatchAnalyzePhotos');
+        btn.disabled = true;
+        let added = 0;
+        try {
+          for (let i = 0; i < state.batchPhotos.length; i++) {
+            btn.textContent = `추출 중 (${i + 1}/${state.batchPhotos.length})...`;
+            const prompt = '사진에 보이는 모든 위스키 라벨을 JSON 배열로 추출하세요: [{"name":"","age":"","distilledYear":"","bottledYear":"","status":"미개봉","qty":1}]';
+            const res = await callGemini({
+              contents: [{ role: 'user', parts: [{ text: prompt }, { inlineData: { mimeType: 'image/jpeg', data: state.batchPhotos[i].base64 } }] }],
+              generationConfig: { responseMimeType: 'application/json' }
+            });
+            const text = res && res.candidates && res.candidates[0] && res.candidates[0].content && res.candidates[0].content.parts && res.candidates[0].content.parts[0] ? res.candidates[0].content.parts[0].text : '';
+            const parsed = extractJsonBlock(text);
+            const arr = Array.isArray(parsed) ? parsed : (parsed ? [parsed] : []);
+            arr.forEach(x => {
+              if (x && x.name) {
+                state.batchRows.push({
+                  id: uid('r'),
+                  checked: true,
+                  name: x.name,
+                  vault: '선용보관함',
+                  age: x.age || '',
+                  distilledYear: x.distilledYear || '',
+                  bottledYear: x.bottledYear || '',
+                  status: STATUS_CYCLE.includes(x.status) ? x.status : '미개봉',
+                  qty: Math.max(1, Number(x.qty) || 1)
+                });
+                added++;
+              }
+            });
+          }
+          renderBatchTable();
+          setBanner('batchPhotoBanner', `총 ${added}개 위스키를 검토 목록에 추가했습니다.`, 'ok');
+        } catch (err) {
+          setBanner('batchPhotoBanner', `AI 사진 추출 실패: ${err.message} (사진은 유지됩니다)`, 'err');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'AI로 라벨 추출';
+        }
+      }
+
+      // TAB 3: CELLARS
+      function renderCellars() {
+        const tabsEl = $('cellarVaultTabs');
+        const allTabs = ['전체 보기', ...VAULTS];
+        tabsEl.innerHTML = allTabs.map(v => {
+          const cnt = v === '전체 보기' ? cellars.length : cellars.filter(c => c.vault === v).length;
+          const dot = v === '전체 보기' ? '' : `<span class="v-dot" style="background:${VAULT_META[v].color};"></span>`;
+          return `<button type="button" class="sub-tab ${state.cellarVault === v ? 'is-active' : ''}" data-action="cellar-vault" data-vault="${esc(v)}">${dot}${esc(v)} <span class="pill">${cnt}</span></button>`;
+        }).join('');
+
+        const baseList = state.cellarVault === '전체 보기' ? cellars : cellars.filter(c => c.vault === state.cellarVault);
+        const totalQty = baseList.reduce((s, x) => s + (Number(x.qty) || 1), 0);
+        const sealedQty = baseList.filter(x => x.status === '미개봉').reduce((s, x) => s + (Number(x.qty) || 1), 0);
+        const openQty = baseList.filter(x => x.status === '개봉').reduce((s, x) => s + (Number(x.qty) || 1), 0);
+        const killQty = baseList.filter(x => x.status === '바틀킬').reduce((s, x) => s + (Number(x.qty) || 1), 0);
+        const valueSum = baseList.filter(x => x.status !== '바틀킬').reduce((s, x) => s + ((Number(x.price) || 0) * (Number(x.qty) || 1)), 0);
+
+        $('cellarStats').innerHTML = `
+          <div class="stat-box"><div class="stat-lbl">총 종류</div><div class="stat-val">${baseList.length}종</div></div>
+          <div class="stat-box"><div class="stat-lbl">총 병 수</div><div class="stat-val gold">${totalQty}병</div></div>
+          <div class="stat-box"><div class="stat-lbl">미개봉</div><div class="stat-val">${sealedQty}</div></div>
+          <div class="stat-box"><div class="stat-lbl">개봉</div><div class="stat-val" style="color:var(--ok);">${openQty}</div></div>
+          <div class="stat-box"><div class="stat-lbl">바틀킬</div><div class="stat-val" style="color:var(--muted);">${killQty}</div></div>
+          <div class="stat-box"><div class="stat-lbl">추정 보유 가치</div><div class="stat-val gold" style="font-size:0.96rem;">${fmtKRW(valueSum)}</div></div>
+        `;
+
+        const q = ($('cellarSearchInput').value || '').trim().toLowerCase();
+        const sf = $('cellarStatusFilter').value || '전체';
+        const filtered = baseList.filter(x => {
+          if (sf !== '전체' && x.status !== sf) return false;
+          if (q && !`${x.name} ${x.distillery} ${x.memo}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+        $('cellarFilterInfo').textContent = `${filtered.length}개 항목 표시 중`;
+
+        const grid = $('cellarGrid');
+        if (!filtered.length) {
+          grid.innerHTML = '<div class="card" style="grid-column:1/-1; text-align:center; color:var(--muted); padding:30px;">등록된 위스키가 없습니다. [+ 직접 위스키 등록] 또는 [일괄 등록]을 이용해 보세요.</div>';
+          return;
+        }
+        grid.innerHTML = filtered.map(item => {
+          const vm = VAULT_META[item.vault] || VAULT_META['선용보관함'];
+          const stCls = item.status === '미개봉' ? 'st-sealed' : item.status === '개봉' ? 'st-open' : 'st-kill';
+          const isDelConfirm = state.deleteConfirmId === item.id;
+          return `
+            <div class="bottle-card">
+              <div class="bottle-top">
+                <div>
+                  <span class="v-badge ${vm.cls}"><span class="v-dot" style="background:${vm.color};"></span>${esc(item.vault)}</span>
+                  <div class="bottle-name" style="margin-top:6px;">${esc(item.name)}</div>
+                  <div class="bottle-meta">${esc(item.distillery || '증류소 미입력')} · ${esc(item.age || 'NAS')} ${item.bottledYear ? `· ${esc(item.bottledYear)}병입` : ''}</div>
+                </div>
+                <button type="button" class="st-btn ${stCls}" data-action="cycle-status" data-id="${esc(item.id)}" title="클릭해서 상태 변경">${esc(item.status)}</button>
+              </div>
+              <div style="font-size:0.8rem; color:var(--text-2); display:flex; justify-content:space-between; align-items:center;">
+                <span>단가: <strong style="color:var(--accent-hi);">${item.price ? fmtKRW(item.price) : '미입력'}</strong></span>
+                <span style="color:var(--muted);">${item.wbScore ? `WB ${esc(item.wbScore)}` : ''}</span>
+              </div>
+              ${item.memo ? `<div style="font-size:0.75rem; color:var(--muted); background:var(--input); padding:7px 9px; border-radius:6px; border:1px solid var(--border);">${esc(item.memo)}</div>` : ''}
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:auto; padding-top:6px; border-top:1px solid var(--border);">
+                <div class="qty-ctrl">
+                  <button type="button" data-action="qty-dec" data-id="${esc(item.id)}" aria-label="수량 감소">-</button>
+                  <span>${Number(item.qty) || 1}병</span>
+                  <button type="button" data-action="qty-inc" data-id="${esc(item.id)}" aria-label="수량 증가">+</button>
+                </div>
+                <div style="display:flex; gap:6px;">
+                  ${isDelConfirm
+                    ? `<button type="button" class="btn btn-secondary btn-xs" data-action="cancel-del">취소</button>
+                       <button type="button" class="btn btn-danger btn-xs" data-action="confirm-del" data-id="${esc(item.id)}">삭제 확인</button>`
+                    : `<button type="button" class="btn btn-secondary btn-xs" data-action="edit-cellar" data-id="${esc(item.id)}">수정</button>
+                       <button type="button" class="btn btn-danger-out btn-xs" data-action="ask-del" data-id="${esc(item.id)}">삭제</button>`}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function openCellarModal(prefill, editId) {
+        state.editingCellarId = editId || null;
+        $('cellarModalTitle').textContent = editId ? '위스키 정보 수정' : '보관함에 저장';
+        const d = prefill || {};
+        $('cmName').value = d.name || '';
+        $('cmDistillery').value = d.distillery || '';
+        $('cmAge').value = d.age || '';
+        $('cmDistilled').value = d.distilledYear || '';
+        $('cmBottled').value = d.bottledYear || '';
+        $('cmVault').value = VAULTS.includes(d.vault) ? d.vault : (state.cellarVault !== '전체 보기' ? state.cellarVault : '선용보관함');
+        $('cmStatus').value = STATUS_CYCLE.includes(d.status) ? d.status : '미개봉';
+        $('cmQty').value = d.qty || 1;
+        $('cmPrice').value = d.price || d.krPriceNum || '';
+        $('cmScore').value = d.wbScore || '';
+        $('cmMemo').value = d.memo || '';
+        openModal('cellarModalBg');
+      }
+
+      function downloadFile(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      // TAB 4: MEETINGS
+      function makeMeetingBottle(name, provider) {
+        return {
+          id: uid('mb'),
+          name,
+          provider: provider || '선용',
+          nose: '',
+          palate: '',
+          finish: '',
+          members: {
+            '선용': { attended: true, score: 86, note: '' },
+            '재호': { attended: true, score: 86, note: '' },
+            '태환': { attended: true, score: 86, note: '' }
+          },
+          flavor: { sweet: 6, smoky: 4, spicy: 5, fruity: 6, woody: 6, peat: 3 }
+        };
+      }
+
+      function renderMeetings() {
+        const grid = $('meetingGrid');
+        if (!meetings.length) {
+          grid.innerHTML = '<div class="card" style="grid-column:1/-1; text-align:center; color:var(--muted); padding:32px;">등록된 모임 테이스팅 노트가 없습니다. [+ 새 모임 노트 작성] 버튼을 눌러 첫 기록을 남겨보세요.</div>';
+          return;
+        }
+        grid.innerHTML = meetings.map(m => {
+          const scores = m.bottles.map(b => ({ name: b.name, avg: avgBottleScore(b) })).sort((a, b) => b.avg - a.avg);
+          const validScores = scores.filter(s => s.avg > 0);
+          const meetingAvg = validScores.length ? Math.round((validScores.reduce((a, b) => a + b.avg, 0) / validScores.length) * 10) / 10 : 0;
+          const best = validScores[0];
+          return `
+            <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div>
+                  <h3 class="serif" style="font-size:1.12rem; color:var(--text);">${esc(m.title)}</h3>
+                  <p style="font-size:0.78rem; color:var(--muted); margin-top:2px;">${esc(m.date || '-')} · ${esc(m.location || '장소 미지정')}</p>
+                </div>
+                <span class="pill" style="background:var(--accent-dim); color:var(--accent-hi); border-color:rgba(212,163,89,0.45);">${m.bottles.length}병 시음</span>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                <span style="font-size:0.8rem; color:var(--text-2);">모임 평균: <strong style="color:var(--accent-hi);">${meetingAvg || '-'}점</strong></span>
+                ${best ? `<span class="best-badge">★ Best Dram: ${esc(best.name)} (${best.avg}점)</span>` : ''}
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                ${m.bottles.map(b => `<span class="pill">${esc(b.name)} (${esc(b.provider)})</span>`).join('')}
+              </div>
+              <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:auto; padding-top:8px; border-top:1px solid var(--border);">
+                <button type="button" class="btn btn-danger-out btn-xs" data-action="delete-meeting" data-id="${esc(m.id)}">삭제</button>
+                <button type="button" class="btn btn-secondary btn-xs" data-action="edit-meeting" data-id="${esc(m.id)}">수정</button>
+                <button type="button" class="btn btn-soft btn-sm" data-action="open-meeting-detail" data-id="${esc(m.id)}">상세 비교</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function openMeetingModal(editMeeting) {
+        if (editMeeting) {
+          state.editingMeetingId = editMeeting.id;
+          state.meetingDraft = JSON.parse(JSON.stringify(editMeeting));
+          $('meetingModalTitle').textContent = '모임 테이스팅 노트 수정';
+          $('mmTitle').value = editMeeting.title || '';
+          $('mmDate').value = editMeeting.date || todayStr();
+          $('mmLocation').value = editMeeting.location || '';
+        } else {
+          state.editingMeetingId = null;
+          state.meetingDraft = { title: '', date: todayStr(), location: '', bottles: [] };
+          $('meetingModalTitle').textContent = '새 모임 테이스팅 노트 작성';
+          $('mmTitle').value = '';
+          $('mmDate').value = todayStr();
+          $('mmLocation').value = '';
+        }
+        state.pickerVault = '전체';
+        $('mmCustomBottleName').value = '';
+        renderMeetingPicker();
+        renderMeetingLineupEditor();
+        openModal('meetingModalBg');
+      }
+
+      function renderMeetingPicker() {
+        const tabs = ['전체', ...VAULTS];
+        $('mmPickerVaultTabs').innerHTML = tabs.map(v => {
+          const cnt = v === '전체' ? cellars.length : cellars.filter(c => c.vault === v).length;
+          return `<button type="button" class="sub-tab ${state.pickerVault === v ? 'is-active' : ''}" style="padding:5px 10px; font-size:0.75rem;" data-action="mm-picker-vault" data-vault="${esc(v)}">${esc(v)} (${cnt})</button>`;
+        }).join('');
+
+        const list = state.pickerVault === '전체' ? cellars : cellars.filter(c => c.vault === state.pickerVault);
+        const namesInDraft = new Set((state.meetingDraft ? state.meetingDraft.bottles : []).map(b => b.name));
+        $('mmSelectedCount').textContent = String(state.meetingDraft ? state.meetingDraft.bottles.length : 0);
+        if (!list.length) {
+          $('mmPickerList').innerHTML = '<div style="grid-column:1/-1; color:var(--muted); font-size:0.78rem; padding:8px;">이 보관함에 등록된 위스키가 없습니다.</div>';
+          return;
+        }
+        $('mmPickerList').innerHTML = list.map(c => {
+          const checked = namesInDraft.has(c.name);
+          const vm = VAULT_META[c.vault] || VAULT_META['선용보관함'];
+          return `
+            <label style="display:flex; align-items:center; gap:8px; padding:7px 9px; border-radius:8px; border:1px solid ${checked ? 'var(--accent)' : 'var(--border)'}; background:${checked ? 'var(--accent-dim)' : 'var(--input)'}; cursor:pointer; font-size:0.79rem;">
+              <input type="checkbox" data-action="mm-toggle-cellar" data-cellar-id="${esc(c.id)}" ${checked ? 'checked' : ''} />
+              <span class="v-dot" style="background:${vm.color};"></span>
+              <span style="flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(c.name)}</span>
+              <span style="font-size:0.7rem; color:var(--muted);">${esc(vm.short)}</span>
+            </label>
+          `;
+        }).join('');
+      }
+
+      function renderMeetingLineupEditor() {
+        const box = $('mmLineupEditor');
+        const bottles = state.meetingDraft ? state.meetingDraft.bottles : [];
+        $('mmSelectedCount').textContent = String(bottles.length);
+        if (!bottles.length) {
+          box.innerHTML = '<div style="color:var(--muted); font-size:0.8rem; padding:12px; text-align:center;">위에서 보관함 위스키를 선택하거나 직접 추가하세요.</div>';
+          return;
+        }
+        box.innerHTML = bottles.map(b => `
+          <div class="card-soft" style="margin-bottom:10px; background:var(--input);" data-mb-id="${esc(b.id)}">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <strong style="color:var(--accent-hi);">${esc(b.name)}</strong>
+                <select class="select" style="width:auto; padding:4px 8px; font-size:0.76rem;" data-mb-field="provider">
+                  ${['선용', '재호', '태환', '모임바틀'].map(p => `<option value="${p}" ${b.provider === p ? 'selected' : ''}>제공: ${p}</option>`).join('')}
+                </select>
+                <span class="pill" data-mb-avg="${esc(b.id)}">평균 ${avgBottleScore(b)}점</span>
+              </div>
+              <button type="button" class="btn btn-danger-out btn-xs" data-action="mm-remove-bottle" data-id="${esc(b.id)}">제거</button>
+            </div>
+
+            <div class="grid-3" style="margin-bottom:10px;">
+              <input class="input" style="padding:6px 8px; font-size:0.77rem;" placeholder="Nose (향)" data-mb-field="nose" value="${esc(b.nose || '')}" />
+              <input class="input" style="padding:6px 8px; font-size:0.77rem;" placeholder="Palate (맛)" data-mb-field="palate" value="${esc(b.palate || '')}" />
+              <input class="input" style="padding:6px 8px; font-size:0.77rem;" placeholder="Finish (여운)" data-mb-field="finish" value="${esc(b.finish || '')}" />
+            </div>
+
+            <div class="grid-2" style="align-items:start;">
+              <div style="display:flex; flex-direction:column; gap:7px;">
+                ${['선용', '재호', '태환'].map(mem => {
+                  const md = b.members[mem] || { attended: true, score: 86, note: '' };
+                  return `
+                    <div style="display:grid; grid-template-columns:58px 66px 1fr; gap:6px; align-items:center;">
+                      <label style="display:flex; align-items:center; gap:4px; font-size:0.78rem;">
+                        <input type="checkbox" data-mb-member="${mem}" data-mb-mfield="attended" ${md.attended ? 'checked' : ''} />${mem}
+                      </label>
+                      <input type="number" min="0" max="100" class="input" style="padding:5px 7px; font-size:0.78rem;" data-mb-member="${mem}" data-mb-mfield="score" value="${esc(md.score)}" />
+                      <input class="input" style="padding:5px 7px; font-size:0.78rem;" placeholder="${mem} 한줄평" data-mb-member="${mem}" data-mb-mfield="note" value="${esc(md.note)}" />
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <div style="display:grid; grid-template-columns:1fr 140px; gap:10px; align-items:center;">
+                <div style="display:flex; flex-direction:column; gap:5px;">
+                  ${FLAVOR_KEYS.map(([fk, fl]) => `
+                    <div class="slider-row">
+                      <span style="color:var(--muted);">${fl}</span>
+                      <input type="range" min="0" max="10" step="1" value="${Number(b.flavor[fk]) || 0}" data-mb-flavor="${fk}" />
+                      <strong style="text-align:right;" data-mb-fval="${esc(b.id)}_${fk}">${Number(b.flavor[fk]) || 0}</strong>
+                    </div>
+                  `).join('')}
+                </div>
+                <div id="radar_${esc(b.id)}">${renderRadarSVG(b.flavor, 145)}</div>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function openMeetingDetail(id) {
+        const m = meetings.find(x => x.id === id);
+        if (!m) return;
+        $('mdTitle').textContent = m.title;
+        $('mdSub').textContent = `${m.date || '-'} · ${m.location || '장소 미지정'} · 총 ${m.bottles.length}병 시음`;
+        const ranked = m.bottles.map(b => ({ b, avg: avgBottleScore(b) })).sort((a, b) => b.avg - a.avg);
+        const bestId = ranked[0] && ranked[0].avg > 0 ? ranked[0].b.id : null;
+        $('mdBody').innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>위스키</th>
+                  <th>제공</th>
+                  <th>선용</th>
+                  <th>재호</th>
+                  <th>태환</th>
+                  <th>평균</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${ranked.map(({ b, avg }) => `
+                  <tr>
+                    <td><strong>${esc(b.name)}</strong> ${b.id === bestId ? '<span class="best-badge">★ Best</span>' : ''}</td>
+                    <td>${esc(b.provider)}</td>
+                    <td>${b.members['선용'] && b.members['선용'].attended ? `${b.members['선용'].score}점` : '불참'}</td>
+                    <td>${b.members['재호'] && b.members['재호'].attended ? `${b.members['재호'].score}점` : '불참'}</td>
+                    <td>${b.members['태환'] && b.members['태환'].attended ? `${b.members['태환'].score}점` : '불참'}</td>
+                    <td><strong style="color:var(--accent-hi);">${avg}점</strong></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+          <div class="grid-2" style="margin-top:8px;">
+            ${ranked.map(({ b, avg }) => `
+              <div class="card-soft">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                  <strong style="color:var(--accent-hi);">${esc(b.name)}</strong>
+                  <span class="pill">${avg}점</span>
+                </div>
+                ${renderRadarSVG(b.flavor, 190)}
+                ${(b.nose || b.palate || b.finish) ? `<div style="font-size:0.74rem; color:var(--muted); margin-top:6px;">N: ${esc(b.nose || '-')} / P: ${esc(b.palate || '-')} / F: ${esc(b.finish || '-')}</div>` : ''}
+                <div style="font-size:0.76rem; color:var(--text-2); margin-top:6px; display:flex; flex-direction:column; gap:3px;">
+                  ${['선용', '재호', '태환'].map(mem => b.members[mem] && b.members[mem].note ? `<div><strong style="color:var(--muted);">${mem}:</strong> ${esc(b.members[mem].note)}</div>` : '').join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        openModal('meetingDetailBg');
+      }
+
+      async function testApiConnection() {
+        const inputKey = $('apiKeyInput').value.trim();
+        const key = inputKey || getApiKey();
+        if (!key) {
+          setBanner('apiTestBanner', '테스트할 API 키를 입력해 주세요.', 'warn');
+          return;
+        }
+        try { localStorage.setItem(KEYS.API_KEY, key); } catch (e) {}
+        updateHeaderCountsAndApi();
+        const btn = $('btnApiTest');
+        btn.disabled = true;
+        btn.textContent = '테스트 중...';
+        setBanner('apiTestBanner', 'Gemini API 연결 상태를 확인하는 중...', '');
+        try {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(key)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: 'ping' }] }] })
+          });
+          if (res.ok) {
+            setBanner('apiTestBanner', `연결 성공 (HTTP ${res.status}) — 실시간 검색 및 사진 인식을 사용할 수 있습니다.`, 'ok');
+          } else {
+            const hint = res.status === 400 ? '잘못된 키 형식/요청' : (res.status === 401 || res.status === 403) ? '유효하지 않은 키 또는 권한 없음' : res.status === 429 ? '요청 한도 초과' : '서버 오류';
+            setBanner('apiTestBanner', `연결 실패 (HTTP ${res.status}) — ${hint}`, 'err');
+          }
+        } catch (err) {
+          setBanner('apiTestBanner', `네트워크 오류: ${err.message}`, 'err');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '연결 테스트';
+        }
+      }
+
+      // =====================================================================
+      // UNIFIED EVENT DELEGATION (registered BEFORE init())
+      // =====================================================================
+      document.addEventListener('click', (e) => {
+        if (e.target.classList && e.target.classList.contains('modal-bg') && e.target.dataset.closeModal) {
+          closeModal(e.target.dataset.closeModal);
+          return;
+        }
+        const el = e.target.closest('[data-action]');
+        if (!el) return;
+        const action = el.dataset.action;
+        const id = el.dataset.id;
+
+        switch (action) {
+          case 'nav':
+            switchPage(el.dataset.page);
+            break;
+          case 'close-modal':
+            closeModal(el.dataset.target);
+            break;
+          case 'open-api':
+            $('apiKeyInput').value = getApiKey();
+            setBanner('apiTestBanner', '', '');
+            hideResetConfirms();
+            updateHeaderCountsAndApi();
+            openModal('apiModalBg');
+            break;
+          case 'ask-reset-all':
+            if (el.dataset.scope === 'api') {
+              $('btnApiResetAll').classList.add('hidden');
+              $('apiResetConfirm').classList.remove('hidden');
+            } else {
+              $('btnCellarResetAll').classList.add('hidden');
+              $('cellarResetConfirm').classList.remove('hidden');
+            }
+            break;
+          case 'cancel-reset-all':
+            hideResetConfirms();
+            break;
+          case 'confirm-reset-all':
+            wipeAllAppData();
+            break;
+          case 'save-api-key':
+            try { localStorage.setItem(KEYS.API_KEY, $('apiKeyInput').value.trim()); } catch (err) {}
+            updateHeaderCountsAndApi();
+            toast('API 키 설정을 저장했습니다.');
+            closeModal('apiModalBg');
+            break;
+          case 'clear-api-key':
+            try { localStorage.removeItem(KEYS.API_KEY); } catch (err) {}
+            $('apiKeyInput').value = '';
+            updateHeaderCountsAndApi();
+            setBanner('apiTestBanner', '저장된 API 키를 삭제했습니다.', 'warn');
+            break;
+          case 'test-api-key':
+            testApiConnection();
+            break;
+
+          // Tab 1: Search
+          case 'pick-single-photo':
+            $('singlePhotoInput').click();
+            break;
+          case 'clear-single-photo':
+            state.singlePhoto = null;
+            $('singlePhotoInput').value = '';
+            $('singlePhotoPreviewWrap').classList.add('hidden');
+            $('btnFillFromPhoto').classList.add('hidden');
+            $('btnSearchFromPhoto').classList.add('hidden');
+            $('btnClearSinglePhoto').classList.add('hidden');
+            setBanner('singlePhotoBanner', '', '');
+            break;
+          case 'fill-from-photo':
+            handlePhotoVision(false);
+            break;
+          case 'search-from-photo':
+            handlePhotoVision(true);
+            break;
+          case 'preset': {
+            const p = PRESETS[el.dataset.preset];
+            if (!p) break;
+            $('qName').value = p.name;
+            $('qDistillery').value = p.distillery;
+            $('qAge').value = p.age;
+            $('qDistilled').value = p.distilledYear;
+            $('qBottled').value = p.bottledYear;
+            $('qNotes').value = p.notes;
+            setBanner('searchBanner', '내장 참고 데이터로 즉시 테이스팅 결과를 표시했습니다.', 'ok');
+            renderSearchResult(p, '빠른 검색 참고 데이터');
+            break;
+          }
+          case 'reset-search':
+            $('searchForm').reset();
+            state.singlePhoto = null;
+            state.lastResult = null;
+            $('singlePhotoInput').value = '';
+            $('singlePhotoPreviewWrap').classList.add('hidden');
+            $('btnFillFromPhoto').classList.add('hidden');
+            $('btnSearchFromPhoto').classList.add('hidden');
+            $('btnClearSinglePhoto').classList.add('hidden');
+            $('searchResultWrap').classList.add('hidden');
+            setBanner('singlePhotoBanner', '', '');
+            setBanner('searchBanner', '', '');
+            $('qName').focus();
+            toast('검색 내용과 결과를 초기화했습니다.');
+            break;
+          case 'save-result-to-cellar':
+            if (state.lastResult) openCellarModal(state.lastResult, null);
+            break;
+
+          // Tab 2: Batch
+          case 'batch-mode':
+            state.batchMode = el.dataset.mode;
+            document.querySelectorAll('#page-batch .sub-tab').forEach(b => b.classList.toggle('is-active', b.dataset.mode === state.batchMode));
+            $('batchTextPanel').classList.toggle('hidden', state.batchMode !== 'text');
+            $('batchPhotoPanel').classList.toggle('hidden', state.batchMode !== 'photo');
+            break;
+          case 'batch-sample':
+            $('batchTextarea').value = '맥캘란 18 쉐리 | 18년 | 미개봉 | 1병\n글렌드로낙 18 개봉 2019 병입\n아드벡 10년, 10년, 바틀킬, 1병';
+            break;
+          case 'batch-clear-text':
+            $('batchTextarea').value = '';
+            break;
+          case 'batch-parse-text': {
+            const parsed = parseBatchTextLines($('batchTextarea').value);
+            if (!parsed.length) { toast('분리할 위스키 목록을 입력하세요.', true); break; }
+            state.batchRows = [...state.batchRows, ...parsed];
+            renderBatchTable();
+            toast(`${parsed.length}개 항목을 목록으로 분리했습니다.`);
+            break;
+          }
+          case 'batch-add-row':
+            state.batchRows.push({ id: uid('r'), checked: true, name: '', vault: '선용보관함', age: '', distilledYear: '', bottledYear: '', status: '미개봉', qty: 1 });
+            renderBatchTable();
+            break;
+          case 'batch-del-row':
+            state.batchRows = state.batchRows.filter(r => r.id !== id);
+            renderBatchTable();
+            break;
+          case 'batch-commit': {
+            const selected = state.batchRows.filter(r => r.checked && r.name.trim());
+            if (!selected.length) { toast('저장할 체크 항목이 없습니다.', true); break; }
+            const added = selected.map(r => ({
+              id: uid('c'),
+              name: r.name.trim(),
+              distillery: '',
+              age: r.age || 'NAS',
+              distilledYear: r.distilledYear || '',
+              bottledYear: r.bottledYear || '',
+              vault: VAULTS.includes(r.vault) ? r.vault : '선용보관함',
+              status: STATUS_CYCLE.includes(r.status) ? r.status : '미개봉',
+              qty: Math.max(1, Number(r.qty) || 1),
+              price: 0,
+              wbScore: '',
+              memo: '일괄 등록됨'
+            }));
+            cellars = [...added, ...cellars];
+            safeWrite(KEYS.CELLARS, cellars);
+            state.batchRows = state.batchRows.filter(r => !(r.checked && r.name.trim()));
+            renderBatchTable();
+            updateHeaderCountsAndApi();
+            toast(`${added.length}건을 보관함에 일괄 저장했습니다.`);
+            break;
+          }
+          case 'pick-batch-photos':
+            $('batchPhotoInput').click();
+            break;
+          case 'batch-del-photo':
+            state.batchPhotos = state.batchPhotos.filter(p => p.id !== id);
+            renderBatchPhotos();
+            break;
+          case 'batch-clear-photos':
+            state.batchPhotos = [];
+            $('batchPhotoInput').value = '';
+            setBanner('batchPhotoBanner', '', '');
+            renderBatchPhotos();
+            break;
+          case 'batch-analyze-photos':
+            handleBatchAnalyzePhotos();
+            break;
+
+          // Tab 3: Cellar
+          case 'cellar-vault':
+            state.cellarVault = el.dataset.vault;
+            renderCellars();
+            break;
+          case 'open-cellar-new':
+            openCellarModal(null, null);
+            break;
+          case 'edit-cellar': {
+            const found = cellars.find(c => c.id === id);
+            if (found) openCellarModal(found, found.id);
+            break;
+          }
+          case 'cycle-status': {
+            const found = cellars.find(c => c.id === id);
+            if (!found) break;
+            const nextIdx = (STATUS_CYCLE.indexOf(found.status) + 1) % STATUS_CYCLE.length;
+            found.status = STATUS_CYCLE[nextIdx];
+            safeWrite(KEYS.CELLARS, cellars);
+            renderCellars();
+            toast(`${found.name}: ${found.status} 상태로 변경됨`);
+            break;
+          }
+          case 'qty-inc':
+          case 'qty-dec': {
+            const found = cellars.find(c => c.id === id);
+            if (!found) break;
+            const delta = action === 'qty-inc' ? 1 : -1;
+            found.qty = Math.max(1, (Number(found.qty) || 1) + delta);
+            safeWrite(KEYS.CELLARS, cellars);
+            updateHeaderCountsAndApi();
+            renderCellars();
+            break;
+          }
+          case 'ask-del':
+            state.deleteConfirmId = id;
+            renderCellars();
+            break;
+          case 'cancel-del':
+            state.deleteConfirmId = null;
+            renderCellars();
+            break;
+          case 'confirm-del':
+            cellars = cellars.filter(c => c.id !== id);
+            state.deleteConfirmId = null;
+            safeWrite(KEYS.CELLARS, cellars);
+            updateHeaderCountsAndApi();
+            renderCellars();
+            toast('보관함에서 삭제했습니다.');
+            break;
+          case 'export-json':
+            downloadFile(`dram_archive_cellars_${todayStr()}.json`, JSON.stringify(cellars, null, 2), 'application/json;charset=utf-8');
+            toast(`보관함 ${cellars.length}건을 JSON으로 백업했습니다.`);
+            break;
+          case 'export-csv': {
+            const header = ['보관함', '위스키 이름', '증류소', '숙성년도', '숙성시작년도', '병입년도', '상태', '수량', '단가', 'WB평점', '메모'];
+            const csvEsc = (v) => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+            const lines = [header.join(',')].concat(
+              cellars.map(c => [c.vault, c.name, c.distillery, c.age, c.distilledYear, c.bottledYear, c.status, c.qty, c.price, c.wbScore, c.memo].map(csvEsc).join(','))
+            );
+            downloadFile(`dram_archive_cellars_${todayStr()}.csv`, '\uFEFF' + lines.join('\r\n'), 'text/csv;charset=utf-8');
+            toast(`보관함 ${cellars.length}건을 CSV로 백업했습니다.`);
+            break;
+          }
+          case 'trigger-import-json':
+            $('importJsonInput').click();
+            break;
+
+          // Tab 4: Meeting
+          case 'open-meeting-new':
+            openMeetingModal(null);
+            break;
+          case 'edit-meeting': {
+            const m = meetings.find(x => x.id === id);
+            if (m) openMeetingModal(m);
+            break;
+          }
+          case 'open-meeting-detail':
+            openMeetingDetail(id);
+            break;
+          case 'delete-meeting':
+            meetings = meetings.filter(m => m.id !== id);
+            safeWrite(KEYS.MEETINGS, meetings);
+            updateHeaderCountsAndApi();
+            renderMeetings();
+            toast('모임 노트를 삭제했습니다.');
+            break;
+          case 'mm-picker-vault':
+            state.pickerVault = el.dataset.vault;
+            renderMeetingPicker();
+            break;
+          case 'mm-add-custom': {
+            const nm = $('mmCustomBottleName').value.trim();
+            if (!nm) { toast('추가할 위스키 이름을 입력하세요.', true); break; }
+            state.meetingDraft.bottles.push(makeMeetingBottle(nm, $('mmCustomBottleProvider').value));
+            $('mmCustomBottleName').value = '';
+            renderMeetingPicker();
+            renderMeetingLineupEditor();
+            break;
+          }
+          case 'mm-remove-bottle':
+            state.meetingDraft.bottles = state.meetingDraft.bottles.filter(b => b.id !== id);
+            renderMeetingPicker();
+            renderMeetingLineupEditor();
+            break;
+          case 'save-meeting': {
+            const title = $('mmTitle').value.trim();
+            if (!title) { toast('모임 제목을 입력하세요.', true); $('mmTitle').focus(); break; }
+            if (!state.meetingDraft.bottles.length) { toast('최소 1병 이상의 위스키를 라인업에 추가하세요.', true); break; }
+            const record = {
+              id: state.editingMeetingId || uid('m'),
+              title,
+              date: $('mmDate').value || todayStr(),
+              location: $('mmLocation').value.trim(),
+              bottles: state.meetingDraft.bottles
+            };
+            if (state.editingMeetingId) {
+              meetings = meetings.map(m => m.id === state.editingMeetingId ? record : m);
+              toast('모임 테이스팅 노트를 수정했습니다.');
+            } else {
+              meetings = [record, ...meetings];
+              toast('모임 테이스팅 노트를 저장했습니다.');
+            }
+            safeWrite(KEYS.MEETINGS, meetings);
+            updateHeaderCountsAndApi();
+            renderMeetings();
+            closeModal('meetingModalBg');
+            break;
+          }
+        }
+      });
+
+      document.addEventListener('submit', (e) => {
+        if (e.target.id === 'searchForm') {
+          e.preventDefault();
+          handleSearchSubmit();
+        } else if (e.target.id === 'cellarForm') {
+          e.preventDefault();
+          const item = {
+            id: state.editingCellarId || uid('c'),
+            name: $('cmName').value.trim(),
+            distillery: $('cmDistillery').value.trim(),
+            age: $('cmAge').value.trim() || 'NAS',
+            distilledYear: $('cmDistilled').value.trim(),
+            bottledYear: $('cmBottled').value.trim(),
+            vault: $('cmVault').value,
+            status: $('cmStatus').value,
+            qty: Math.max(1, Number($('cmQty').value) || 1),
+            price: Math.max(0, Number($('cmPrice').value) || 0),
+            wbScore: $('cmScore').value.trim(),
+            memo: $('cmMemo').value.trim()
+          };
+          if (!item.name) { toast('위스키 이름을 입력하세요.', true); return; }
+          if (state.editingCellarId) {
+            cellars = cellars.map(c => c.id === state.editingCellarId ? item : c);
+            toast('보관함 항목을 수정했습니다.');
+          } else {
+            cellars = [item, ...cellars];
+            toast(`${item.vault}에 저장했습니다.`);
+          }
+          safeWrite(KEYS.CELLARS, cellars);
+          updateHeaderCountsAndApi();
+          if (state.page === 'cellar') renderCellars();
+          closeModal('cellarModalBg');
+        }
+      });
+
+      document.addEventListener('change', async (e) => {
+        const t = e.target;
+        if (t.id === 'singlePhotoInput' && t.files && t.files[0]) {
+          await handleSinglePhotoFile(t.files[0]);
+        } else if (t.id === 'batchPhotoInput' && t.files && t.files.length) {
+          for (const file of Array.from(t.files)) {
+            try {
+              const resized = await resizeImageToBase64(file, 900);
+              state.batchPhotos.push(Object.assign({ id: uid('bp') }, resized));
+            } catch (err) {}
+          }
+          renderBatchPhotos();
+          toast(`${t.files.length}장의 사진을 추가했습니다.`);
+        } else if (t.id === 'batchCheckAll') {
+          state.batchRows.forEach(r => { r.checked = t.checked; });
+          renderBatchTable();
+        } else if (t.dataset.batchField) {
+          const tr = t.closest('tr[data-row-id]');
+          const row = tr && state.batchRows.find(r => r.id === tr.dataset.rowId);
+          if (row) {
+            const f = t.dataset.batchField;
+            row[f] = f === 'checked' ? t.checked : (f === 'qty' ? Math.max(1, Number(t.value) || 1) : t.value);
+          }
+        } else if (t.id === 'cellarStatusFilter') {
+          renderCellars();
+        } else if (t.id === 'importJsonInput' && t.files && t.files[0]) {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            try {
+              const parsed = JSON.parse(String(ev.target.result || '[]'));
+              if (!Array.isArray(parsed)) throw new Error('JSON 배열 형식이 아닙니다.');
+              const normalized = parsed.filter(x => x && x.name).map(x => ({
+                id: uid('c'),
+                name: String(x.name),
+                distillery: String(x.distillery || ''),
+                age: String(x.age || 'NAS'),
+                distilledYear: String(x.distilledYear || ''),
+                bottledYear: String(x.bottledYear || ''),
+                vault: x.vault === '계비바틀' ? '모임바틀' : (VAULTS.includes(x.vault) ? x.vault : '선용보관함'),
+                status: x.status === '완음' ? '바틀킬' : (STATUS_CYCLE.includes(x.status) ? x.status : '미개봉'),
+                qty: Math.max(1, Number(x.qty) || 1),
+                price: Math.max(0, Number(x.price) || 0),
+                wbScore: String(x.wbScore || ''),
+                memo: String(x.memo || '')
+              }));
+              cellars = [...normalized, ...cellars];
+              safeWrite(KEYS.CELLARS, cellars);
+              updateHeaderCountsAndApi();
+              renderCellars();
+              toast(`${normalized.length}건을 보관함에 복원했습니다.`);
+            } catch (err) { toast(`복원 실패: ${err.message}`, true); }
+            t.value = '';
+          };
+          reader.readAsText(t.files[0], 'utf-8');
+        } else if (t.dataset.action === 'mm-toggle-cellar' && state.meetingDraft) {
+          const c = cellars.find(x => x.id === t.dataset.cellarId);
+          if (!c) return;
+          if (t.checked) {
+            if (!state.meetingDraft.bottles.some(b => b.name === c.name)) {
+              const vm = VAULT_META[c.vault] || VAULT_META['선용보관함'];
+              state.meetingDraft.bottles.push(makeMeetingBottle(c.name, vm.short));
+            }
+          } else {
+            state.meetingDraft.bottles = state.meetingDraft.bottles.filter(b => b.name !== c.name);
+          }
+          renderMeetingPicker();
+          renderMeetingLineupEditor();
+        } else if (t.dataset.mbField === 'provider' && state.meetingDraft) {
+          const wrap = t.closest('[data-mb-id]');
+          const b = wrap && state.meetingDraft.bottles.find(x => x.id === wrap.dataset.mbId);
+          if (b) b.provider = t.value;
+        } else if (t.dataset.mbMember && t.dataset.mbMfield === 'attended' && state.meetingDraft) {
+          const wrap = t.closest('[data-mb-id]');
+          const b = wrap && state.meetingDraft.bottles.find(x => x.id === wrap.dataset.mbId);
+          if (b) {
+            b.members[t.dataset.mbMember].attended = t.checked;
+            const avgEl = document.querySelector(`[data-mb-avg="${b.id}"]`);
+            if (avgEl) avgEl.textContent = `평균 ${avgBottleScore(b)}점`;
+          }
+        }
+      });
+
+      document.addEventListener('input', (e) => {
+        const t = e.target;
+        if (t.id === 'cellarSearchInput') {
+          renderCellars();
+        } else if (t.dataset.mbField && ['nose', 'palate', 'finish'].includes(t.dataset.mbField) && state.meetingDraft) {
+          const wrap = t.closest('[data-mb-id]');
+          const b = wrap && state.meetingDraft.bottles.find(x => x.id === wrap.dataset.mbId);
+          if (b) b[t.dataset.mbField] = t.value;
+        } else if (t.dataset.mbMember && state.meetingDraft) {
+          const wrap = t.closest('[data-mb-id]');
+          const b = wrap && state.meetingDraft.bottles.find(x => x.id === wrap.dataset.mbId);
+          if (!b) return;
+          const mem = t.dataset.mbMember;
+          const fld = t.dataset.mbMfield;
+          if (fld === 'score') {
+            b.members[mem].score = Math.max(0, Math.min(100, Number(t.value) || 0));
+            const avgEl = document.querySelector(`[data-mb-avg="${b.id}"]`);
+            if (avgEl) avgEl.textContent = `평균 ${avgBottleScore(b)}점`;
+          } else if (fld === 'note') {
+            b.members[mem].note = t.value;
+          }
+        } else if (t.dataset.mbFlavor && state.meetingDraft) {
+          const wrap = t.closest('[data-mb-id]');
+          const b = wrap && state.meetingDraft.bottles.find(x => x.id === wrap.dataset.mbId);
+          if (!b) return;
+          const fk = t.dataset.mbFlavor;
+          b.flavor[fk] = Number(t.value) || 0;
+          const fval = document.querySelector(`[data-mb-fval="${b.id}_${fk}"]`);
+          if (fval) fval.textContent = String(b.flavor[fk]);
+          const radarBox = $('radar_' + b.id);
+          if (radarBox) radarBox.innerHTML = renderRadarSVG(b.flavor, 145);
+        }
+      });
+
+      // Drag & Drop for single photo
+      const dropZone = $('singleDropZone');
+      if (dropZone) {
+        dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('is-drag'); });
+        dropZone.addEventListener('dragleave', () => { dropZone.classList.remove('is-drag'); });
+        dropZone.addEventListener('drop', async (e) => {
+          e.preventDefault();
+          dropZone.classList.remove('is-drag');
+          const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (file && file.type.startsWith('image/')) await handleSinglePhotoFile(file);
+        });
+      }
+
+      function init() {
+        loadData();
+        updateHeaderCountsAndApi();
+        renderBatchTable();
+        renderCellars();
+        renderMeetings();
+        switchPage('search');
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
