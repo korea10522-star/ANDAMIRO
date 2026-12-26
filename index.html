@@ -3,30 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ANDAMIRO — 위스키 아카이브</title>
+  <title>ANDAMIRO — 위스키 모임 아카이브</title>
   <style>
     :root {
-      --bg: #12100E;
-      --surface: #1A1714;
-      --surface-2: #241F1B;
-      --border: #2F2823;
-      --border-hi: #4A3E35;
+      --bg: #0F0D0B;
+      --surface: #1A1612;
+      --surface-2: #241E18;
+      --border: #322A22;
+      --border-hi: #4B3E31;
       --accent: #D4A359;
       --accent-hi: #E6BC7A;
       --accent-soft: rgba(212, 163, 89, 0.14);
-      --text: #F4EFE6;
+      --text: #F3ECE2;
       --text-2: #D8CFC3;
-      --muted: #9E9488;
+      --muted: #A89B8B;
       --ok: #34D399;
       --warn: #FBBF24;
       --err: #F87171;
-      --v-seonyong: #D4A359;
-      --v-jaeho: #2E8B57;
-      --v-taehwan: #3B82F6;
-      --v-group: #D9779B;
+      --m-seonyong: #D4A359;
+      --m-jaeho: #2E8B57;
+      --m-taehwan: #3B82F6;
       --radius: 14px;
       --radius-sm: 10px;
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -48,11 +47,11 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(18, 16, 14, 0.95);
+      background: rgba(15, 13, 11, 0.96);
       border-bottom: 1px solid var(--border);
     }
     .header-inner {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 12px 16px;
       display: flex;
@@ -73,51 +72,31 @@
       padding: 2px;
     }
     .brand-icon {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
       background: var(--accent-soft);
-      border: 1px solid rgba(212, 163, 89, 0.45);
+      border: 1px solid rgba(212, 163, 89, 0.5);
       display: flex;
       align-items: center;
       justify-content: center;
       color: var(--accent-hi);
       flex-shrink: 0;
     }
-    .brand-title {
-      font-size: 1.06rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--accent-hi);
-    }
-    .brand-sub {
-      font-size: 0.7rem;
-      color: var(--muted);
-    }
+    .brand-title { font-size: 1.1rem; font-weight: 700; letter-spacing: 0.1em; color: var(--accent-hi); }
+    .brand-sub { font-size: 0.72rem; color: var(--muted); }
 
-    .nav-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .nav-btn {
       appearance: none;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-2);
+      border: 1px solid rgba(212, 163, 89, 0.5);
+      background: var(--accent-soft);
+      color: var(--accent-hi);
       font-size: 0.84rem;
       font-weight: 600;
-      padding: 8px 12px;
+      padding: 8px 13px;
       border-radius: 999px;
       cursor: pointer;
-      white-space: nowrap;
-    }
-    .nav-btn:hover { background: var(--surface-2); color: var(--text); }
-    .nav-btn.active {
-      background: var(--accent-soft);
-      border-color: rgba(212, 163, 89, 0.5);
-      color: var(--accent-hi);
     }
     .api-pill {
       display: inline-flex;
@@ -133,23 +112,11 @@
       cursor: pointer;
     }
     .api-pill:hover { border-color: var(--accent); color: var(--text); }
-    .api-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--muted);
-    }
-    .api-dot.on {
-      background: var(--ok);
-      box-shadow: 0 0 8px rgba(52, 211, 153, 0.65);
-    }
+    .api-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+    .api-dot.on { background: var(--ok); box-shadow: 0 0 8px rgba(52, 211, 153, 0.7); }
 
-    /* Layout */
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 18px 16px 64px;
-    }
+    /* Container */
+    .container { max-width: 1140px; margin: 0 auto; padding: 20px 16px 76px; }
     .page-head {
       display: flex;
       flex-wrap: wrap;
@@ -158,8 +125,8 @@
       gap: 12px;
       margin-bottom: 16px;
     }
-    .page-title { font-size: 1.35rem; font-weight: 700; color: var(--text); }
-    .page-desc { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    .page-title { font-size: 1.4rem; font-weight: 700; color: var(--text); }
+    .page-desc { font-size: 0.83rem; color: var(--muted); margin-top: 2px; }
 
     /* Cards & Grids */
     .card {
@@ -173,40 +140,27 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 14px;
+      padding: 13px;
     }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-    @media (max-width: 780px) {
-      .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 560px) {
-      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
-      .header-inner { padding: 10px 12px; }
-      .nav-btn { padding: 7px 10px; font-size: 0.78rem; }
-    }
+    @media (max-width: 820px) { .grid-3 { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
 
     /* Form Controls */
-    label.fld {
-      display: block;
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--text-2);
-      margin-bottom: 5px;
-    }
+    label.fld { display: block; font-size: 0.75rem; font-weight: 600; color: var(--text-2); margin-bottom: 4px; }
     .input, .select, .textarea {
       width: 100%;
-      background: #14110F;
+      background: #120F0C;
       color: var(--text);
       border: 1px solid var(--border-hi);
       border-radius: var(--radius-sm);
-      padding: 9px 11px;
-      font-size: 0.88rem;
+      padding: 8px 10px;
+      font-size: 0.86rem;
       outline: none;
     }
     .input:focus, .select:focus, .textarea:focus { border-color: var(--accent); }
-    .textarea { resize: vertical; min-height: 100px; line-height: 1.5; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
 
     /* Buttons */
     .btn {
@@ -218,118 +172,45 @@
       border: 1px solid var(--border-hi);
       border-radius: var(--radius-sm);
       padding: 9px 14px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-      text-decoration: none;
     }
     .btn:active { transform: scale(0.98); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary {
       background: linear-gradient(135deg, #D4A359, #B8863B);
       border-color: #E6BC7A;
-      color: #14110F;
+      color: #0F0D0B;
     }
-    .btn-secondary { background: var(--surface-2); color: var(--text); border-color: var(--border-hi); }
+    .btn-secondary { background: var(--surface-2); color: var(--text); }
     .btn-secondary:hover { border-color: var(--accent); color: var(--accent-hi); }
     .btn-soft { background: var(--accent-soft); color: var(--accent-hi); border-color: rgba(212, 163, 89, 0.45); }
     .btn-danger { background: rgba(248, 113, 113, 0.14); color: #FCA5A5; border-color: rgba(248, 113, 113, 0.45); }
     .btn-sm { padding: 7px 11px; font-size: 0.78rem; border-radius: 8px; }
     .btn-xs { padding: 4px 8px; font-size: 0.72rem; border-radius: 7px; }
 
-    /* Banners */
+    /* Banners & Stats */
     .banner {
       border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      font-size: 0.82rem;
+      padding: 9px 12px;
+      font-size: 0.81rem;
       border: 1px solid var(--border-hi);
       background: var(--surface-2);
       color: var(--text-2);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
     }
     .banner.ok { border-color: rgba(52, 211, 153, 0.45); background: rgba(52, 211, 153, 0.1); color: #A7F3D0; }
     .banner.warn { border-color: rgba(251, 191, 36, 0.45); background: rgba(251, 191, 36, 0.1); color: #FDE68A; }
     .banner.err { border-color: rgba(248, 113, 113, 0.45); background: rgba(248, 113, 113, 0.12); color: #FECACA; }
 
-    /* Stats */
-    .stat-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px;
-    }
+    .stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 13px; }
     .stat-lbl { font-size: 0.74rem; color: var(--muted); }
-    .stat-val { font-size: 1.12rem; font-weight: 700; margin-top: 3px; color: var(--text); }
-    .stat-val.gold { color: var(--accent-hi); }
+    .stat-val { font-size: 1.2rem; font-weight: 700; color: var(--accent-hi); margin-top: 2px; }
 
-    /* Sub Tabs & Badges */
-    .sub-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .sub-tab {
-      appearance: none;
-      border: 1px solid var(--border-hi);
-      background: var(--surface);
-      color: var(--text-2);
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .sub-tab.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      color: var(--accent-hi);
-    }
-    .sub-tab.active[data-vault="모임바틀"] {
-      border-color: var(--v-group);
-      background: rgba(217, 119, 155, 0.18);
-      color: #F9A8D4;
-    }
-    .v-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
-    .v-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      border: 1px solid transparent;
-    }
-    .v-seonyong { background: rgba(212,163,89,0.14); color: #E6BC7A; border-color: rgba(212,163,89,0.4); }
-    .v-jaeho { background: rgba(46,139,87,0.18); color: #86EFAC; border-color: rgba(46,139,87,0.45); }
-    .v-taehwan { background: rgba(59,130,246,0.16); color: #93C5FD; border-color: rgba(59,130,246,0.45); }
-    .v-group { background: rgba(217,119,155,0.18); color: #F9A8D4; border-color: rgba(217,119,155,0.5); }
-
-    /* Status Pill */
-    .st-btn {
-      appearance: none;
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      cursor: pointer;
-      border: 1px solid transparent;
-    }
-    .st-sealed { background: rgba(212,163,89,0.15); color: var(--accent-hi); border-color: rgba(212,163,89,0.45); }
-    .st-open { background: rgba(52,211,153,0.15); color: #6EE7B7; border-color: rgba(52,211,153,0.45); }
-    .st-kill { background: rgba(158,148,136,0.18); color: #C9C0B5; border-color: rgba(158,148,136,0.4); }
-
-    /* Bottle Cards */
-    .bottle-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 12px;
-    }
-    .bottle-card {
+    /* Cards Grid */
+    .list-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+    .item-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -338,79 +219,161 @@
       flex-direction: column;
       gap: 10px;
     }
-    .bottle-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .bottle-name { font-size: 1rem; font-weight: 700; color: var(--text); }
-    .bottle-meta { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
-    .qty-stepper {
+    .count-pill {
       display: inline-flex;
       align-items: center;
-      border: 1px solid var(--border-hi);
-      border-radius: 8px;
-      overflow: hidden;
-      background: #14110F;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent-hi);
+      border: 1px solid rgba(212, 163, 89, 0.45);
+      cursor: pointer;
     }
-    .qty-stepper button {
+    .member-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+    .m-chip {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #120F0C;
+      border: 1px solid var(--border);
+    }
+
+    /* Scoring Grid inside Modal */
+    .score-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 760px) { .score-grid-3 { grid-template-columns: 1fr; } }
+    .member-box { background: var(--surface); border: 1px solid var(--border-hi); border-radius: var(--radius-sm); padding: 10px; }
+    .member-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; font-weight: 700; margin-bottom: 8px; }
+    .member-3col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+
+    /* Auto Average Summary & Bar Gauges */
+    .avg-summary-box {
+      background: var(--surface);
+      border: 1px solid rgba(212, 163, 89, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      margin-bottom: 10px;
+    }
+    .avg-summary-text {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-hi);
+      margin-bottom: 8px;
+    }
+    .avg-bar-row {
+      display: grid;
+      grid-template-columns: 52px 1fr 48px;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.75rem;
+    }
+    .avg-bar-row:last-child { margin-bottom: 0; }
+    .avg-bar-track {
+      height: 8px;
+      background: #120F0C;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .avg-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #B8863B, #E6BC7A);
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    /* Integrated Autocomplete & Search Preview */
+    .search-combo-wrap { position: relative; }
+    .suggest-dropdown {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      z-index: 105;
+      background: #15110D;
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow);
+      max-height: 250px;
+      overflow-y: auto;
+    }
+    .suggest-item {
+      width: 100%;
       appearance: none;
       background: transparent;
       border: none;
+      border-bottom: 1px solid var(--border);
       color: var(--text);
-      width: 28px;
-      height: 26px;
+      padding: 9px 12px;
+      text-align: left;
       cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .suggest-item:last-child { border-bottom: none; }
+    .suggest-item:hover { background: var(--surface-2); }
+    .suggest-tag {
+      font-size: 0.7rem;
       font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid rgba(212, 163, 89, 0.45);
+      background: var(--accent-soft);
+      color: var(--accent-hi);
     }
-    .qty-stepper button:hover { background: var(--surface-2); color: var(--accent-hi); }
-    .qty-stepper span { padding: 0 8px; font-size: 0.8rem; font-weight: 700; }
-
-    /* Dropzone */
-    .dropzone {
-      border: 2px dashed var(--border-hi);
-      border-radius: var(--radius);
-      padding: 16px;
-      text-align: center;
-      background: #151210;
+    .suggest-tag.db {
+      border-color: rgba(52, 211, 153, 0.45);
+      background: rgba(52, 211, 153, 0.12);
+      color: #A7F3D0;
     }
-
-    /* Tables */
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      border: 1px solid var(--border);
+    .search-preview-box {
+      margin-top: 10px;
+      background: #120F0C;
+      border: 1px solid var(--border-hi);
       border-radius: var(--radius-sm);
-      background: var(--surface);
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
     }
-    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 760px; }
-    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
-    th { background: var(--surface-2); color: var(--text-2); font-weight: 600; white-space: nowrap; }
-    tr:last-child td { border-bottom: none; }
+    @media (max-width: 660px) { .search-preview-box { grid-template-columns: 1fr; } }
 
-    /* Empty State */
+    /* Tables & Empty */
+    .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 760px; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    th { background: var(--surface-2); color: var(--text-2); white-space: nowrap; }
     .empty-state {
       text-align: center;
-      padding: 36px 16px;
+      padding: 34px 16px;
       border: 1px dashed var(--border-hi);
       border-radius: var(--radius);
       color: var(--muted);
-      background: rgba(26, 23, 20, 0.5);
+      background: rgba(26, 22, 18, 0.5);
       font-size: 0.88rem;
     }
 
-    /* Modals — strictly non-interactive when closed */
+    /* Modals (strictly non-interactive when closed) */
     .modal-overlay {
       position: fixed;
       inset: 0;
       z-index: 90;
-      background: rgba(0, 0, 0, 0.74);
+      background: rgba(0, 0, 0, 0.78);
       display: none;
       pointer-events: none;
       align-items: center;
       justify-content: center;
       padding: 14px;
     }
-    .modal-overlay.open {
-      display: flex;
-      pointer-events: auto;
-    }
+    .modal-overlay.open { display: flex; pointer-events: auto; }
     .modal-panel {
       width: 100%;
       max-width: 560px;
@@ -422,12 +385,11 @@
       box-shadow: var(--shadow);
       padding: 18px;
     }
-    .modal-panel.wide { max-width: 820px; }
+    .modal-panel.wide { max-width: 920px; }
     .modal-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
       padding-bottom: 12px;
       margin-bottom: 14px;
       border-bottom: 1px solid var(--border);
@@ -453,10 +415,9 @@
       flex-direction: column;
       gap: 8px;
       pointer-events: none;
-      max-width: calc(100vw - 32px);
     }
     .toast {
-      background: #241F1B;
+      background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--accent);
       border-radius: 10px;
@@ -465,25 +426,13 @@
       box-shadow: var(--shadow);
     }
     .toast.err { border-color: var(--err); color: #FECACA; }
-
-    .picker-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 8px 10px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      background: #14110F;
-      margin-bottom: 6px;
-    }
   </style>
 </head>
 <body>
-  <!-- Header -->
+  <!-- Header: ANDAMIRO Logo, Single Meetings Tab, API Settings -->
   <header class="app-header">
     <div class="header-inner">
-      <button type="button" class="brand" data-action="switch-tab" data-tab="search">
+      <button type="button" class="brand" data-action="clear-all-filters">
         <div class="brand-icon" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M8 22h8"></path>
@@ -493,15 +442,14 @@
         </div>
         <div>
           <div class="brand-title serif">ANDAMIRO</div>
-          <div class="brand-sub">위스키 보관함 &amp; 모임 테이스팅 노트</div>
+          <div class="brand-sub">위스키 모임 아카이브</div>
         </div>
       </button>
 
       <nav class="nav-tabs" aria-label="주요 메뉴">
-        <button type="button" class="nav-btn active" data-action="switch-tab" data-tab="search">위스키 검색</button>
-        <button type="button" class="nav-btn" data-action="switch-tab" data-tab="batch">일괄 등록</button>
-        <button type="button" class="nav-btn" data-action="switch-tab" data-tab="cellar">보관함 <span id="hdrCellarCnt" style="color:var(--muted);">(0)</span></button>
-        <button type="button" class="nav-btn" data-action="switch-tab" data-tab="meetings">모임 테이스팅 노트 <span id="hdrMeetingCnt" style="color:var(--muted);">(0)</span></button>
+        <button type="button" class="nav-btn" data-action="clear-all-filters">
+          모임 테이스팅 노트 <span id="hdrMeetingCnt">(0)</span>
+        </button>
         <button type="button" class="api-pill" data-action="open-api-modal">
           <span id="hdrApiDot" class="api-dot"></span>
           <span id="hdrApiText">API 설정</span>
@@ -511,280 +459,95 @@
   </header>
 
   <main class="container">
-    <!-- TAB 1: SEARCH -->
-    <section id="tab-search" class="tab-panel">
-      <div class="page-head">
-        <div>
-          <h1 class="page-title serif">위스키 검색</h1>
-          <p class="page-desc">프리셋 또는 검색어로 시세·평점·테이스팅 노트와 6축 플레이버 차트를 확인하고 보관함에 저장하세요.</p>
-        </div>
+    <div class="page-head">
+      <div>
+        <h1 class="page-title serif">모임 테이스팅 노트</h1>
+        <p class="page-desc">선용·재호·태환이 노즈·팔렛트·피니쉬(각 10점 만점)로 채점하면 항목별 평균과 총점 평균이 실시간으로 집계됩니다.</p>
       </div>
-
-      <div class="card">
-        <div class="grid-3" style="margin-bottom:12px;">
-          <div>
-            <label class="fld" for="sName">위스키명</label>
-            <input id="sName" class="input" type="text" placeholder="예: 맥캘란 18년 쉐리" />
-          </div>
-          <div>
-            <label class="fld" for="sDistillery">증류소</label>
-            <input id="sDistillery" class="input" type="text" placeholder="예: The Macallan" />
-          </div>
-          <div>
-            <label class="fld" for="sAge">숙성/병입년도</label>
-            <input id="sAge" class="input" type="text" placeholder="예: 18년 또는 2023 병입" />
-          </div>
-          <div>
-            <label class="fld" for="sQty">수량</label>
-            <input id="sQty" class="input" type="number" min="1" value="1" />
-          </div>
-          <div>
-            <label class="fld" for="sPrice">국내 추정가 (원)</label>
-            <input id="sPrice" class="input" type="number" min="0" step="1000" placeholder="예: 520000" />
-          </div>
-          <div>
-            <label class="fld" for="sNotes">특이사항 / 메모</label>
-            <input id="sNotes" class="input" type="text" placeholder="예: CS, 싱글캐스크" />
-          </div>
-        </div>
-
-        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:12px;">
-          <span style="font-size:0.76rem; color:var(--muted);">빠른 프리셋 (API 불필요):</span>
-          <button type="button" class="btn btn-secondary btn-xs" data-action="preset" data-preset="macallan18">맥캘란 18년 쉐리</button>
-          <button type="button" class="btn btn-secondary btn-xs" data-action="preset" data-preset="glendronach18">글렌드로낙 18년 알라다이스</button>
-          <button type="button" class="btn btn-secondary btn-xs" data-action="preset" data-preset="ardbeg10">아드벡 10년</button>
-          <button type="button" class="btn btn-secondary btn-xs" data-action="preset" data-preset="yamazaki12">야마자키 12년</button>
-        </div>
-
-        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
-          <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <button type="button" id="btnDoSearch" class="btn btn-primary" data-action="search-submit">검색 (API/로컬 자동)</button>
-            <button type="button" class="btn btn-secondary" data-action="search-reset">초기화</button>
-          </div>
-          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
-            <select id="sTargetVault" class="select" style="width:auto; min-width:130px; padding:8px 10px;">
-              <option value="선용보관함">선용보관함</option>
-              <option value="재호보관함">재호보관함</option>
-              <option value="태환보관함">태환보관함</option>
-              <option value="모임바틀">모임바틀</option>
-            </select>
-            <button type="button" class="btn btn-soft" data-action="search-save">보관함에 저장</button>
-          </div>
-        </div>
-
-        <div id="searchBanner" class="banner hidden" style="margin-top:12px;"></div>
-      </div>
-
-      <div id="searchResultWrap"></div>
-    </section>
-
-    <!-- TAB 2: BATCH -->
-    <section id="tab-batch" class="tab-panel hidden">
-      <div class="page-head">
-        <div>
-          <h1 class="page-title serif">일괄 등록</h1>
-          <p class="page-desc">텍스트·CSV 목록을 분리(API 불필요)하거나 Gemini API로 분석·추정가 조회 후 보관함에 한 번에 저장하세요.</p>
-        </div>
-      </div>
-
-      <div class="card">
-        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <label class="fld" for="batchDefaultVault" style="margin:0;">기본 대상 보관함:</label>
-            <select id="batchDefaultVault" class="select" style="width:auto; min-width:135px; padding:7px 10px;">
-              <option value="선용보관함">선용보관함</option>
-              <option value="재호보관함">재호보관함</option>
-              <option value="태환보관함">태환보관함</option>
-              <option value="모임바틀">모임바틀</option>
-            </select>
-          </div>
-          <button type="button" class="btn btn-secondary btn-sm" data-action="batch-clear-text">입력 지우기</button>
-        </div>
-
-        <textarea id="batchTextarea" class="textarea" rows="5" placeholder="줄바꿈, 쉼표(,), 파이프(|), CSV, 한국어 가격(150000, 150,000원, 15만원, 15.5만, ₩150,000)을 지원합니다.&#10;예:&#10;맥캘란 18년 쉐리 | 18년 | 미개봉 | 1병 | 520000&#10;글렌드로낙 18년 알라다이스 개봉 26만원&#10;아드벡 10년, 10년, 바틀킬, 2병, 8.5만"></textarea>
-
-        <div style="display:flex; flex-wrap:wrap; gap:16px; margin:10px 0 12px; font-size:0.82rem; color:var(--text-2);">
-          <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
-            <input type="checkbox" id="batchAiAutoSpec" checked />
-            AI 분석 시 국내 추정가·스펙 자동 채우기
-          </label>
-          <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
-            <input type="checkbox" id="batchAiAutoCommit" />
-            API 분석 후 바로 보관함에 일괄 등록
-          </label>
-        </div>
-
-        <div style="display:flex; flex-wrap:wrap; gap:8px;">
-          <button type="button" id="btnBatchAiText" class="btn btn-primary" data-action="batch-ai-text">AI 텍스트 분석 + 추정가 조회 (API)</button>
-          <button type="button" class="btn btn-secondary" data-action="batch-local-parse">간단 텍스트·CSV로 바로 분리 (API 불필요)</button>
-        </div>
-
-        <div id="batchBanner" class="banner hidden" style="margin-top:10px;"></div>
-      </div>
-
-      <!-- Collapsible Photo Batch -->
-      <div class="card" style="padding:12px 16px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <strong style="font-size:0.88rem; color:var(--text-2);">사진 일괄 등록 (Gemini Vision API)</strong>
-          <button type="button" id="btnTogglePhoto" class="btn btn-secondary btn-xs" data-action="toggle-photo-batch">열기</button>
-        </div>
-        <div id="photoBatchBody" class="hidden" style="margin-top:12px;">
-          <div class="dropzone">
-            <p style="font-size:0.84rem; font-weight:600;">여러 장의 위스키 사진 또는 장식장 단체 사진 업로드</p>
-            <p style="font-size:0.74rem; color:var(--muted); margin:4px 0 10px;">canvas로 자동 압축한 뒤 Gemini Vision으로 라벨 정보를 추출합니다.</p>
-            <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px;">
-              <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
-                사진 선택 (다중)
-                <input type="file" id="batchPhotoInput" accept="image/*" multiple class="hidden" />
-              </label>
-              <button type="button" id="btnBatchPhotoRun" class="btn btn-primary btn-sm hidden" data-action="batch-photo-run">AI 사진 분석 (API)</button>
-              <button type="button" id="btnBatchPhotoClear" class="btn btn-danger btn-sm hidden" data-action="batch-photo-clear">사진 비우기</button>
-            </div>
-            <div id="batchPhotoThumbs" style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:10px;"></div>
-            <div id="batchPhotoBanner" class="banner hidden" style="margin-top:10px; text-align:left;"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Review Table -->
-      <div class="card">
-        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
-          <div style="font-size:0.86rem; color:var(--text-2);">
-            선택 항목 수: <strong id="batchSelCount" style="color:var(--accent-hi);">0</strong>건 ·
-            총 병 수: <strong id="batchSelQty" style="color:var(--accent-hi);">0</strong>병 ·
-            선택 합계 추정가: <strong id="batchSelTotalPrice" style="color:var(--accent-hi);">₩0</strong>
-          </div>
-          <div style="display:flex; flex-wrap:wrap; gap:6px;">
-            <button type="button" class="btn btn-secondary btn-sm" data-action="batch-toggle-all">전체 선택/해제</button>
-            <button type="button" class="btn btn-secondary btn-sm" data-action="batch-del-selected">선택 삭제</button>
-            <button type="button" class="btn btn-danger btn-sm" data-action="batch-clear-table">표 전체 비우기</button>
-            <button type="button" class="btn btn-primary btn-sm" data-action="batch-commit">보관함에 일괄 등록</button>
-          </div>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th style="width:40px;"><input type="checkbox" id="batchCheckAll" checked /></th>
-                <th style="min-width:165px;">위스키명</th>
-                <th style="min-width:155px;">증류소/스펙</th>
-                <th style="width:72px;">수량</th>
-                <th style="width:100px;">상태</th>
-                <th style="width:128px;">보관함</th>
-                <th style="width:128px;">추정가(원)</th>
-                <th style="width:62px;">삭제</th>
-              </tr>
-            </thead>
-            <tbody id="batchTableBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 3: CELLAR -->
-    <section id="tab-cellar" class="tab-panel hidden">
-      <div class="page-head">
-        <div>
-          <h1 class="page-title serif">보관함</h1>
-          <p class="page-desc">보관함별 수량, 상태(미개봉 → 개봉 → 바틀킬), 추정 보유 가치를 관리하세요.</p>
-        </div>
-        <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-          <button type="button" class="btn btn-secondary btn-sm" data-action="export-json">JSON 백업</button>
-          <button type="button" class="btn btn-secondary btn-sm" data-action="export-csv">CSV 백업</button>
-          <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
-            JSON 복원
-            <input type="file" id="importJsonInput" accept=".json,application/json" class="hidden" />
-          </label>
-          <span id="cellarResetWrap"></span>
-        </div>
-      </div>
-
-      <div id="cellarVaultTabs" class="sub-tabs"></div>
-      <div id="cellarStats" class="grid-3" style="margin-bottom:14px;"></div>
-      <div id="cellarListWrap"></div>
-    </section>
-
-    <!-- TAB 4: MEETINGS -->
-    <section id="tab-meetings" class="tab-panel hidden">
-      <div class="page-head">
-        <div>
-          <h1 class="page-title serif">모임 테이스팅 노트</h1>
-          <p class="page-desc">보관함에서 여러 병을 라인업으로 선택하거나 직접 추가해 멤버별 평점과 노트를 기록하세요.</p>
-        </div>
-        <button type="button" class="btn btn-primary btn-sm" data-action="meeting-new">새 모임 노트 작성</button>
-      </div>
-      <div id="meetingListWrap"></div>
-    </section>
-  </main>
-
-  <!-- MODAL: API SETTINGS -->
-  <div id="apiModal" class="modal-overlay">
-    <div class="modal-panel">
-      <div class="modal-head">
-        <div class="modal-title serif">API 설정</div>
-        <button type="button" class="btn btn-secondary btn-xs" data-action="close-modal" data-modal="apiModal">닫기</button>
-      </div>
-      <p style="font-size:0.8rem; color:var(--muted); margin-bottom:12px;">
-        Gemini API 키는 브라우저 <code>localStorage</code>(<code>dram_archive_gemini_api_key</code>)에만 저장됩니다. 키가 없어도 프리셋 검색, 간단 텍스트·CSV 일괄 등록, 보관함, 모임 노트는 정상 작동합니다.
-      </p>
-      <label class="fld" for="apiKeyInput">Gemini API Key</label>
-      <input id="apiKeyInput" class="input" type="password" placeholder="AIza..." style="margin-bottom:10px;" />
-      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-        <button type="button" class="btn btn-primary btn-sm" data-action="api-save">저장</button>
-        <button type="button" class="btn btn-secondary btn-sm" data-action="api-test">연결 테스트</button>
-        <button type="button" class="btn btn-danger btn-sm" data-action="api-clear">키 삭제</button>
-      </div>
-      <div id="apiTestBanner" class="banner hidden" style="margin-bottom:14px;"></div>
-
-      <div class="card-soft" style="border-color:rgba(248,113,113,0.35);">
-        <div style="font-size:0.82rem; font-weight:700; color:#FCA5A5; margin-bottom:4px;">전체 데이터 초기화</div>
-        <p style="font-size:0.76rem; color:var(--muted); margin-bottom:8px;">보관함, 모임 노트, API 키를 모두 영구 삭제합니다.</p>
-        <div id="apiResetWrap"></div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <button type="button" class="btn btn-secondary btn-sm" data-action="export-json">JSON 백업</button>
+        <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+          JSON 복원
+          <input type="file" id="importJsonInput" accept=".json,application/json" class="hidden" />
+        </label>
+        <button type="button" class="btn btn-primary btn-sm" data-action="meeting-new">+ 새 모임 노트 작성</button>
       </div>
     </div>
-  </div>
 
-  <!-- MODAL: MEETING FORM -->
-  <div id="meetingModal" class="modal-overlay">
+    <div id="summaryStats" class="grid-3" style="margin-bottom:14px;"></div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+      <h2 class="serif" style="font-size:1.06rem; color:var(--accent-hi);">모임 기록</h2>
+      <button type="button" id="btnClearMeetingFilter" class="btn btn-secondary btn-xs hidden" data-action="clear-all-filters">모임 필터 해제</button>
+    </div>
+    <div id="meetingListWrap" style="margin-bottom:22px;"></div>
+
+    <div class="page-head" style="margin-bottom:10px;">
+      <div>
+        <h2 class="serif" style="font-size:1.08rem; color:var(--accent-hi);">누적 위스키 리스트 (가져온 횟수)</h2>
+        <p class="page-desc">모임에서 등록한 위스키가 자동 보관됩니다. 횟수 배지를 눌러 해당 모임을 필터링할 수 있습니다.</p>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <input id="archiveFilterInput" class="input" type="search" placeholder="위스키명·스펙 검색" style="width:220px; padding:7px 10px;" />
+        <button type="button" id="btnClearArchiveFilter" class="btn btn-secondary btn-xs hidden" data-action="clear-archive-search">검색 초기화</button>
+      </div>
+    </div>
+    <div id="archiveListWrap"></div>
+  </main>
+
+  <!-- MODAL: MEETING WRITE / EDIT -->
+  <div id="meetingModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="meetingModalTitle">
     <div class="modal-panel wide">
       <div class="modal-head">
-        <div class="modal-title serif">모임 테이스팅 노트 작성</div>
+        <div class="modal-title serif" id="meetingModalTitle">모임 테이스팅 노트 작성</div>
         <button type="button" class="btn btn-secondary btn-xs" data-action="close-modal" data-modal="meetingModal">닫기</button>
       </div>
 
-      <div class="grid-3" style="margin-bottom:14px;">
-        <div>
-          <label class="fld" for="mmTitle">모임 제목</label>
-          <input id="mmTitle" class="input" type="text" placeholder="예: 2026 연말 테이스팅" />
-        </div>
-        <div>
-          <label class="fld" for="mmDate">날짜</label>
-          <input id="mmDate" class="input" type="date" />
-        </div>
-        <div>
-          <label class="fld" for="mmLocation">장소</label>
-          <input id="mmLocation" class="input" type="text" placeholder="예: 대전 동구 아지트" />
-        </div>
+      <div class="grid-3" style="margin-bottom:12px;">
+        <div><label class="fld" for="mmTitle">모임 제목</label><input id="mmTitle" class="input" type="text" placeholder="예: 2026 연말 테이스팅" /></div>
+        <div><label class="fld" for="mmDate">날짜</label><input id="mmDate" class="input" type="date" /></div>
+        <div><label class="fld" for="mmLocation">장소</label><input id="mmLocation" class="input" type="text" placeholder="예: 대전 동구" /></div>
       </div>
 
-      <div class="card-soft" style="margin-bottom:14px;">
-        <strong style="font-size:0.88rem; color:var(--accent-hi); display:block; margin-bottom:8px;">1. 보관함에서 라인업 선택</strong>
-        <div id="mmPickerList" style="max-height:150px; overflow-y:auto;"></div>
-        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; padding-top:10px; border-top:1px solid var(--border);">
-          <input id="mmManualName" class="input" type="text" placeholder="위스키명 직접 추가" style="flex:1; min-width:180px; padding:7px 10px;" />
-          <select id="mmManualVault" class="select" style="width:auto; min-width:125px; padding:7px 10px;">
-            <option value="선용보관함">선용보관함</option>
-            <option value="재호보관함">재호보관함</option>
-            <option value="태환보관함">태환보관함</option>
-            <option value="모임바틀">모임바틀</option>
-          </select>
-          <button type="button" class="btn btn-soft btn-sm" data-action="mm-add-manual">+ 직접 추가</button>
+      <div class="card-soft" style="margin-bottom:12px;">
+        <strong style="font-size:0.86rem; color:var(--accent-hi); display:block; margin-bottom:8px;">1. 라인업 검색 및 추가</strong>
+
+        <div class="grid-3" style="margin-bottom:8px;">
+          <div class="search-combo-wrap" style="grid-column: span 2;">
+            <label class="fld" for="mmSearchName">위스키명 검색 (누적 리스트 · 내장 레퍼런스 DB 자동완성)</label>
+            <input id="mmSearchName" class="input" type="text" autocomplete="off" placeholder="예: 맥캘란 18년 쉐리, 글렌드로낙 18년 알라다이스, 아드벡 10년, 야마자키 12년" />
+            <div id="mmSuggestDropdown" class="suggest-dropdown hidden"></div>
+          </div>
+          <div>
+            <label class="fld" for="mmManualSpec">증류소 / 캐스크 스펙</label>
+            <input id="mmManualSpec" class="input" type="text" placeholder="예: The Macallan · 43%" />
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:5px; margin-bottom:8px;">
+          <span style="font-size:0.74rem; color:var(--muted);">빠른 프리셋:</span>
+          <button type="button" class="btn btn-secondary btn-xs" data-action="mm-preset" data-preset="macallan18">맥캘란 18년 쉐리</button>
+          <button type="button" class="btn btn-secondary btn-xs" data-action="mm-preset" data-preset="glendronach18">글렌드로낙 18년 알라다이스</button>
+          <button type="button" class="btn btn-secondary btn-xs" data-action="mm-preset" data-preset="ardbeg10">아드벡 10년</button>
+          <button type="button" class="btn btn-secondary btn-xs" data-action="mm-preset" data-preset="yamazaki12">야마자키 12년</button>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <button type="button" id="btnMmSearch" class="btn btn-secondary btn-sm" data-action="mm-search">DB/API 검색</button>
+          <button type="button" class="btn btn-soft btn-sm" data-action="mm-add-manual">+ 라인업에 추가</button>
+        </div>
+
+        <div id="mmSearchBanner" class="banner hidden" style="margin-top:8px;"></div>
+        <div id="mmSearchPreview" class="search-preview-box hidden"></div>
+
+        <div style="margin-top:10px; padding-top:8px; border-top:1px solid var(--border);">
+          <span style="font-size:0.74rem; color:var(--muted); margin-right:6px;">누적 위스키 빠른 선택:</span>
+          <div id="mmArchiveQuickList" style="display:inline-flex; flex-wrap:wrap; gap:6px; vertical-align:middle;"></div>
         </div>
       </div>
 
       <div class="card-soft">
-        <strong style="font-size:0.88rem; color:var(--accent-hi); display:block; margin-bottom:8px;">2. 라인업별 평점 &amp; 테이스팅 노트</strong>
+        <strong style="font-size:0.86rem; color:var(--accent-hi); display:block; margin-bottom:8px;">2. 라인업별 3인 채점 (선용 · 재호 · 태환 — 노즈/팔렛트/피니쉬 각 10점 만점)</strong>
         <div id="mmBottlesWrap"></div>
       </div>
 
@@ -795,1367 +558,980 @@
     </div>
   </div>
 
-  <!-- Toast Wrap -->
+  <!-- MODAL: COMPARE -->
+  <div id="compareModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="compareModalTitle">
+    <div class="modal-panel wide">
+      <div class="modal-head">
+        <div class="modal-title serif" id="compareModalTitle">라인업 비교 표</div>
+        <button type="button" class="btn btn-secondary btn-xs" data-action="close-modal" data-modal="compareModal">닫기</button>
+      </div>
+      <div id="compareModalBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: API SETTINGS -->
+  <div id="apiModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div class="modal-title serif" id="apiModalTitle">API 설정</div>
+        <button type="button" class="btn btn-secondary btn-xs" data-action="close-modal" data-modal="apiModal">닫기</button>
+      </div>
+      <p style="font-size:0.8rem; color:var(--muted); margin-bottom:10px;">
+        Gemini API 키는 브라우저 <code>localStorage</code>(<code>andamiro_gemini_api_key</code>)에만 저장됩니다. 키가 없어도 내장 DB 검색과 모임 기록은 정상 작동합니다.
+      </p>
+      <label class="fld" for="apiKeyInput">Gemini API Key</label>
+      <input id="apiKeyInput" class="input" type="password" placeholder="AIza..." style="margin-bottom:10px;" />
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <button type="button" class="btn btn-primary btn-sm" data-action="api-save">저장</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-action="api-test">연결 테스트</button>
+        <button type="button" class="btn btn-danger btn-sm" data-action="api-clear">삭제</button>
+      </div>
+      <div id="apiBanner" class="banner hidden" style="margin-top:10px;"></div>
+    </div>
+  </div>
+
   <div id="toastWrap" class="toast-wrap" aria-live="polite"></div>
 
   <script>
-    document.addEventListener('DOMContentLoaded', function () {
+    (function () {
       'use strict';
 
-      /* ---------- Constants ---------- */
       var KEYS = {
-        CELLARS: 'dram_archive_cellars_v1',
-        MEETINGS: 'dram_archive_meetings_v1',
-        API_KEY: 'dram_archive_gemini_api_key'
+        MEETINGS: 'andamiro_meetings_v3',
+        ARCHIVE: 'andamiro_whisky_archive_v3',
+        API_KEY: 'andamiro_gemini_api_key',
+        API_MODEL: 'andamiro_gemini_model'
       };
-      var VAULTS = ['선용보관함', '재호보관함', '태환보관함', '모임바틀'];
-      var VAULT_META = {
-        '선용보관함': { color: '#D4A359', cls: 'v-seonyong' },
-        '재호보관함': { color: '#2E8B57', cls: 'v-jaeho' },
-        '태환보관함': { color: '#3B82F6', cls: 'v-taehwan' },
-        '모임바틀': { color: '#D9779B', cls: 'v-group' }
-      };
-      var STATUS_CYCLE = ['미개봉', '개봉', '바틀킬'];
-      var FLAVOR_AXES = [
-        ['sweet', '단맛'],
-        ['smoky', '스모키'],
-        ['fruity', '과일향'],
-        ['spicy', '스파이시'],
-        ['body', '바디감'],
-        ['finish', '피니시']
+
+      var MEMBERS = [
+        { key: 'seonyong', name: '선용', color: '#D4A359' },
+        { key: 'jaeho', name: '재호', color: '#2E8B57' },
+        { key: 'taehwan', name: '태환', color: '#3B82F6' }
       ];
 
       var REFERENCE_DB = [
         {
           key: 'macallan18',
-          keywords: ['맥캘란18년쉐리', '맥캘란18쉐리', '맥캘란18', 'macallan18'],
-          name: '맥캘란 18년 쉐리 오크',
-          distillery: 'The Macallan',
-          age: '18년 (2023 병입)',
-          domesticPriceKrw: 520000,
+          keywords: ['맥캘란18년쉐리', '맥캘란18년', '맥캘란18', 'macallan18', 'macallan'],
+          name: '맥캘란 18년 쉐리',
+          spec: 'The Macallan · 43% · 올로로소 쉐리 오크',
+          desc: '스페인 헤레스에서 시즈닝한 올로로소 쉐리 오크 18년 숙성. 말린 무화과, 건포도, 다크 초콜릿과 따뜻한 스파이스의 균형이 돋보입니다.',
           rating: '86.4',
-          nose: '말린 무화과, 건포도, 오렌지 껍질, 정향, 달콤한 생강과 쉐리 오크 향.',
-          palate: '농후한 쉐리 과실감, 다크 초콜릿, 계피, 구운 아몬드, 부드러운 스파이스.',
-          finish: '길고 따뜻한 말린 과일과 스위트 오크, 은은한 우드 스파이스 여운.',
-          flavor: { sweet: 5, smoky: 1, fruity: 5, spicy: 4, body: 5, finish: 5 }
+          domesticPriceKrw: 520000,
+          foreignPriceKrw: 465000
         },
         {
           key: 'glendronach18',
-          keywords: ['글렌드로낙18년알라다이스', '글렌드로낙18', 'glendronach18'],
+          keywords: ['글렌드로낙18년알라다이스', '글렌드로낙18년', '글렌드로낙18', '알라다이스', 'glendronach18'],
           name: '글렌드로낙 18년 알라다이스',
-          distillery: 'GlenDronach',
-          age: '18년 (46% NCF)',
-          domesticPriceKrw: 260000,
+          spec: 'GlenDronach · 46% · 올로로소 쉐리 (NCF)',
+          desc: '진득한 흑당, 모카, 다크 체리와 건자두 캐릭터가 강렬한 쉐리 중심 하이랜드 싱글몰트입니다.',
           rating: '88.1',
-          nose: '진한 흑당, 스튜드 플럼, 모카, 올로로소 쉐리의 깊은 과실 향.',
-          palate: '벨벳 같은 질감, 다크 체리, 에스프레소, 구운 호두와 후추.',
-          finish: '길고 드라이한 쉐리 오크, 카카오 닙스와 건자두 여운.',
-          flavor: { sweet: 5, smoky: 2, fruity: 5, spicy: 4, body: 5, finish: 5 }
+          domesticPriceKrw: 260000,
+          foreignPriceKrw: 215000
         },
         {
           key: 'ardbeg10',
-          keywords: ['아드벡10년', '아드벡10', 'ardbeg10'],
+          keywords: ['아드벡10년', '아드벡10', 'ardbeg10', 'ardbeg'],
           name: '아드벡 10년',
-          distillery: 'Ardbeg',
-          age: '10년 (46% NCF)',
-          domesticPriceKrw: 85000,
+          spec: 'Ardbeg · 46% · 버번 캐스크 (NCF)',
+          desc: '강렬한 피트 연기 속에 레몬·라임 시트러스와 바닐라 단맛이 선명하게 살아 있는 아일라 대표 싱글몰트입니다.',
           rating: '85.8',
-          nose: '강렬한 피트 연기, 레몬 제스트, 라임, 바다 소금과 바닐라.',
-          palate: '블랙 페퍼, 타르, 에스프레소, 청사과와 달콤한 맥아의 균형.',
-          finish: '긴 스모키·피트 여운, 짭조름한 미네랄과 아몬드.',
-          flavor: { sweet: 3, smoky: 5, fruity: 2, spicy: 4, body: 4, finish: 5 }
+          domesticPriceKrw: 85000,
+          foreignPriceKrw: 72000
         },
         {
           key: 'yamazaki12',
-          keywords: ['야마자키12년', '야마자키12', 'yamazaki12'],
+          keywords: ['야마자키12년', '야마자키12', 'yamazaki12', 'yamazaki'],
           name: '야마자키 12년',
-          distillery: 'Suntory Yamazaki',
-          age: '12년 (Mizunara)',
-          domesticPriceKrw: 320000,
+          spec: 'Suntory Yamazaki · 43% · 버번·쉐리·미즈나라 오크',
+          desc: '복숭아와 설탕 절임 오렌지, 미즈나라 백단향이 어우러져 섬세하고 우아한 여운을 남기는 일본 싱글몰트입니다.',
           rating: '85.5',
-          nose: '복숭아, 감, 설탕에 절인 오렌지, 미즈나라 백단향과 꿀.',
-          palate: '코코넛, 크랜베리, 버터스카치, 부드러운 일본 오크 스파이스.',
-          finish: '달콤한 생강과 계피, 길고 섬세한 우디 여운.',
-          flavor: { sweet: 4, smoky: 1, fruity: 5, spicy: 3, body: 4, finish: 4 }
+          domesticPriceKrw: 320000,
+          foreignPriceKrw: 270000
         },
         {
           key: 'hibiki',
           keywords: ['히비키하모니', '히비키', 'hibiki'],
           name: '히비키 하모니',
-          distillery: 'Suntory',
-          age: 'NAS',
-          domesticPriceKrw: 165000,
+          spec: 'Suntory · 43% · 블렌디드 (미즈나라 포함)',
+          desc: '화사한 꽃향기와 꿀, 오렌지 껍질이 조화로운 산토리 블렌디드 위스키입니다.',
           rating: '83.5',
-          nose: '장미, 리치, 로즈마리, 백단향과 화이트 오크.',
-          palate: '꿀에 절인 오렌지 껍질, 화이트 초콜릿, 부드러운 곡물.',
-          finish: '깔끔하고 우아한 미즈나라 우드 여운.',
-          flavor: { sweet: 4, smoky: 1, fruity: 4, spicy: 2, body: 3, finish: 4 }
-        },
-        {
-          key: 'glenfiddich15',
-          keywords: ['글렌피딕15년', '글렌피딕15', 'glenfiddich15'],
-          name: '글렌피딕 15년 솔레라',
-          distillery: 'Glenfiddich',
-          age: '15년',
-          domesticPriceKrw: 115000,
-          rating: '83.2',
-          nose: '꿀, 바닐라 퍼지, 건포도와 은은한 마지팬.',
-          palate: '쉐리 오크, 계피, 생강, 부드러운 사과 파이.',
-          finish: '따뜻하고 달콤한 과실 여운.',
-          flavor: { sweet: 4, smoky: 1, fruity: 4, spicy: 3, body: 3, finish: 3 }
-        },
-        {
-          key: 'balvenie12',
-          keywords: ['발베니12년더블우드', '발베니12더블우드', '발베니12', 'balvenie12'],
-          name: '발베니 12년 더블우드',
-          distillery: 'The Balvenie',
-          age: '12년',
-          domesticPriceKrw: 110000,
-          rating: '82.8',
-          nose: '달콤한 과일, 올로로소 쉐리, 꿀과 바닐라.',
-          palate: '너티한 단맛, 계피 스파이스, 부드러운 쉐리 오크.',
-          finish: '길고 따뜻한 꿀 여운.',
-          flavor: { sweet: 4, smoky: 1, fruity: 4, spicy: 3, body: 3, finish: 3 }
-        },
-        {
-          key: 'laphroaig10',
-          keywords: ['라프로익10년', '라프로익10', 'laphroaig10'],
-          name: '라프로익 10년',
-          distillery: 'Laphroaig',
-          age: '10년',
-          domesticPriceKrw: 88000,
-          rating: '84.9',
-          nose: '요오드, 해초, 짙은 피트 연기.',
-          palate: '바다 소금, 훈제 오크, 약간의 바닐라 단맛.',
-          finish: '길고 강렬한 피트 여운.',
-          flavor: { sweet: 2, smoky: 5, fruity: 1, spicy: 3, body: 4, finish: 5 }
+          domesticPriceKrw: 165000,
+          foreignPriceKrw: 135000
         },
         {
           key: 'glenallachie15',
           keywords: ['글렌알라키15년', '글렌알라키15', 'glenallachie15'],
           name: '글렌알라키 15년',
-          distillery: 'GlenAllachie',
-          age: '15년 (46% NCF)',
-          domesticPriceKrw: 145000,
+          spec: 'GlenAllachie · 46% · PX·올로로소 쉐리 (NCF)',
+          desc: '진한 건포도, 다크 초콜릿, 오렌지 마멀레이드 풍미가 돋보이는 쉐리 중심 싱글몰트입니다.',
           rating: '87.4',
-          nose: '건포도, 버터스카치, 다크 초콜릿, 오렌지.',
-          palate: '진한 쉐리, 무화과, 모카, 시나몬 스파이스.',
-          finish: '길고 풍성한 다크 프루트 여운.',
-          flavor: { sweet: 5, smoky: 1, fruity: 5, spicy: 4, body: 4, finish: 4 }
+          domesticPriceKrw: 145000,
+          foreignPriceKrw: 118000
         },
         {
           key: 'springbank10',
           keywords: ['스프링뱅크10년', '스프링뱅크10', 'springbank10'],
           name: '스프링뱅크 10년',
-          distillery: 'Springbank',
-          age: '10년 (46% NCF)',
-          domesticPriceKrw: 195000,
+          spec: 'Springbank · 46% · 캠벨타운 버번·쉐리 (NCF)',
+          desc: '서양배, 바닷바람, 은은한 피트와 펑키한 복합미가 매력적인 캠벨타운 싱글몰트입니다.',
           rating: '87.1',
-          nose: '서양배, 바닐라, 펑키한 오크, 은은한 바다 내음.',
-          palate: '몰트, 계피, 육두구, 약한 피트와 짭짤함.',
-          finish: '복합적이고 긴 캠벨타운 여운.',
-          flavor: { sweet: 3, smoky: 3, fruity: 4, spicy: 4, body: 4, finish: 4 }
+          domesticPriceKrw: 195000,
+          foreignPriceKrw: 140000
         }
       ];
 
-      /* ---------- Safe Storage ---------- */
-      function safeReadJson(key, fallback) {
-        try {
-          var raw = window.localStorage.getItem(key);
-          if (!raw) return fallback;
-          var parsed = JSON.parse(raw);
-          return parsed == null ? fallback : parsed;
-        } catch (e) {
-          return fallback;
-        }
-      }
-      function safeWriteJson(key, val) {
-        try {
-          window.localStorage.setItem(key, JSON.stringify(val));
-          return true;
-        } catch (e) {
-          return false;
-        }
-      }
-      function safeReadStr(key) {
-        try { return window.localStorage.getItem(key) || ''; } catch (e) { return ''; }
-      }
-      function safeWriteStr(key, val) {
-        try {
-          if (val) window.localStorage.setItem(key, val);
-          else window.localStorage.removeItem(key);
-          return true;
-        } catch (e) {
-          return false;
-        }
-      }
-      function safeClearAll() {
-        try {
-          window.localStorage.removeItem(KEYS.CELLARS);
-          window.localStorage.removeItem(KEYS.MEETINGS);
-          window.localStorage.removeItem(KEYS.API_KEY);
-        } catch (e) {}
-      }
-
-      /* ---------- Helpers ---------- */
       function $(id) { return document.getElementById(id); }
-      function uid(prefix) { return (prefix || 'id') + '_' + Date.now() + '_' + Math.floor(Math.random() * 100000); }
-      function esc(str) {
-        return String(str == null ? '' : str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
+      function uid(p) { return (p || 'id') + '_' + Date.now() + '_' + Math.floor(Math.random() * 1e5); }
+      function normName(n) { return String(n || '').toLowerCase().replace(/[\s\-_()]/g, '').trim(); }
+      function esc(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
-      function parseKrwNumber(val) {
-        if (typeof val === 'number' && isFinite(val)) return Math.max(0, Math.round(val));
-        var s = String(val == null ? '' : val).trim();
-        if (!s) return 0;
-        var man = s.match(/([0-9]+(?:\.[0-9]+)?)\s*만\s*원?/);
-        if (man) return Math.max(0, Math.round(parseFloat(man[1]) * 10000));
-        var digits = s.replace(/[^\d.]/g, '');
-        if (!digits) return 0;
-        var n = parseFloat(digits);
-        return isFinite(n) ? Math.max(0, Math.round(n)) : 0;
+      function fmtWon(n) { return '₩' + Math.round(Number(n) || 0).toLocaleString('ko-KR'); }
+
+      function readJson(k, fb) {
+        try { var r = window.localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch (e) { return fb; }
       }
-      function fmtWon(n) {
-        return '₩' + Math.round(Number(n) || 0).toLocaleString('ko-KR');
-      }
-      function getUnitPrice(b) {
-        var v = Number((b && (b.domesticPriceKrw || b.purchasePrice || b.price)) || 0);
-        return isFinite(v) && v > 0 ? Math.round(v) : 0;
-      }
-      function lookupRef(name) {
-        var norm = String(name || '').toLowerCase().replace(/[\s\-_()]/g, '');
-        if (!norm) return null;
-        for (var i = 0; i < REFERENCE_DB.length; i++) {
-          var item = REFERENCE_DB[i];
-          for (var j = 0; j < item.keywords.length; j++) {
-            if (norm.indexOf(item.keywords[j]) !== -1) return item;
-          }
-        }
-        return null;
-      }
-      function lookupRefPrice(name) {
-        var r = lookupRef(name);
-        return r ? r.domesticPriceKrw : 0;
-      }
-      function extractPriceFromText(text) {
-        var s = String(text || '');
-        var man = s.match(/(\d+(?:\.\d+)?)\s*만\s*원?/);
-        if (man) return { price: Math.round(parseFloat(man[1]) * 10000), matched: man[0] };
-        var won = s.match(/(?:₩|KRW\s*)\s*(\d{1,3}(?:,\d{3})+|\d{4,8})|(\d{1,3}(?:,\d{3})+|\d{4,8})\s*원/i);
-        if (won) return { price: parseKrwNumber(won[1] || won[2]), matched: won[0] };
-        return { price: 0, matched: '' };
+      function writeJson(k, v) {
+        try { window.localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
       }
       function toast(msg, isErr) {
-        var wrap = $('toastWrap');
-        if (!wrap) return;
-        var el = document.createElement('div');
-        el.className = 'toast' + (isErr ? ' err' : '');
-        el.textContent = msg;
-        wrap.appendChild(el);
-        setTimeout(function () {
-          if (el.parentNode) el.parentNode.removeChild(el);
-        }, 3200);
-      }
-      function setBanner(id, msg, type, showApiBtn) {
-        var el = $(id);
-        if (!el) return;
-        if (!msg) {
-          el.className = 'banner hidden';
-          el.innerHTML = '';
-          return;
-        }
-        el.className = 'banner ' + (type || '');
-        var html = '<span>' + esc(msg) + '</span>';
-        if (showApiBtn) {
-          html += ' <button type="button" class="btn btn-secondary btn-xs" data-action="open-api-modal">API 설정 열기</button>';
-        }
-        el.innerHTML = html;
-      }
-      function getApiKey() { return safeReadStr(KEYS.API_KEY).trim(); }
-      function openModal(id) {
-        var el = $(id);
-        if (el) el.classList.add('open');
-      }
-      function closeModal(id) {
-        var el = $(id);
-        if (el) el.classList.remove('open');
+        var w = $('toastWrap'); if (!w) return;
+        var d = document.createElement('div');
+        d.className = 'toast' + (isErr ? ' err' : '');
+        d.textContent = msg;
+        w.appendChild(d);
+        setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 2800);
       }
 
-      /* ---------- Data & Safe Migration (Starts Empty) ---------- */
-      var cellars = safeReadJson(KEYS.CELLARS, []);
-      if (!Array.isArray(cellars)) cellars = [];
-      cellars = cellars.map(function (c) {
-        var v = c.vault === '계비바틀' ? '모임바틀' : c.vault;
-        var st = c.status === '완음' ? '바틀킬' : c.status;
-        if (VAULTS.indexOf(v) === -1) v = '선용보관함';
-        if (STATUS_CYCLE.indexOf(st) === -1) st = '미개봉';
-        return Object.assign({}, c, { vault: v, status: st });
-      });
+      function clampScore(v) {
+        var n = parseFloat(v);
+        if (!isFinite(n)) return 0;
+        return Math.max(0, Math.min(10, Math.round(n * 2) / 2));
+      }
+      function emptyScores() {
+        return {
+          seonyong: { nose: 0, palate: 0, finish: 0 },
+          jaeho: { nose: 0, palate: 0, finish: 0 },
+          taehwan: { nose: 0, palate: 0, finish: 0 }
+        };
+      }
+      function memberTotal(ms) {
+        if (!ms) return 0;
+        return clampScore(ms.nose) + clampScore(ms.palate) + clampScore(ms.finish);
+      }
+      function bottleSummary(b) {
+        var s = b.scores || emptyScores();
+        var nSum = 0, pSum = 0, fSum = 0;
+        var totals = MEMBERS.map(function (m) {
+          var ms = s[m.key] || { nose: 0, palate: 0, finish: 0 };
+          var n = clampScore(ms.nose);
+          var p = clampScore(ms.palate);
+          var f = clampScore(ms.finish);
+          nSum += n; pSum += p; fSum += f;
+          return n + p + f;
+        });
+        var avgNose = nSum / 3;
+        var avgPalate = pSum / 3;
+        var avgFinish = fSum / 3;
+        var avg30 = (totals[0] + totals[1] + totals[2]) / 3;
+        return {
+          totals: totals,
+          avgNose: avgNose,
+          avgPalate: avgPalate,
+          avgFinish: avgFinish,
+          avg30: avg30,
+          avg10: avg30 / 3
+        };
+      }
+      function formatAutoSummaryLine(sum) {
+        return '노즈 평균 ' + sum.avgNose.toFixed(1) + '/10 · 팔렛트 평균 ' + sum.avgPalate.toFixed(1) + '/10 · 피니쉬 평균 ' + sum.avgFinish.toFixed(1) + '/10 · 총점 평균 ' + sum.avg30.toFixed(1) + '/30 (' + sum.avg10.toFixed(1) + '/10)';
+      }
+      function renderTriangleSvg(avgNose, avgPalate, avgFinish, size) {
+        var sz = size || 176;
+        var cx = sz / 2;
+        var cy = sz * 0.56;
+        var r = sz * 0.34;
+        var nVal = Math.max(0, Math.min(10, Number(avgNose) || 0));
+        var pVal = Math.max(0, Math.min(10, Number(avgPalate) || 0));
+        var fVal = Math.max(0, Math.min(10, Number(avgFinish) || 0));
 
-      var meetings = safeReadJson(KEYS.MEETINGS, []);
-      if (!Array.isArray(meetings)) meetings = [];
-      meetings = meetings.map(function (m) {
-        var bs = Array.isArray(m.bottles) ? m.bottles.map(function (b) {
-          return Object.assign({}, b, { vault: b.vault === '계비바틀' ? '모임바틀' : b.vault });
-        }) : [];
-        return Object.assign({}, m, { bottles: bs });
-      });
+        var axes = [
+          { label: '노즈', val: nVal, ang: -Math.PI / 2 },
+          { label: '팔렛트', val: pVal, ang: Math.PI / 6 },
+          { label: '피니쉬', val: fVal, ang: (Math.PI * 5) / 6 }
+        ];
 
-      var state = {
-        activeTab: 'search',
-        vaultTab: '전체',
-        searchResult: null,
-        batchRows: [],
-        batchPhotos: [],
-        cellarDelConfirmId: null,
-        meetingDelConfirmId: null,
-        resetConfirmCellar: false,
-        resetConfirmApi: false,
-        meetingDraft: null
-      };
-
-      /* ---------- SVG 6-Axis Radar Chart ---------- */
-      function renderRadarSvg(flavor, size) {
-        var s = size || 220;
-        var cx = s / 2;
-        var cy = s / 2;
-        var r = s * 0.34;
-        var f = flavor || { sweet: 3, smoky: 2, fruity: 3, spicy: 3, body: 3, finish: 3 };
-        var n = FLAVOR_AXES.length;
-
-        function pt(idx, level) {
-          var ang = (Math.PI * 2 * idx / n) - (Math.PI / 2);
-          var d = r * (level / 5);
-          return (cx + Math.cos(ang) * d).toFixed(1) + ',' + (cy + Math.sin(ang) * d).toFixed(1);
+        function pt(ang, ratio) {
+          return [
+            (cx + r * ratio * Math.cos(ang)).toFixed(1),
+            (cy + r * ratio * Math.sin(ang)).toFixed(1)
+          ];
         }
-        var rings = '';
-        for (var lv = 1; lv <= 5; lv++) {
-          var pts = [];
-          for (var i = 0; i < n; i++) pts.push(pt(i, lv));
-          rings += '<polygon points="' + pts.join(' ') + '" fill="none" stroke="#3B322C" stroke-width="1" />';
-        }
-        var axes = '', labels = '', vals = [];
-        for (var j = 0; j < n; j++) {
-          var end = pt(j, 5).split(',');
-          axes += '<line x1="' + cx + '" y1="' + cy + '" x2="' + end[0] + '" y2="' + end[1] + '" stroke="#3B322C" stroke-width="1" />';
-          var lpt = pt(j, 6.2).split(',');
-          labels += '<text x="' + lpt[0] + '" y="' + lpt[1] + '" fill="#D8CFC3" font-size="11" text-anchor="middle" dominant-baseline="middle">' + FLAVOR_AXES[j][1] + '</text>';
-          var v = Math.max(0, Math.min(5, Number(f[FLAVOR_AXES[j][0]]) || 0));
-          vals.push(pt(j, v));
-        }
-        return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 ' + s + ' ' + s + '" role="img" aria-label="6축 플레이버 레이더 차트">' +
-          rings + axes +
-          '<polygon points="' + vals.join(' ') + '" fill="rgba(212,163,89,0.28)" stroke="#E6BC7A" stroke-width="2" />' +
-          labels +
+
+        var rings = [0.2, 0.4, 0.6, 0.8, 1].map(function (rt) {
+          var pts = axes.map(function (ax) { return pt(ax.ang, rt).join(','); }).join(' ');
+          return '<polygon points="' + pts + '" fill="none" stroke="#3A3128" stroke-width="1" />';
+        }).join('');
+
+        var spokes = axes.map(function (ax) {
+          var p = pt(ax.ang, 1);
+          return '<line x1="' + cx.toFixed(1) + '" y1="' + cy.toFixed(1) + '" x2="' + p[0] + '" y2="' + p[1] + '" stroke="#3A3128" stroke-width="1" />';
+        }).join('');
+
+        var polyPts = axes.map(function (ax) {
+          return pt(ax.ang, ax.val / 10).join(',');
+        }).join(' ');
+
+        var dots = axes.map(function (ax) {
+          var p = pt(ax.ang, ax.val / 10);
+          return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3.2" fill="#E6BC7A" stroke="#0F0D0B" stroke-width="1" />';
+        }).join('');
+
+        var fontSize = sz < 130 ? 9.5 : 10.5;
+        var labels = axes.map(function (ax, idx) {
+          var p = pt(ax.ang, idx === 0 ? 1.24 : 1.28);
+          var anchor = idx === 0 ? 'middle' : (idx === 1 ? 'start' : 'end');
+          var lx = idx === 1 ? (parseFloat(p[0]) - 6).toFixed(1) : (idx === 2 ? (parseFloat(p[0]) + 6).toFixed(1) : p[0]);
+          var text = sz < 130 ? (ax.label + ' ' + ax.val.toFixed(1)) : (ax.label + ' ' + ax.val.toFixed(1));
+          return '<text x="' + lx + '" y="' + p[1] + '" fill="#E6BC7A" font-size="' + fontSize + '" font-weight="600" text-anchor="' + anchor + '" dominant-baseline="central">' + esc(text) + '</text>';
+        }).join('');
+
+        return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 ' + sz + ' ' + sz + '" aria-label="노즈 팔렛트 피니쉬 삼각형 점수 도형">' +
+          rings + spokes +
+          '<polygon points="' + polyPts + '" fill="rgba(212,163,89,0.32)" stroke="#D4A359" stroke-width="2" />' +
+          dots + labels +
         '</svg>';
       }
-
-      /* ---------- Gemini API Helper ---------- */
-      function callGemini(bodyObj) {
-        var key = getApiKey();
-        if (!key) return Promise.reject(new Error('API 키가 설정되지 않았습니다.'));
-        var url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(key);
-        return fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(bodyObj)
-        }).then(function (res) {
-          if (!res.ok) {
-            var msg = 'HTTP ' + res.status;
-            if (res.status === 400) msg = '400 Bad Request (요청/키 형식 확인)';
-            else if (res.status === 401 || res.status === 403) msg = res.status + ' 인증 오류 (API 키 확인)';
-            else if (res.status === 429) msg = '429 호출 한도 초과';
-            throw new Error(msg);
-          }
-          return res.json();
-        });
+      function formatAutoSummaryLine(sum) {
+        return '노즈 평균 ' + sum.avgNose.toFixed(1) + '/10 · 팔렛트 평균 ' + sum.avgPalate.toFixed(1) + '/10 · 피니쉬 평균 ' + sum.avgFinish.toFixed(1) + '/10 · 총점 평균 ' + sum.avg30.toFixed(1) + '/30';
       }
 
-      function extractJson(text) {
-        var cleaned = String(text || '').replace(/```json/gi, '').replace(/```/g, '').trim();
-        try { return JSON.parse(cleaned); } catch (e) {}
-        var m = cleaned.match(/(\[[\s\S]*\]|\{[\s\S]*\})/);
-        if (m) {
-          try { return JSON.parse(m[1]); } catch (e2) {}
+      var meetings = readJson(KEYS.MEETINGS, []);
+      if (!Array.isArray(meetings)) meetings = [];
+      var archiveList = readJson(KEYS.ARCHIVE, []);
+      if (!Array.isArray(archiveList)) archiveList = [];
+
+      var state = {
+        archiveFilter: '',
+        selectedMeetingId: '',
+        draft: null,
+        editingId: null,
+        delMeetingId: null,
+        searchedWhisky: null
+      };
+
+      function rebuildArchiveFromMeetings() {
+        var map = {};
+        for (var i = 0; i < archiveList.length; i++) {
+          var a = archiveList[i];
+          var k = normName(a && a.name);
+          if (!k) continue;
+          map[k] = {
+            key: k,
+            name: a.name,
+            spec: a.spec || '',
+            count: 0,
+            totalNose: 0,
+            totalPalate: 0,
+            totalFinish: 0,
+            totalAvg30: 0,
+            scoreEntries: 0,
+            lastDate: '',
+            meetingIds: []
+          };
         }
-        return null;
+        for (var mIdx = 0; mIdx < meetings.length; mIdx++) {
+          var m = meetings[mIdx];
+          var bs = Array.isArray(m.bottles) ? m.bottles : [];
+          var seen = {};
+          for (var bIdx = 0; bIdx < bs.length; bIdx++) {
+            var b = bs[bIdx];
+            var nm = String(b && b.name || '').trim();
+            var k2 = normName(nm);
+            if (!k2) continue;
+            if (!map[k2]) {
+              map[k2] = {
+                key: k2,
+                name: nm,
+                spec: b.spec || '',
+                count: 0,
+                totalNose: 0,
+                totalPalate: 0,
+                totalFinish: 0,
+                totalAvg30: 0,
+                scoreEntries: 0,
+                lastDate: '',
+                meetingIds: []
+              };
+            }
+            if (b.spec && !map[k2].spec) map[k2].spec = b.spec;
+            if (!seen[k2]) {
+              seen[k2] = true;
+              map[k2].count += 1;
+              if (map[k2].meetingIds.indexOf(m.id) === -1) map[k2].meetingIds.push(m.id);
+              if (!map[k2].lastDate || (m.date && m.date > map[k2].lastDate)) map[k2].lastDate = m.date || '';
+            }
+            var sum = bottleSummary(b);
+            map[k2].totalNose += sum.avgNose;
+            map[k2].totalPalate += sum.avgPalate;
+            map[k2].totalFinish += sum.avgFinish;
+            map[k2].totalAvg30 += sum.avg30;
+            map[k2].scoreEntries += 1;
+          }
+        }
+        archiveList = Object.keys(map).map(function (k) {
+          var it = map[k];
+          var denom = it.scoreEntries || 1;
+          it.avgNose = it.scoreEntries ? it.totalNose / denom : 0;
+          it.avgPalate = it.scoreEntries ? it.totalPalate / denom : 0;
+          it.avgFinish = it.scoreEntries ? it.totalFinish / denom : 0;
+          it.avg30 = it.scoreEntries ? it.totalAvg30 / denom : 0;
+          return it;
+        }).sort(function (a, b) {
+          if (b.count !== a.count) return b.count - a.count;
+          return b.avg30 - a.avg30;
+        });
+        writeJson(KEYS.ARCHIVE, archiveList);
       }
 
-      /* ---------- Header & Navigation ---------- */
+      function renderRadarSvg(fl, size) {
+        var sz = size || 156, cx = sz / 2, cy = sz / 2, r = sz * 0.33, f = fl || defaultFlavor(), n = FLAVOR_AXES.length;
+        function pt(i, ratio) {
+          var ang = (Math.PI * 2 * i) / n - Math.PI / 2;
+          return [(cx + r * ratio * Math.cos(ang)).toFixed(1), (cy + r * ratio * Math.sin(ang)).toFixed(1)];
+        }
+        var rings = [0.25, 0.5, 0.75, 1].map(function (rt) {
+          return '<polygon points="' + FLAVOR_AXES.map(function (_, i) { return pt(i, rt).join(','); }).join(' ') + '" fill="none" stroke="#3A3128" />';
+        }).join('');
+        var spokes = FLAVOR_AXES.map(function (_, i) {
+          var p = pt(i, 1);
+          return '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0] + '" y2="' + p[1] + '" stroke="#3A3128" />';
+        }).join('');
+        var poly = FLAVOR_AXES.map(function (ax, i) {
+          var v = Math.max(0, Math.min(5, Number(f[ax[0]]) || 0));
+          return pt(i, v / 5).join(',');
+        }).join(' ');
+        var labels = FLAVOR_AXES.map(function (ax, i) {
+          var p = pt(i, 1.24);
+          return '<text x="' + p[0] + '" y="' + p[1] + '" fill="#D8CFC3" font-size="10.5" text-anchor="middle" dominant-baseline="central">' + esc(ax[1]) + '</text>';
+        }).join('');
+        return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 ' + sz + ' ' + sz + '">' +
+          rings + spokes +
+          '<polygon points="' + poly + '" fill="rgba(212,163,89,0.28)" stroke="#D4A359" stroke-width="2" />' +
+          labels + '</svg>';
+      }
+
       function updateHeader() {
-        $('hdrCellarCnt').textContent = '(' + cellars.length + ')';
         $('hdrMeetingCnt').textContent = '(' + meetings.length + ')';
-        var hasKey = Boolean(getApiKey());
+        var hasKey = Boolean((window.localStorage.getItem(KEYS.API_KEY) || '').trim());
         $('hdrApiDot').className = 'api-dot' + (hasKey ? ' on' : '');
         $('hdrApiText').textContent = hasKey ? 'API 연결됨' : 'API 설정';
       }
 
-      function switchTab(tab) {
-        state.activeTab = tab;
-        var panels = document.querySelectorAll('.tab-panel');
-        for (var i = 0; i < panels.length; i++) panels[i].classList.add('hidden');
-        var target = $('tab-' + tab);
-        if (target) target.classList.remove('hidden');
-        var btns = document.querySelectorAll('.nav-btn');
-        for (var j = 0; j < btns.length; j++) {
-          btns[j].classList.toggle('active', btns[j].getAttribute('data-tab') === tab);
-        }
-        if (tab === 'batch') renderBatchTable();
-        if (tab === 'cellar') renderCellars();
-        if (tab === 'meetings') renderMeetings();
-      }
-
-      /* ---------- Reset Confirm Helper ---------- */
-      function renderResetControl(containerId, flagKey) {
-        var el = $(containerId);
-        if (!el) return;
-        if (state[flagKey]) {
-          el.innerHTML =
-            '<span style="display:inline-flex; gap:6px;">' +
-              '<button type="button" class="btn btn-secondary btn-sm" data-action="reset-cancel" data-flag="' + flagKey + '">취소</button>' +
-              '<button type="button" class="btn btn-danger btn-sm" data-action="reset-confirm">삭제 확인</button>' +
-            '</span>';
-        } else {
-          el.innerHTML = '<button type="button" class="btn btn-danger btn-sm" data-action="reset-ask" data-flag="' + flagKey + '">전체 데이터 초기화</button>';
-        }
-      }
-
-      /* ---------- TAB 1: SEARCH ---------- */
-      function renderSearchResult() {
-        var wrap = $('searchResultWrap');
-        var r = state.searchResult;
-        if (!r) { wrap.innerHTML = ''; return; }
-        var p = getUnitPrice(r);
-        wrap.innerHTML =
-          '<div class="card">' +
-            '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:12px;">' +
-              '<div>' +
-                '<div style="font-size:0.74rem; color:var(--accent-hi); font-weight:700; margin-bottom:3px;">' + esc(r.sourceLabel || '검색 결과') + '</div>' +
-                '<h2 class="serif" style="font-size:1.28rem;">' + esc(r.name) + '</h2>' +
-                '<p style="font-size:0.82rem; color:var(--muted);">' + esc(r.distillery || '증류소 미상') + ' · ' + esc(r.age || 'NAS') + '</p>' +
-              '</div>' +
-              '<div style="text-align:right;">' +
-                '<div style="font-size:0.74rem; color:var(--muted);">국내 추정가 / 평점</div>' +
-                '<div style="font-size:1.05rem; font-weight:700; color:var(--accent-hi);">' + (p ? fmtWon(p) : '미상') + ' · ' + esc(r.rating || '-') + '점</div>' +
-              '</div>' +
-            '</div>' +
-            '<div class="grid-2" style="align-items:center;">' +
-              '<div style="display:flex; flex-direction:column; gap:8px;">' +
-                '<div class="card-soft"><strong style="font-size:0.76rem; color:var(--accent-hi);">Nose (향)</strong><p style="font-size:0.82rem; margin-top:2px;">' + esc(r.nose || '-') + '</p></div>' +
-                '<div class="card-soft"><strong style="font-size:0.76rem; color:var(--accent-hi);">Palate (맛)</strong><p style="font-size:0.82rem; margin-top:2px;">' + esc(r.palate || '-') + '</p></div>' +
-                '<div class="card-soft"><strong style="font-size:0.76rem; color:var(--accent-hi);">Finish (여운)</strong><p style="font-size:0.82rem; margin-top:2px;">' + esc(r.finish || '-') + '</p></div>' +
-              '</div>' +
-              '<div style="display:flex; flex-direction:column; align-items:center; justify-content:center;">' +
-                renderRadarSvg(r.flavor, 220) +
-                '<div style="font-size:0.72rem; color:var(--muted);">6축 플레이버 레이더 (단맛·스모키·과일향·스파이시·바디감·피니시)</div>' +
-              '</div>' +
-            '</div>' +
-          '</div>';
-      }
-
-      function applyPreset(key) {
-        var found = REFERENCE_DB.find(function (x) { return x.key === key; });
-        if (!found) return;
-        $('sName').value = found.name;
-        $('sDistillery').value = found.distillery;
-        $('sAge').value = found.age;
-        $('sPrice').value = found.domesticPriceKrw;
-        $('sQty').value = 1;
-        state.searchResult = Object.assign({ sourceLabel: '내장 레퍼런스 DB (API 불필요)' }, found);
-        setBanner('searchBanner', '');
-        renderSearchResult();
-        toast(found.name + ' 정보를 불러왔습니다.');
-      }
-
-      function runSearch() {
-        var name = $('sName').value.trim();
-        if (!name) { toast('위스키명을 입력하세요.', true); return; }
-        var ref = lookupRef(name);
-        if (!getApiKey()) {
-          if (ref) {
-            state.searchResult = Object.assign({ sourceLabel: '내장 레퍼런스 DB (API 미설정)' }, ref);
-            if (!$('sDistillery').value) $('sDistillery').value = ref.distillery;
-            if (!$('sAge').value) $('sAge').value = ref.age;
-            if (!$('sPrice').value) $('sPrice').value = ref.domesticPriceKrw;
-            setBanner('searchBanner', 'API 키가 없어 내장 DB 결과를 표시했습니다.', 'warn', true);
-            renderSearchResult();
-          } else {
-            state.searchResult = {
-              sourceLabel: '직접 입력 정보',
-              name: name,
-              distillery: $('sDistillery').value.trim(),
-              age: $('sAge').value.trim() || 'NAS',
-              domesticPriceKrw: parseKrwNumber($('sPrice').value),
-              rating: '-',
-              nose: $('sNotes').value.trim() || 'API 키를 등록하면 AI 테이스팅 노트를 조회할 수 있습니다.',
-              palate: '-',
-              finish: '-',
-              flavor: { sweet: 3, smoky: 2, fruity: 3, spicy: 3, body: 3, finish: 3 }
-            };
-            setBanner('searchBanner', 'API 키가 미설정되어 입력한 정보만 표시했습니다.', 'warn', true);
-            renderSearchResult();
-          }
-          return;
-        }
-        var btn = $('btnDoSearch');
-        btn.disabled = true;
-        btn.textContent = '검색 중...';
-        var prompt = '위스키 정보를 한국어로 분석해 순수 JSON 객체로만 반환하세요(코드블록 금지).\n' +
-          '키: name, distillery, age, domesticPriceKrw(원화 정수), rating, nose, palate, finish, flavor(객체: sweet, smoky, fruity, spicy, body, finish 각 1~5 정수).\n' +
-          '입력: ' + name + ' ' + $('sDistillery').value + ' ' + $('sAge').value;
-        callGemini({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { responseMimeType: 'application/json' }
-        }).then(function (res) {
-          var text = res && res.candidates && res.candidates[0] && res.candidates[0].content && res.candidates[0].content.parts && res.candidates[0].content.parts[0] ? res.candidates[0].content.parts[0].text : '';
-          var obj = extractJson(text);
-          if (!obj || !obj.name) throw new Error('응답 파싱 실패');
-          obj.domesticPriceKrw = parseKrwNumber(obj.domesticPriceKrw) || lookupRefPrice(obj.name);
-          obj.sourceLabel = 'Gemini AI 검색 결과';
-          state.searchResult = obj;
-          if (obj.distillery) $('sDistillery').value = obj.distillery;
-          if (obj.age) $('sAge').value = obj.age;
-          if (obj.domesticPriceKrw) $('sPrice').value = obj.domesticPriceKrw;
-          setBanner('searchBanner', 'AI 검색 완료', 'ok');
-          renderSearchResult();
-        }).catch(function (err) {
-          setBanner('searchBanner', 'API 오류: ' + err.message, 'err', true);
-          if (ref) {
-            state.searchResult = Object.assign({ sourceLabel: '내장 DB (API 오류 폴백)' }, ref);
-            renderSearchResult();
-          }
-        }).finally(function () {
-          btn.disabled = false;
-          btn.textContent = '검색 (API/로컬 자동)';
-        });
-      }
-
-      /* ---------- TAB 2: BATCH ---------- */
-      function parseBatchLocal(raw) {
-        var defaultVault = $('batchDefaultVault').value || '선용보관함';
-        var lines = String(raw || '').split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
-        var out = [];
-        for (var i = 0; i < lines.length; i++) {
-          var line = lines[i];
-          var status = '미개봉';
-          if (/바틀킬|완음/.test(line)) status = '바틀킬';
-          else if (/개봉/.test(line) && !/미개봉/.test(line)) status = '개봉';
-
-          var name = '', spec = '', qty = 1, price = 0;
-          if (line.indexOf('|') !== -1 || line.indexOf('\t') !== -1 || line.split(',').length >= 3) {
-            var sep = line.indexOf('|') !== -1 ? '|' : (line.indexOf('\t') !== -1 ? '\t' : ',');
-            var parts = line.split(sep).map(function (p) { return p.trim(); });
-            name = parts[0] || '';
-            var qm = line.match(/(\d+)\s*병/);
-            if (qm) qty = Math.max(1, Number(qm[1]) || 1);
-            var am = line.match(/(\d{1,2})\s*년|\bNAS\b/i);
-            if (am) spec = am[0].toUpperCase() === 'NAS' ? 'NAS' : am[1] + '년';
-            for (var k = 1; k < parts.length; k++) {
-              var pk = parts[k];
-              if (!pk || /\d+\s*년|\bNAS\b|\d+\s*병|미개봉|개봉|바틀킬|완음/i.test(pk)) continue;
-              var ep = extractPriceFromText(pk);
-              if (ep.price > 0) { price = ep.price; break; }
-              if (/^\d{4,8}$/.test(pk.replace(/,/g, ''))) {
-                var n = parseKrwNumber(pk);
-                if (n >= 10000) { price = n; break; }
-              }
-            }
-            if (!price) price = extractPriceFromText(line).price;
-          } else {
-            var txt = line.replace(/바틀킬|완음|미개봉|개봉/g, ' ');
-            var ep2 = extractPriceFromText(txt);
-            if (ep2.price > 0) { price = ep2.price; txt = txt.replace(ep2.matched, ' '); }
-            var qm2 = txt.match(/(\d+)\s*병/);
-            if (qm2) { qty = Math.max(1, Number(qm2[1]) || 1); txt = txt.replace(qm2[0], ' '); }
-            var am2 = txt.match(/(\d{1,2})\s*년|\bNAS\b/i);
-            if (am2) spec = am2[0].toUpperCase() === 'NAS' ? 'NAS' : am2[1] + '년';
-            name = txt.replace(/\s+/g, ' ').trim();
-          }
-          if (!name) continue;
-          if (!price) price = lookupRefPrice(name);
-          out.push({
-            id: uid('r'),
-            checked: true,
-            name: name,
-            spec: spec,
-            qty: qty,
-            status: status,
-            vault: defaultVault,
-            estimatedPriceKrw: price
-          });
-        }
-        return out;
-      }
-
-      function updateBatchSummary() {
-        var cnt = 0, qty = 0, sum = 0;
-        for (var i = 0; i < state.batchRows.length; i++) {
-          var r = state.batchRows[i];
-          if (r.checked && r.name.trim()) {
-            cnt++;
-            var q = Math.max(1, Number(r.qty) || 1);
-            qty += q;
-            sum += parseKrwNumber(r.estimatedPriceKrw) * q;
-          }
-        }
-        $('batchSelCount').textContent = String(cnt);
-        $('batchSelQty').textContent = String(qty);
-        $('batchSelTotalPrice').textContent = fmtWon(sum);
-      }
-
-      function renderBatchTable() {
-        var tbody = $('batchTableBody');
-        if (!state.batchRows.length) {
-          tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--muted); padding:24px;">등록 대기 항목이 없습니다. 위 텍스트 입력란에서 분리하거나 AI 분석을 실행하세요.</td></tr>';
-          updateBatchSummary();
-          return;
-        }
-        tbody.innerHTML = state.batchRows.map(function (r) {
-          var vOpts = VAULTS.map(function (v) {
-            return '<option value="' + v + '"' + (r.vault === v ? ' selected' : '') + '>' + v + '</option>';
-          }).join('');
-          var sOpts = STATUS_CYCLE.map(function (s) {
-            return '<option value="' + s + '"' + (r.status === s ? ' selected' : '') + '>' + s + '</option>';
-          }).join('');
-          return '<tr data-row-id="' + esc(r.id) + '">' +
-            '<td><input type="checkbox" data-bf="checked"' + (r.checked ? ' checked' : '') + ' /></td>' +
-            '<td><input class="input" style="padding:6px 8px;" data-bf="name" value="' + esc(r.name) + '" /></td>' +
-            '<td><input class="input" style="padding:6px 8px;" data-bf="spec" value="' + esc(r.spec) + '" placeholder="증류소 / 숙성" /></td>' +
-            '<td><input class="input" type="number" min="1" style="padding:6px 8px;" data-bf="qty" value="' + Math.max(1, Number(r.qty) || 1) + '" /></td>' +
-            '<td><select class="select" style="padding:6px 8px;" data-bf="status">' + sOpts + '</select></td>' +
-            '<td><select class="select" style="padding:6px 8px;" data-bf="vault">' + vOpts + '</select></td>' +
-            '<td><input class="input" type="number" min="0" step="1000" style="padding:6px 8px;" data-bf="estimatedPriceKrw" value="' + (parseKrwNumber(r.estimatedPriceKrw) || '') + '" placeholder="0" /></td>' +
-            '<td><button type="button" class="btn btn-danger btn-xs" data-action="batch-del-row" data-id="' + esc(r.id) + '">삭제</button></td>' +
-          '</tr>';
-        }).join('');
-        updateBatchSummary();
-      }
-
-      function commitRowsToCellar(rows) {
-        var added = rows.map(function (r) {
-          var p = parseKrwNumber(r.estimatedPriceKrw);
-          return {
-            id: uid('c'),
-            name: String(r.name).trim(),
-            spec: String(r.spec || '').trim(),
-            qty: Math.max(1, Number(r.qty) || 1),
-            status: STATUS_CYCLE.indexOf(r.status) !== -1 ? r.status : '미개봉',
-            vault: VAULTS.indexOf(r.vault) !== -1 ? r.vault : '선용보관함',
-            domesticPriceKrw: p,
-            purchasePrice: p,
-            price: p
-          };
-        });
-        cellars = added.concat(cellars);
-        safeWriteJson(KEYS.CELLARS, cellars);
+      function renderAll() {
         updateHeader();
-        return added.length;
-      }
+        var totalEntries = meetings.reduce(function (acc, m) { return acc + ((m.bottles && m.bottles.length) || 0); }, 0);
+        $('summaryStats').innerHTML =
+          '<div class="stat-box"><div class="stat-lbl">총 모임 수</div><div class="stat-val">' + meetings.length + '회</div></div>' +
+          '<div class="stat-box"><div class="stat-lbl">누적 위스키 종류</div><div class="stat-val">' + archiveList.length + '종</div></div>' +
+          '<div class="stat-box"><div class="stat-lbl">출품 연인원</div><div class="stat-val">' + totalEntries + '건</div></div>';
 
-      function runBatchAiText() {
-        var raw = ($('batchTextarea').value || '').trim();
-        if (!raw) { toast('분석할 텍스트를 입력하세요.', true); return; }
-        var autoSpec = $('batchAiAutoSpec').checked;
-        var autoCommit = $('batchAiAutoCommit').checked;
-        var defVault = $('batchDefaultVault').value || '선용보관함';
+        var visibleMeetings = state.selectedMeetingId
+          ? meetings.filter(function (m) { return m.id === state.selectedMeetingId; })
+          : meetings;
+        $('btnClearMeetingFilter').classList.toggle('hidden', !state.selectedMeetingId);
 
-        if (!getApiKey()) {
-          var fb = parseBatchLocal(raw);
-          state.batchRows = state.batchRows.concat(fb);
-          renderBatchTable();
-          setBanner('batchBanner', 'API 키가 미설정되어 로컬 파서로 ' + fb.length + '건을 자동 분리했습니다.', 'warn', true);
-          return;
-        }
-
-        var btn = $('btnBatchAiText');
-        btn.disabled = true;
-        btn.textContent = 'AI 분석 중...';
-        setBanner('batchBanner', 'Gemini API로 분석 중입니다...', 'ok');
-
-        var specRule = autoSpec ? '증류소/숙성/특이사항(spec)과 국내 추정가 원화 정수(domesticPriceKrw)를 최대한 채우세요.' : '명시된 정보만 추출하세요.';
-        var prompt = '다음 위스키 목록을 순수 JSON 배열로만 반환하세요(코드블록 금지).\n' +
-          '객체 키: name, spec, qty, status(미개봉|개봉|바틀킬), vault(선용보관함|재호보관함|태환보관함|모임바틀, 기본 "' + defVault + '"), domesticPriceKrw(원화 정수).\n' +
-          specRule + '\n입력:\n' + raw;
-
-        callGemini({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { responseMimeType: 'application/json' }
-        }).then(function (res) {
-          var text = res && res.candidates && res.candidates[0] && res.candidates[0].content && res.candidates[0].content.parts && res.candidates[0].content.parts[0] ? res.candidates[0].content.parts[0].text : '';
-          var arr = extractJson(text);
-          if (!Array.isArray(arr) || !arr.length) throw new Error('추출 결과 없음');
-          var parsed = arr.filter(function (x) { return x && x.name; }).map(function (x) {
-            return {
-              id: uid('r'),
-              checked: true,
-              name: String(x.name).trim(),
-              spec: String(x.spec || '').trim(),
-              qty: Math.max(1, Number(x.qty) || 1),
-              status: STATUS_CYCLE.indexOf(x.status) !== -1 ? x.status : '미개봉',
-              vault: VAULTS.indexOf(x.vault) !== -1 ? x.vault : defVault,
-              estimatedPriceKrw: parseKrwNumber(x.domesticPriceKrw) || lookupRefPrice(x.name)
-            };
-          });
-          if (autoCommit) {
-            var n = commitRowsToCellar(parsed);
-            setBanner('batchBanner', 'AI 분석 완료: ' + n + '건을 보관함에 바로 등록했습니다.', 'ok');
-            toast(n + '건 보관함 등록 완료');
-          } else {
-            state.batchRows = state.batchRows.concat(parsed);
-            renderBatchTable();
-            setBanner('batchBanner', 'AI 분석 완료: ' + parsed.length + '건을 검토 표에 추가했습니다.', 'ok');
-          }
-        }).catch(function (err) {
-          var fb2 = parseBatchLocal(raw);
-          state.batchRows = state.batchRows.concat(fb2);
-          renderBatchTable();
-          setBanner('batchBanner', 'API 오류(' + err.message + ') — 로컬 파서로 ' + fb2.length + '건을 전환 분리했습니다.', 'err', true);
-        }).finally(function () {
-          btn.disabled = false;
-          btn.textContent = 'AI 텍스트 분석 + 추정가 조회 (API)';
-        });
-      }
-
-      /* ---------- Batch Photos ---------- */
-      function renderBatchPhotoThumbs() {
-        var wrap = $('batchPhotoThumbs');
-        if (!state.batchPhotos.length) {
-          wrap.innerHTML = '';
-          $('btnBatchPhotoRun').classList.add('hidden');
-          $('btnBatchPhotoClear').classList.add('hidden');
-          return;
-        }
-        $('btnBatchPhotoRun').classList.remove('hidden');
-        $('btnBatchPhotoClear').classList.remove('hidden');
-        wrap.innerHTML = state.batchPhotos.map(function (p) {
-          return '<img src="' + p.dataUrl + '" alt="업로드 사진" style="width:68px; height:68px; object-fit:cover; border-radius:8px; border:1px solid var(--border-hi);" />';
-        }).join('');
-      }
-
-      function handleBatchPhotoFiles(files) {
-        Array.prototype.slice.call(files || []).forEach(function (file) {
-          if (!file || !file.type || file.type.indexOf('image/') !== 0) return;
-          var reader = new FileReader();
-          reader.onload = function (ev) {
-            var img = new Image();
-            img.onload = function () {
-              var maxSide = 1024, w = img.width, h = img.height;
-              if (w > maxSide || h > maxSide) {
-                var r = Math.min(maxSide / w, maxSide / h);
-                w = Math.round(w * r);
-                h = Math.round(h * r);
-              }
-              var canvas = document.createElement('canvas');
-              canvas.width = w;
-              canvas.height = h;
-              canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-              var dataUrl = canvas.toDataURL('image/jpeg', 0.8);
-              state.batchPhotos.push({ dataUrl: dataUrl, base64: dataUrl.split(',')[1] || '', mime: 'image/jpeg' });
-              renderBatchPhotoThumbs();
-            };
-            img.src = ev.target.result;
-          };
-          reader.readAsDataURL(file);
-        });
-      }
-
-      function runBatchPhotoVision() {
-        if (!state.batchPhotos.length) return;
-        if (!getApiKey()) {
-          setBanner('batchPhotoBanner', '사진 분석에는 Gemini API 키가 필요합니다.', 'warn', true);
-          return;
-        }
-        var btn = $('btnBatchPhotoRun');
-        btn.disabled = true;
-        btn.textContent = '분석 중...';
-        var defVault = $('batchDefaultVault').value || '선용보관함';
-        var parts = [{ text: '사진 속 모든 위스키 라벨을 순수 JSON 배열로 추출하세요. 키: name, spec, qty, domesticPriceKrw(원화 정수).' }];
-        state.batchPhotos.forEach(function (p) {
-          parts.push({ inline_data: { mime_type: p.mime, data: p.base64 } });
-        });
-        callGemini({
-          contents: [{ parts: parts }],
-          generationConfig: { responseMimeType: 'application/json' }
-        }).then(function (res) {
-          var text = res && res.candidates && res.candidates[0] && res.candidates[0].content && res.candidates[0].content.parts && res.candidates[0].content.parts[0] ? res.candidates[0].content.parts[0].text : '';
-          var arr = extractJson(text);
-          if (!Array.isArray(arr) || !arr.length) throw new Error('인식된 항목 없음');
-          var parsed = arr.filter(function (x) { return x && x.name; }).map(function (x) {
-            return {
-              id: uid('r'),
-              checked: true,
-              name: String(x.name).trim(),
-              spec: String(x.spec || '').trim(),
-              qty: Math.max(1, Number(x.qty) || 1),
-              status: '미개봉',
-              vault: defVault,
-              estimatedPriceKrw: parseKrwNumber(x.domesticPriceKrw) || lookupRefPrice(x.name)
-            };
-          });
-          state.batchRows = state.batchRows.concat(parsed);
-          renderBatchTable();
-          setBanner('batchPhotoBanner', '사진에서 ' + parsed.length + '건을 추출해 검토 표에 추가했습니다.', 'ok');
-        }).catch(function (err) {
-          setBanner('batchPhotoBanner', '사진 분석 오류: ' + err.message, 'err', true);
-        }).finally(function () {
-          btn.disabled = false;
-          btn.textContent = 'AI 사진 분석 (API)';
-        });
-      }
-
-      /* ---------- TAB 3: CELLAR ---------- */
-      function renderCellars() {
-        renderResetControl('cellarResetWrap', 'resetConfirmCellar');
-
-        var tabs = ['전체'].concat(VAULTS);
-        $('cellarVaultTabs').innerHTML = tabs.map(function (t) {
-          var cnt = t === '전체' ? cellars.length : cellars.filter(function (c) { return c.vault === t; }).length;
-          var dot = t === '전체' ? '' : '<span class="v-dot" style="background:' + VAULT_META[t].color + ';"></span>';
-          return '<button type="button" class="sub-tab' + (state.vaultTab === t ? ' active' : '') + '" data-action="vault-tab" data-vault="' + t + '">' + dot + t + ' (' + cnt + ')</button>';
-        }).join('');
-
-        var list = state.vaultTab === '전체' ? cellars : cellars.filter(function (c) { return c.vault === state.vaultTab; });
-        var totalQty = 0, totalValue = 0;
-        list.forEach(function (b) {
-          var q = Math.max(1, Number(b.qty) || 1);
-          totalQty += q;
-          totalValue += getUnitPrice(b) * q;
-        });
-
-        $('cellarStats').innerHTML =
-          '<div class="stat-box"><div class="stat-lbl">총 종류 수</div><div class="stat-val">' + list.length + '종</div></div>' +
-          '<div class="stat-box"><div class="stat-lbl">총 병 수</div><div class="stat-val gold">' + totalQty + '병</div></div>' +
-          '<div class="stat-box"><div class="stat-lbl">추정 보유 가치</div><div class="stat-val gold">' + fmtWon(totalValue) + '</div></div>';
-
-        var wrap = $('cellarListWrap');
-        if (!list.length) {
-          wrap.innerHTML = '<div class="empty-state">등록된 위스키가 없습니다. [위스키 검색] 또는 [일괄 등록]에서 추가해 보세요.</div>';
-          return;
-        }
-        wrap.innerHTML = '<div class="bottle-grid">' + list.map(function (b) {
-          var vm = VAULT_META[b.vault] || VAULT_META['선용보관함'];
-          var stCls = b.status === '미개봉' ? 'st-sealed' : (b.status === '개봉' ? 'st-open' : 'st-kill');
-          var up = getUnitPrice(b);
-          var q = Math.max(1, Number(b.qty) || 1);
-          var isDel = state.cellarDelConfirmId === b.id;
-          return '<div class="bottle-card">' +
-            '<div class="bottle-top">' +
-              '<div>' +
-                '<span class="v-badge ' + vm.cls + '"><span class="v-dot" style="background:' + vm.color + ';"></span>' + esc(b.vault) + '</span>' +
-                '<div class="bottle-name" style="margin-top:6px;">' + esc(b.name) + '</div>' +
-                '<div class="bottle-meta">' + esc(b.spec || '스펙 미입력') + '</div>' +
+        var mWrap = $('meetingListWrap');
+        if (!visibleMeetings.length) {
+          mWrap.innerHTML = '<div class="empty-state">등록된 모임 노트가 없습니다. [+ 새 모임 노트 작성] 버튼을 눌러 시작하세요.</div>';
+        } else {
+          mWrap.innerHTML = '<div class="list-grid">' + visibleMeetings.map(function (m) {
+            var bs = m.bottles || [];
+            var isDel = state.delMeetingId === m.id;
+            return '<div class="item-card">' +
+              '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">' +
+                '<div><div style="font-size:0.74rem; color:var(--muted);">' + esc(m.date || '-') + (m.location ? ' · ' + esc(m.location) : '') + '</div>' +
+                '<div style="font-size:1.02rem; font-weight:700;">' + esc(m.title || '모임') + '</div></div>' +
+                '<span class="count-pill" style="cursor:default;">' + bs.length + '병</span>' +
               '</div>' +
-              '<button type="button" class="st-btn ' + stCls + '" data-action="cycle-status" data-id="' + esc(b.id) + '" title="클릭하여 상태 전환">' + esc(b.status) + '</button>' +
-            '</div>' +
-            '<div style="font-size:0.82rem; color:var(--text-2);">' +
-              '추정가: <strong style="color:var(--accent-hi);">' + (up ? fmtWon(up) : '미입력') + '</strong>' +
-              (up && q > 1 ? ' <span style="color:var(--muted);">(합계 ' + fmtWon(up * q) + ')</span>' : '') +
-            '</div>' +
-            '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:auto;">' +
-              '<div class="qty-stepper">' +
-                '<button type="button" data-action="qty-dec" data-id="' + esc(b.id) + '">−</button>' +
-                '<span>' + q + '병</span>' +
-                '<button type="button" data-action="qty-inc" data-id="' + esc(b.id) + '">+</button>' +
+              '<div style="font-size:0.8rem; color:var(--text-2);">' +
+                (bs.length ? bs.map(function (b) {
+                  var sum = bottleSummary(b);
+                  return '<div style="margin-bottom:8px; padding-bottom:6px; border-bottom:1px solid var(--border);">' +
+                    '<div>• <strong>' + esc(b.name) + '</strong></div>' +
+                    '<div style="font-size:0.73rem; color:var(--accent-hi); margin-top:2px;">' + formatAutoSummaryLine(sum) + '</div>' +
+                    '<div class="member-badges">' +
+                      '<span class="m-chip" style="color:#E6BC7A;">선용 ' + sum.totals[0].toFixed(1) + '</span>' +
+                      '<span class="m-chip" style="color:#86EFAC;">재호 ' + sum.totals[1].toFixed(1) + '</span>' +
+                      '<span class="m-chip" style="color:#93C5FD;">태환 ' + sum.totals[2].toFixed(1) + '</span>' +
+                    '</div>' +
+                    (b.note ? '<div style="font-size:0.73rem; color:var(--muted); margin-top:3px;">메모: ' + esc(b.note) + '</div>' : '') +
+                  '</div>';
+                }).join('') : '라인업 없음') +
               '</div>' +
-              '<div style="display:flex; gap:6px;">' +
+              '<div style="display:flex; justify-content:flex-end; gap:6px; margin-top:auto;">' +
+                '<button type="button" class="btn btn-secondary btn-xs" data-action="mm-edit" data-id="' + esc(m.id) + '">수정</button>' +
+                '<button type="button" class="btn btn-soft btn-xs" data-action="mm-compare" data-id="' + esc(m.id) + '">비교 표</button>' +
                 (isDel
-                  ? '<button type="button" class="btn btn-secondary btn-xs" data-action="cdel-cancel">취소</button><button type="button" class="btn btn-danger btn-xs" data-action="cdel-confirm" data-id="' + esc(b.id) + '">삭제 확인</button>'
-                  : '<button type="button" class="btn btn-danger btn-xs" data-action="cdel-ask" data-id="' + esc(b.id) + '">삭제</button>') +
+                  ? '<button type="button" class="btn btn-secondary btn-xs" data-action="mdel-cancel">취소</button><button type="button" class="btn btn-danger btn-xs" data-action="mdel-confirm" data-id="' + esc(m.id) + '">삭제 확인</button>'
+                  : '<button type="button" class="btn btn-danger btn-xs" data-action="mdel-ask" data-id="' + esc(m.id) + '">삭제</button>') +
               '</div>' +
-            '</div>' +
+            '</div>';
+          }).join('') + '</div>';
+        }
+
+        var q = normName(state.archiveFilter);
+        var filteredArchive = q
+          ? archiveList.filter(function (a) { return normName(a.name).indexOf(q) !== -1 || normName(a.spec).indexOf(q) !== -1; })
+          : archiveList;
+        $('btnClearArchiveFilter').classList.toggle('hidden', !state.archiveFilter);
+
+        var aWrap = $('archiveListWrap');
+        if (!filteredArchive.length) {
+          aWrap.innerHTML = '<div class="empty-state">보관된 위스키가 없습니다. 모임에서 위스키를 등록하면 자동으로 쌓입니다.</div>';
+        } else {
+          aWrap.innerHTML = '<div class="list-grid">' + filteredArchive.map(function (a) {
+            var mid = (a.meetingIds && a.meetingIds[0]) || '';
+            return '<div class="item-card">' +
+              '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">' +
+                '<div><div style="font-size:0.98rem; font-weight:700;">' + esc(a.name) + '</div>' +
+                '<div style="font-size:0.75rem; color:var(--muted);">' + esc(a.spec || '스펙 미입력') + '</div></div>' +
+                '<button type="button" class="count-pill" data-action="filter-by-meeting" data-id="' + esc(mid) + '">' + a.count + '회 가져옴</button>' +
+              '</div>' +
+              '<div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">' +
+                '<div style="font-size:0.76rem; color:var(--text-2); line-height:1.6;">' +
+                  '<div style="color:var(--accent-hi);">노즈 평균 ' + a.avgNose.toFixed(1) + '/10</div>' +
+                  '<div style="color:var(--accent-hi);">팔렛트 평균 ' + a.avgPalate.toFixed(1) + '/10</div>' +
+                  '<div style="color:var(--accent-hi);">피니쉬 평균 ' + a.avgFinish.toFixed(1) + '/10</div>' +
+                  '<div style="margin-top:4px;">총점 평균: <strong style="color:var(--accent-hi);">' + (a.avg30 ? a.avg30.toFixed(1) + '/30점' : '-') + '</strong></div>' +
+                  '<div style="color:var(--muted); font-size:0.72rem;">최근: ' + esc(a.lastDate || '-') + '</div>' +
+                '</div>' +
+                '<div style="flex-shrink:0;">' + renderTriangleSvg(a.avgNose, a.avgPalate, a.avgFinish, 120) + '</div>' +
+              '</div>' +
+            '</div>';
+          }).join('') + '</div>';
+        }
+      }
+
+      /* Integrated Search inside Meeting Modal */
+      function lookupReferenceDb(query) {
+        var q = normName(query);
+        if (!q) return null;
+        for (var i = 0; i < REFERENCE_DB.length; i++) {
+          var item = REFERENCE_DB[i];
+          if (normName(item.name).indexOf(q) !== -1 || q.indexOf(item.key) !== -1) return item;
+          for (var j = 0; j < item.keywords.length; j++) {
+            var kw = normName(item.keywords[j]);
+            if (q.indexOf(kw) !== -1 || kw.indexOf(q) !== -1) return item;
+          }
+        }
+        return null;
+      }
+
+      function getSuggestions(query) {
+        var q = normName(query);
+        var out = [];
+        for (var i = 0; i < archiveList.length; i++) {
+          var a = archiveList[i];
+          if (!q || normName(a.name).indexOf(q) !== -1 || normName(a.spec).indexOf(q) !== -1) {
+            out.push({ source: 'archive', tag: a.count + '회 가져옴', name: a.name, spec: a.spec || '누적 위스키', desc: '이전 모임에서 ' + a.count + '회 출품된 위스키입니다.' });
+          }
+        }
+        for (var j = 0; j < REFERENCE_DB.length; j++) {
+          var db = REFERENCE_DB[j];
+          if (out.some(function (x) { return normName(x.name) === normName(db.name); })) continue;
+          if (!q || normName(db.name).indexOf(q) !== -1 || db.keywords.some(function (k) { return normName(k).indexOf(q) !== -1; })) {
+            out.push({ source: 'db', tag: '내장 DB', name: db.name, spec: db.spec, desc: db.desc, rating: db.rating, domesticPriceKrw: db.domesticPriceKrw, foreignPriceKrw: db.foreignPriceKrw });
+          }
+        }
+        return out.slice(0, 8);
+      }
+
+      function hideSuggestDropdown() {
+        var dd = $('mmSuggestDropdown');
+        if (dd) dd.classList.add('hidden');
+      }
+
+      function renderSuggestDropdown(forceShow) {
+        var dd = $('mmSuggestDropdown'), inp = $('mmSearchName');
+        if (!dd || !inp) return;
+        var q = inp.value.trim();
+        if (!forceShow && !q) { hideSuggestDropdown(); return; }
+        var items = getSuggestions(q);
+        if (!items.length) { hideSuggestDropdown(); return; }
+        dd.innerHTML = items.map(function (it, idx) {
+          return '<button type="button" class="suggest-item" data-action="mm-pick-suggest" data-sidx="' + idx + '">' +
+            '<span><strong style="display:block; font-size:0.85rem;">' + esc(it.name) + '</strong><span style="font-size:0.73rem; color:var(--muted);">' + esc(it.spec) + '</span></span>' +
+            '<span class="suggest-tag ' + (it.source === 'db' ? 'db' : '') + '">' + esc(it.tag) + '</span>' +
+          '</button>';
+        }).join('');
+        dd._items = items;
+        dd.classList.remove('hidden');
+      }
+
+      function setMmSearchBanner(msg, type) {
+        var el = $('mmSearchBanner');
+        if (!el) return;
+        if (!msg) { el.className = 'banner hidden'; el.textContent = ''; return; }
+        el.className = 'banner ' + (type || '');
+        el.textContent = msg;
+      }
+
+      function renderMmSearchPreview(info) {
+        var box = $('mmSearchPreview');
+        state.searchedWhisky = info || null;
+        if (!info) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+        var priceText = '';
+        if (info.domesticPriceKrw || info.foreignPriceKrw) {
+          var minP = Math.min.apply(null, [info.domesticPriceKrw, info.foreignPriceKrw].filter(function (v) { return v > 0; }));
+          priceText = ' · 최저 추정가 ' + fmtWon(minP) + (info.rating ? ' · 평점 ' + info.rating : '');
+        }
+        box.classList.remove('hidden');
+        box.innerHTML =
+          '<div>' +
+            '<div style="font-size:0.72rem; color:var(--accent-hi); font-weight:700;">' + esc(info.sourceLabel || '검색 결과') + esc(priceText) + '</div>' +
+            '<div style="font-size:0.96rem; font-weight:700; margin-top:2px;">' + esc(info.name) + '</div>' +
+            '<div style="font-size:0.76rem; color:var(--muted);">' + esc(info.spec || '') + '</div>' +
+            (info.desc ? '<div style="font-size:0.8rem; color:var(--text-2); margin-top:4px;">' + esc(info.desc) + '</div>' : '') +
+          '</div>' +
+          '<div style="display:flex; flex-direction:column; align-items:center; gap:6px;">' +
+            '<button type="button" class="btn btn-primary btn-xs" data-action="mm-add-searched">이 결과 추가</button>' +
           '</div>';
-        }).join('') + '</div>';
       }
 
-      /* ---------- TAB 4: MEETINGS ---------- */
-      function openMeetingModal() {
-        state.meetingDraft = {
-          id: uid('m'),
-          title: '',
-          date: new Date().toISOString().slice(0, 10),
-          location: '',
-          bottles: []
-        };
-        $('mmTitle').value = '';
-        $('mmDate').value = state.meetingDraft.date;
-        $('mmLocation').value = '';
-        $('mmManualName').value = '';
-        renderMeetingPicker();
-        renderMeetingBottles();
-        openModal('meetingModal');
+      function discoverAndCallGemini(promptText) {
+        var key = (window.localStorage.getItem(KEYS.API_KEY) || '').trim();
+        if (!key) return Promise.reject(new Error('API 키 미설정'));
+        var model = (window.localStorage.getItem(KEYS.API_MODEL) || 'gemini-3.5-flash-lite').replace(/^models\//, '').trim();
+        function attempt(m, retried) {
+          var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':generateContent?key=' + encodeURIComponent(key);
+          return fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }], generationConfig: { responseMimeType: 'application/json' } })
+          }).then(function (res) {
+            if (res.status === 404 && !retried) {
+              return fetch('https://generativelanguage.googleapis.com/v1beta/models?key=' + encodeURIComponent(key))
+                .then(function (r) { return r.json(); })
+                .then(function (d) {
+                  var ms = (d && d.models || []).map(function (x) { return String(x.name || '').replace(/^models\//, ''); });
+                  var picked = ms.find(function (n) { return n.indexOf('gemini') !== -1 && n.indexOf('flash') !== -1; }) || 'gemini-2.5-flash';
+                  window.localStorage.setItem(KEYS.API_MODEL, picked);
+                  return attempt(picked, true);
+                });
+            }
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          });
+        }
+        return attempt(model, false);
       }
 
-      function renderMeetingPicker() {
-        var wrap = $('mmPickerList');
-        if (!cellars.length) {
-          wrap.innerHTML = '<div style="font-size:0.8rem; color:var(--muted); padding:8px; text-align:center;">보관함에 등록된 위스키가 없습니다. 아래에서 직접 추가하세요.</div>';
+      function addBottleToDraft(info) {
+        if (!state.draft) return;
+        state.draft.bottles.push({
+          name: String(info.name || '').trim(),
+          spec: String(info.spec || '').trim(),
+          scores: emptyScores(),
+          note: ''
+        });
+        renderDraftBottles();
+        toast(info.name + ' 라인업에 추가되었습니다.');
+      }
+
+      function openMeetingModal(editId) {
+        var existing = editId ? meetings.find(function (m) { return m.id === editId; }) : null;
+        if (existing) {
+          state.editingId = existing.id;
+          state.draft = JSON.parse(JSON.stringify(existing));
+          $('meetingModalTitle').textContent = '모임 테이스팅 노트 수정';
+        } else {
+          state.editingId = null;
+          state.draft = { id: uid('m'), title: '', date: new Date().toISOString().slice(0, 10), location: '', bottles: [] };
+          $('meetingModalTitle').textContent = '모임 테이스팅 노트 작성';
+        }
+        $('mmTitle').value = state.draft.title || '';
+        $('mmDate').value = state.draft.date || '';
+        $('mmLocation').value = state.draft.location || '';
+        $('mmSearchName').value = '';
+        $('mmManualSpec').value = '';
+        hideSuggestDropdown();
+        setMmSearchBanner('');
+        renderMmSearchPreview(null);
+        renderDraftQuickArchive();
+        renderDraftBottles();
+        $('meetingModal').classList.add('open');
+      }
+
+      function renderDraftQuickArchive() {
+        var wrap = $('mmArchiveQuickList');
+        if (!archiveList.length) {
+          wrap.innerHTML = '<span style="font-size:0.75rem; color:var(--muted);">아직 누적된 위스키가 없습니다.</span>';
           return;
         }
-        var selectedIds = state.meetingDraft.bottles.map(function (b) { return b.cellarId; });
-        wrap.innerHTML = cellars.map(function (c) {
-          var checked = selectedIds.indexOf(c.id) !== -1;
-          var vm = VAULT_META[c.vault] || VAULT_META['선용보관함'];
-          return '<label class="picker-item" style="cursor:pointer;">' +
-            '<span style="display:flex; align-items:center; gap:8px;">' +
-              '<input type="checkbox" data-action="mm-toggle-cellar" data-id="' + esc(c.id) + '"' + (checked ? ' checked' : '') + ' />' +
-              '<span class="v-dot" style="background:' + vm.color + ';"></span>' +
-              '<span style="font-size:0.84rem;">' + esc(c.name) + '</span>' +
-            '</span>' +
-            '<span style="font-size:0.74rem; color:var(--muted);">' + esc(c.vault) + '</span>' +
-          '</label>';
+        wrap.innerHTML = archiveList.map(function (a) {
+          return '<button type="button" class="btn btn-secondary btn-xs" data-action="mm-add-archive" data-name="' + esc(a.name) + '" data-spec="' + esc(a.spec || '') + '">+ ' + esc(a.name) + ' (' + a.count + '회)</button>';
         }).join('');
       }
 
-      function renderMeetingBottles() {
-        var wrap = $('mmBottlesWrap');
-        var bs = state.meetingDraft.bottles;
+      function renderDraftBottles() {
+        var wrap = $('mmBottlesWrap'), bs = state.draft.bottles;
         if (!bs.length) {
-          wrap.innerHTML = '<div style="font-size:0.8rem; color:var(--muted); padding:8px;">선택된 라인업이 없습니다.</div>';
+          wrap.innerHTML = '<div class="empty-state">라인업이 비어 있습니다. 위에서 검색하거나 프리셋/누적 리스트에서 추가하세요.</div>';
           return;
         }
         wrap.innerHTML = bs.map(function (b, idx) {
-          return '<div class="card-soft" style="margin-bottom:8px; background:#14110F;">' +
-            '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">' +
-              '<strong>' + esc(b.name) + ' <span style="font-size:0.75rem; color:var(--muted);">(' + esc(b.vault) + ')</span></strong>' +
-              '<button type="button" class="btn btn-danger btn-xs" data-action="mm-remove-bottle" data-idx="' + idx + '">제거</button>' +
+          var sc = b.scores || emptyScores(), sum = bottleSummary(b);
+          var memberBoxes = MEMBERS.map(function (m) {
+            var ms = sc[m.key] || { nose: 0, palate: 0, finish: 0 };
+            return '<div class="member-box">' +
+              '<div class="member-head"><span style="color:' + m.color + ';">● ' + m.name + '</span><span id="mtot_' + idx + '_' + m.key + '">' + memberTotal(ms).toFixed(1) + '/30</span></div>' +
+              '<div class="member-3col">' +
+                '<div><label class="fld">노즈</label><input class="input" type="number" min="0" max="10" step="0.5" data-bidx="' + idx + '" data-mem="' + m.key + '" data-part="nose" value="' + ms.nose + '" /></div>' +
+                '<div><label class="fld">팔렛트</label><input class="input" type="number" min="0" max="10" step="0.5" data-bidx="' + idx + '" data-mem="' + m.key + '" data-part="palate" value="' + ms.palate + '" /></div>' +
+                '<div><label class="fld">피니쉬</label><input class="input" type="number" min="0" max="10" step="0.5" data-bidx="' + idx + '" data-mem="' + m.key + '" data-part="finish" value="' + ms.finish + '" /></div>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+
+          return '<div class="card-soft" style="margin-bottom:10px; background:#120F0C;">' +
+            '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">' +
+              '<div><strong>' + esc(b.name) + '</strong> <span style="font-size:0.75rem; color:var(--muted);">' + esc(b.spec || '') + '</span></div>' +
+              '<div style="display:flex; align-items:center; gap:8px;">' +
+                '<span id="bavg_' + idx + '" style="font-size:0.82rem; font-weight:700; color:var(--accent-hi);">총점 평균 ' + sum.avg30.toFixed(1) + '/30</span>' +
+                '<button type="button" class="btn btn-danger btn-xs" data-action="mm-rm-bottle" data-idx="' + idx + '">제거</button>' +
+              '</div>' +
             '</div>' +
-            '<div class="grid-2">' +
-              '<div><label class="fld">멤버 평점 (0~100)</label><input class="input" type="number" min="0" max="100" data-mb-idx="' + idx + '" data-mb-field="score" value="' + esc(b.score) + '" /></div>' +
-              '<div><label class="fld">테이스팅 노트</label><input class="input" type="text" data-mb-idx="' + idx + '" data-mb-field="note" value="' + esc(b.note) + '" placeholder="향·맛·여운 한줄평" /></div>' +
+            '<div class="score-grid-3" style="margin-bottom:10px;">' + memberBoxes + '</div>' +
+            '<div class="avg-summary-box">' +
+              '<div id="bsumline_' + idx + '" class="avg-summary-text">' + formatAutoSummaryLine(sum) + '</div>' +
+              '<div class="grid-2" style="align-items:center;">' +
+                '<div>' +
+                  '<div class="avg-bar-row"><span style="color:var(--text-2);">노즈</span><div class="avg-bar-track"><div id="bbar_n_' + idx + '" class="avg-bar-fill" style="width:' + (sum.avgNose * 10).toFixed(1) + '%;"></div></div><span id="bval_n_' + idx + '" style="text-align:right; color:var(--accent-hi);">' + sum.avgNose.toFixed(1) + '/10</span></div>' +
+                  '<div class="avg-bar-row"><span style="color:var(--text-2);">팔렛트</span><div class="avg-bar-track"><div id="bbar_p_' + idx + '" class="avg-bar-fill" style="width:' + (sum.avgPalate * 10).toFixed(1) + '%;"></div></div><span id="bval_p_' + idx + '" style="text-align:right; color:var(--accent-hi);">' + sum.avgPalate.toFixed(1) + '/10</span></div>' +
+                  '<div class="avg-bar-row"><span style="color:var(--text-2);">피니쉬</span><div class="avg-bar-track"><div id="bbar_f_' + idx + '" class="avg-bar-fill" style="width:' + (sum.avgFinish * 10).toFixed(1) + '%;"></div></div><span id="bval_f_' + idx + '" style="text-align:right; color:var(--accent-hi);">' + sum.avgFinish.toFixed(1) + '/10</span></div>' +
+                  '<div style="margin-top:10px;"><label class="fld">한줄 메모 (선택)</label><input class="input" type="text" data-bidx="' + idx + '" data-note="1" value="' + esc(b.note || '') + '" placeholder="예: 쉐리 향이 진하고 피니시가 길다" /></div>' +
+                '</div>' +
+                '<div id="brad_' + idx + '" style="display:flex; justify-content:center;">' + renderTriangleSvg(sum.avgNose, sum.avgPalate, sum.avgFinish, 176) + '</div>' +
+              '</div>' +
             '</div>' +
           '</div>';
         }).join('');
       }
 
-      function renderMeetings() {
-        var wrap = $('meetingListWrap');
-        if (!meetings.length) {
-          wrap.innerHTML = '<div class="empty-state">등록된 모임 테이스팅 노트가 없습니다. [새 모임 노트 작성] 버튼을 눌러 시작해 보세요.</div>';
-          return;
-        }
-        wrap.innerHTML = '<div class="bottle-grid">' + meetings.map(function (m) {
-          var bs = m.bottles || [];
-          var isDel = state.meetingDelConfirmId === m.id;
-          return '<div class="bottle-card">' +
-            '<div class="bottle-top">' +
-              '<div>' +
-                '<div style="font-size:0.74rem; color:var(--muted);">' + esc(m.date || '-') + (m.location ? ' · ' + esc(m.location) : '') + '</div>' +
-                '<div class="bottle-name" style="margin-top:3px;">' + esc(m.title || '제목 없는 모임') + '</div>' +
-              '</div>' +
-              '<span class="v-badge v-group">' + bs.length + '병</span>' +
-            '</div>' +
-            '<div style="font-size:0.8rem; color:var(--text-2);">' +
-              (bs.length ? bs.map(function (b) { return '• ' + esc(b.name) + ' (' + esc(b.score || '-') + '점)'; }).join('<br/>') : '라인업 없음') +
-            '</div>' +
-            '<div style="display:flex; justify-content:flex-end; gap:6px; margin-top:auto;">' +
-              (isDel
-                ? '<button type="button" class="btn btn-secondary btn-xs" data-action="mdel-cancel">취소</button><button type="button" class="btn btn-danger btn-xs" data-action="mdel-confirm" data-id="' + esc(m.id) + '">삭제 확인</button>'
-                : '<button type="button" class="btn btn-danger btn-xs" data-action="mdel-ask" data-id="' + esc(m.id) + '">삭제</button>') +
-            '</div>' +
-          '</div>';
-        }).join('') + '</div>';
+      function updateLiveBottleAverages(idx, b) {
+        var sum = bottleSummary(b);
+        var ba = $('bavg_' + idx);
+        if (ba) ba.textContent = '총점 평균 ' + sum.avg30.toFixed(1) + '/30';
+        var sl = $('bsumline_' + idx);
+        if (sl) sl.textContent = formatAutoSummaryLine(sum);
+        var bn = $('bbar_n_' + idx), vn = $('bval_n_' + idx);
+        if (bn) bn.style.width = (sum.avgNose * 10).toFixed(1) + '%';
+        if (vn) vn.textContent = sum.avgNose.toFixed(1) + '/10';
+        var bp = $('bbar_p_' + idx), vp = $('bval_p_' + idx);
+        if (bp) bp.style.width = (sum.avgPalate * 10).toFixed(1) + '%';
+        if (vp) vp.textContent = sum.avgPalate.toFixed(1) + '/10';
+        var bf = $('bbar_f_' + idx), vf = $('bval_f_' + idx);
+        if (bf) bf.style.width = (sum.avgFinish * 10).toFixed(1) + '%';
+        if (vf) vf.textContent = sum.avgFinish.toFixed(1) + '/10';
+        var br = $('brad_' + idx);
+        if (br) br.innerHTML = renderTriangleSvg(sum.avgNose, sum.avgPalate, sum.avgFinish, 176);
       }
 
-      /* ---------- Export ---------- */
-      function downloadFile(content, filename, mime) {
-        var blob = new Blob([content], { type: mime });
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement('a');
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      function updateLiveBottleAverages(idx, b) {
+        var sum = bottleSummary(b);
+        var ba = $('bavg_' + idx);
+        if (ba) ba.textContent = '총점 평균 ' + sum.avg30.toFixed(1) + '/30';
+        var sl = $('bsumline_' + idx);
+        if (sl) sl.textContent = formatAutoSummaryLine(sum);
+        var bn = $('bbar_n_' + idx), vn = $('bval_n_' + idx);
+        if (bn) bn.style.width = (sum.avgNose * 10).toFixed(1) + '%';
+        if (vn) vn.textContent = sum.avgNose.toFixed(1) + '/10';
+        var bp = $('bbar_p_' + idx), vp = $('bval_p_' + idx);
+        if (bp) bp.style.width = (sum.avgPalate * 10).toFixed(1) + '%';
+        if (vp) vp.textContent = sum.avgPalate.toFixed(1) + '/10';
+        var bf = $('bbar_f_' + idx), vf = $('bval_f_' + idx);
+        if (bf) bf.style.width = (sum.avgFinish * 10).toFixed(1) + '%';
+        if (vf) vf.textContent = sum.avgFinish.toFixed(1) + '/10';
       }
 
-      /* ---------- Single Delegated Click Handler ---------- */
+      function openCompare(id) {
+        var m = meetings.find(function (x) { return x.id === id; });
+        if (!m) return;
+        $('compareModalTitle').textContent = (m.title || '모임') + ' — 라인업 비교';
+        var bs = (m.bottles || []).slice().sort(function (a, b) { return bottleSummary(b).avg30 - bottleSummary(a).avg30; });
+        var rows = bs.map(function (b, idx) {
+          var s = b.scores || emptyScores(), sum = bottleSummary(b);
+          var fmtM = function (k) {
+            var x = s[k] || { nose: 0, palate: 0, finish: 0 };
+            return clampScore(x.nose) + '/' + clampScore(x.palate) + '/' + clampScore(x.finish) + ' (' + memberTotal(x).toFixed(1) + ')';
+          };
+          return '<tr>' +
+            '<td><strong>' + esc(b.name) + '</strong>' + (idx === 0 ? ' <span style="color:var(--accent-hi); font-size:0.72rem; font-weight:700;">★ Best Dram</span>' : '') + '</td>' +
+            '<td>' + fmtM('seonyong') + '</td>' +
+            '<td>' + fmtM('jaeho') + '</td>' +
+            '<td>' + fmtM('taehwan') + '</td>' +
+            '<td style="font-size:0.76rem; color:var(--text-2);">N ' + sum.avgNose.toFixed(1) + ' · P ' + sum.avgPalate.toFixed(1) + ' · F ' + sum.avgFinish.toFixed(1) + '</td>' +
+            '<td style="color:var(--accent-hi); font-weight:700;">' + sum.avg30.toFixed(1) + '/30</td>' +
+          '</tr>';
+        }).join('');
+        $('compareModalBody').innerHTML =
+          '<div class="table-wrap"><table>' +
+            '<thead><tr><th>위스키</th><th>선용 (N/P/F)</th><th>재호 (N/P/F)</th><th>태환 (N/P/F)</th><th>항목 평균</th><th>총점 평균</th></tr></thead>' +
+            '<tbody>' + (rows || '<tr><td colspan="6">라인업 없음</td></tr>') + '</tbody>' +
+          '</table></div>';
+        $('compareModal').classList.add('open');
+      }
+
+      /* Event Delegation */
       document.addEventListener('click', function (e) {
-        var overlay = e.target.closest('.modal-overlay');
-        if (overlay && e.target === overlay) {
-          overlay.classList.remove('open');
-          return;
-        }
-        var btn = e.target.closest('[data-action]');
+        if (!e.target.closest || !e.target.closest('.search-combo-wrap')) hideSuggestDropdown();
+        var overlay = e.target.closest ? e.target.closest('.modal-overlay') : null;
+        if (overlay && e.target === overlay) { overlay.classList.remove('open'); hideSuggestDropdown(); return; }
+        var btn = e.target.closest ? e.target.closest('[data-action]') : null;
         if (!btn) return;
         var act = btn.getAttribute('data-action');
-        if (btn.tagName === 'BUTTON' || btn.tagName === 'A') {
-          if (btn.type !== 'submit') e.preventDefault();
-        }
         var id = btn.getAttribute('data-id');
 
         switch (act) {
-          case 'switch-tab':
-            switchTab(btn.getAttribute('data-tab'));
+          case 'clear-all-filters':
+            state.selectedMeetingId = '';
+            state.archiveFilter = '';
+            $('archiveFilterInput').value = '';
+            renderAll();
+            break;
+          case 'clear-archive-search':
+            state.archiveFilter = '';
+            $('archiveFilterInput').value = '';
+            renderAll();
+            break;
+          case 'filter-by-meeting':
+            if (id) { state.selectedMeetingId = id; renderAll(); toast('해당 모임으로 필터링했습니다.'); }
             break;
           case 'open-api-modal':
-            $('apiKeyInput').value = getApiKey();
-            setBanner('apiTestBanner', '');
-            renderResetControl('apiResetWrap', 'resetConfirmApi');
-            openModal('apiModal');
+            $('apiKeyInput').value = window.localStorage.getItem(KEYS.API_KEY) || '';
+            $('apiBanner').className = 'banner hidden';
+            $('apiModal').classList.add('open');
             break;
           case 'close-modal':
-            closeModal(btn.getAttribute('data-modal'));
+            var mEl = $(btn.getAttribute('data-modal'));
+            if (mEl) mEl.classList.remove('open');
+            hideSuggestDropdown();
             break;
           case 'api-save':
-            safeWriteStr(KEYS.API_KEY, $('apiKeyInput').value.trim());
+            window.localStorage.setItem(KEYS.API_KEY, $('apiKeyInput').value.trim());
             updateHeader();
-            setBanner('apiTestBanner', 'API 키가 저장되었습니다.', 'ok');
+            $('apiBanner').className = 'banner ok';
+            $('apiBanner').textContent = 'API 키가 저장되었습니다.';
             toast('API 키 저장 완료');
             break;
           case 'api-clear':
-            safeWriteStr(KEYS.API_KEY, '');
+            window.localStorage.removeItem(KEYS.API_KEY);
             $('apiKeyInput').value = '';
             updateHeader();
-            setBanner('apiTestBanner', 'API 키가 삭제되었습니다.', 'warn');
+            $('apiBanner').className = 'banner warn';
+            $('apiBanner').textContent = 'API 키가 삭제되었습니다.';
             break;
           case 'api-test': {
             var k = $('apiKeyInput').value.trim();
-            if (!k) { setBanner('apiTestBanner', '테스트할 API 키를 입력하세요.', 'warn'); break; }
-            safeWriteStr(KEYS.API_KEY, k);
+            if (!k) { $('apiBanner').className = 'banner warn'; $('apiBanner').textContent = 'API 키를 입력하세요.'; break; }
+            window.localStorage.setItem(KEYS.API_KEY, k);
             updateHeader();
-            setBanner('apiTestBanner', '연결 테스트 중...', 'ok');
-            callGemini({ contents: [{ parts: [{ text: 'ping' }] }] }).then(function () {
-              setBanner('apiTestBanner', '200 OK — Gemini API 연결 정상입니다.', 'ok');
+            $('apiBanner').className = 'banner ok';
+            $('apiBanner').textContent = '연결 테스트 중...';
+            discoverAndCallGemini('{"ok":true}').then(function () {
+              $('apiBanner').className = 'banner ok';
+              $('apiBanner').textContent = '연결 성공 (모델: ' + (window.localStorage.getItem(KEYS.API_MODEL) || 'gemini-3.5-flash-lite') + ')';
             }).catch(function (err) {
-              setBanner('apiTestBanner', '연결 실패: ' + err.message, 'err');
+              $('apiBanner').className = 'banner err';
+              $('apiBanner').textContent = '연결 실패: ' + err.message;
             });
             break;
           }
-          case 'reset-ask':
-            state[btn.getAttribute('data-flag')] = true;
-            renderResetControl('cellarResetWrap', 'resetConfirmCellar');
-            renderResetControl('apiResetWrap', 'resetConfirmApi');
-            break;
-          case 'reset-cancel':
-            state[btn.getAttribute('data-flag')] = false;
-            renderResetControl('cellarResetWrap', 'resetConfirmCellar');
-            renderResetControl('apiResetWrap', 'resetConfirmApi');
-            break;
-          case 'reset-confirm':
-            safeClearAll();
-            cellars = [];
-            meetings = [];
-            state.batchRows = [];
-            state.searchResult = null;
-            state.resetConfirmCellar = false;
-            state.resetConfirmApi = false;
-            if ($('apiKeyInput')) $('apiKeyInput').value = '';
-            updateHeader();
-            renderSearchResult();
-            renderBatchTable();
-            renderCellars();
-            renderMeetings();
-            renderResetControl('apiResetWrap', 'resetConfirmApi');
-            toast('모든 데이터가 초기화되었습니다.');
-            break;
-
-          /* Search */
-          case 'preset':
-            applyPreset(btn.getAttribute('data-preset'));
-            break;
-          case 'search-submit':
-            runSearch();
-            break;
-          case 'search-reset':
-            ['sName', 'sDistillery', 'sAge', 'sPrice', 'sNotes'].forEach(function (fid) { $(fid).value = ''; });
-            $('sQty').value = 1;
-            state.searchResult = null;
-            setBanner('searchBanner', '');
-            renderSearchResult();
-            break;
-          case 'search-save': {
-            var nm = $('sName').value.trim() || (state.searchResult && state.searchResult.name);
-            if (!nm) { toast('저장할 위스키명을 입력하세요.', true); break; }
-            var p = parseKrwNumber($('sPrice').value) || (state.searchResult ? getUnitPrice(state.searchResult) : 0);
-            cellars.unshift({
-              id: uid('c'),
-              name: nm,
-              spec: [$('sDistillery').value.trim(), $('sAge').value.trim()].filter(Boolean).join(' / '),
-              qty: Math.max(1, Number($('sQty').value) || 1),
-              status: '미개봉',
-              vault: $('sTargetVault').value || '선용보관함',
-              domesticPriceKrw: p,
-              purchasePrice: p,
-              price: p
-            });
-            safeWriteJson(KEYS.CELLARS, cellars);
-            updateHeader();
-            toast(nm + ' 보관함에 저장했습니다.');
-            break;
-          }
-
-          /* Batch */
-          case 'batch-clear-text':
-            $('batchTextarea').value = '';
-            setBanner('batchBanner', '');
-            break;
-          case 'batch-local-parse': {
-            var rows = parseBatchLocal($('batchTextarea').value);
-            if (!rows.length) { toast('분리할 텍스트를 입력하세요.', true); break; }
-            state.batchRows = state.batchRows.concat(rows);
-            renderBatchTable();
-            setBanner('batchBanner', rows.length + '개 항목을 로컬 파서로 분리했습니다.', 'ok');
-            break;
-          }
-          case 'batch-ai-text':
-            runBatchAiText();
-            break;
-          case 'toggle-photo-batch': {
-            var pb = $('photoBatchBody');
-            var hidden = pb.classList.contains('hidden');
-            pb.classList.toggle('hidden', !hidden);
-            $('btnTogglePhoto').textContent = hidden ? '닫기' : '열기';
-            break;
-          }
-          case 'batch-photo-run':
-            runBatchPhotoVision();
-            break;
-          case 'batch-photo-clear':
-            state.batchPhotos = [];
-            renderBatchPhotoThumbs();
-            setBanner('batchPhotoBanner', '');
-            break;
-          case 'batch-toggle-all': {
-            var allChecked = state.batchRows.length > 0 && state.batchRows.every(function (r) { return r.checked; });
-            state.batchRows.forEach(function (r) { r.checked = !allChecked; });
-            $('batchCheckAll').checked = !allChecked;
-            renderBatchTable();
-            break;
-          }
-          case 'batch-del-selected':
-            state.batchRows = state.batchRows.filter(function (r) { return !r.checked; });
-            renderBatchTable();
-            break;
-          case 'batch-clear-table':
-            state.batchRows = [];
-            renderBatchTable();
-            break;
-          case 'batch-del-row':
-            state.batchRows = state.batchRows.filter(function (r) { return r.id !== id; });
-            renderBatchTable();
-            break;
-          case 'batch-commit': {
-            var sel = state.batchRows.filter(function (r) { return r.checked && r.name.trim(); });
-            if (!sel.length) { toast('등록할 체크 항목이 없습니다.', true); break; }
-            var cnt = commitRowsToCellar(sel);
-            state.batchRows = state.batchRows.filter(function (r) { return !(r.checked && r.name.trim()); });
-            renderBatchTable();
-            toast(cnt + '건을 보관함에 일괄 등록했습니다.');
-            break;
-          }
-
-          /* Cellar */
-          case 'vault-tab':
-            state.vaultTab = btn.getAttribute('data-vault');
-            renderCellars();
-            break;
-          case 'cycle-status': {
-            var sc = cellars.find(function (c) { return c.id === id; });
-            if (sc) {
-              sc.status = STATUS_CYCLE[(STATUS_CYCLE.indexOf(sc.status) + 1) % STATUS_CYCLE.length];
-              safeWriteJson(KEYS.CELLARS, cellars);
-              renderCellars();
+          case 'meeting-new': openMeetingModal(null); break;
+          case 'mm-edit': openMeetingModal(id); break;
+          case 'mm-compare': openCompare(id); break;
+          case 'mm-pick-suggest': {
+            var dd = $('mmSuggestDropdown'), picked = dd && dd._items && dd._items[Number(btn.getAttribute('data-sidx'))];
+            if (picked) {
+              $('mmSearchName').value = picked.name;
+              if (picked.spec) $('mmManualSpec').value = picked.spec;
+              hideSuggestDropdown();
+              setMmSearchBanner(picked.tag + '에서 선택했습니다.', 'ok');
+              renderMmSearchPreview(Object.assign({ sourceLabel: picked.tag }, picked));
             }
             break;
           }
-          case 'qty-inc':
-          case 'qty-dec': {
-            var qc = cellars.find(function (c) { return c.id === id; });
-            if (qc) {
-              var cur = Math.max(1, Number(qc.qty) || 1);
-              qc.qty = act === 'qty-inc' ? cur + 1 : Math.max(1, cur - 1);
-              safeWriteJson(KEYS.CELLARS, cellars);
-              renderCellars();
+          case 'mm-preset': {
+            var hit = REFERENCE_DB.find(function (x) { return x.key === btn.getAttribute('data-preset'); });
+            if (hit) {
+              $('mmSearchName').value = hit.name;
+              $('mmManualSpec').value = hit.spec;
+              hideSuggestDropdown();
+              setMmSearchBanner('프리셋 DB 정보를 불러왔습니다.', 'ok');
+              renderMmSearchPreview(Object.assign({ sourceLabel: '프리셋 / 내장 DB' }, hit));
             }
             break;
           }
-          case 'cdel-ask':
-            state.cellarDelConfirmId = id;
-            renderCellars();
-            break;
-          case 'cdel-cancel':
-            state.cellarDelConfirmId = null;
-            renderCellars();
-            break;
-          case 'cdel-confirm':
-            cellars = cellars.filter(function (c) { return c.id !== id; });
-            state.cellarDelConfirmId = null;
-            safeWriteJson(KEYS.CELLARS, cellars);
-            updateHeader();
-            renderCellars();
-            break;
-          case 'export-json':
-            downloadFile(JSON.stringify(cellars, null, 2), 'andamiro_cellars.json', 'application/json');
-            break;
-          case 'export-csv': {
-            var csv = ['위스키명,스펙,수량,상태,보관함,추정가'];
-            cellars.forEach(function (c) {
-              csv.push([c.name, c.spec, c.qty, c.status, c.vault, getUnitPrice(c)]
-                .map(function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }).join(','));
-            });
-            downloadFile('\uFEFF' + csv.join('\n'), 'andamiro_cellars.csv', 'text/csv;charset=utf-8');
+          case 'mm-search': {
+            var qName = $('mmSearchName').value.trim(), qSpec = $('mmManualSpec').value.trim();
+            if (!qName) { toast('검색할 위스키명을 입력하세요.', true); break; }
+            hideSuggestDropdown();
+            var localHit = lookupReferenceDb(qName);
+            var hasKey = Boolean((window.localStorage.getItem(KEYS.API_KEY) || '').trim());
+            if (!hasKey) {
+              if (localHit) {
+                var shown = Object.assign({}, localHit, qSpec ? { spec: qSpec } : {}, { sourceLabel: '내장 DB' });
+                if (!qSpec) $('mmManualSpec').value = localHit.spec;
+                setMmSearchBanner('내장 레퍼런스 DB에서 조회했습니다.', 'ok');
+                renderMmSearchPreview(shown);
+              } else {
+                setMmSearchBanner('내장 DB에 없는 보틀입니다. API 키를 설정하면 AI 상세 조회가 가능합니다.', 'warn');
+                renderMmSearchPreview({ name: qName, spec: qSpec, desc: '직접 입력된 위스키입니다.', flavor: defaultFlavor(), sourceLabel: '직접 입력' });
+              }
+              break;
+            }
+            var sBtn = $('btnMmSearch'); sBtn.disabled = true; sBtn.textContent = '조회 중...';
+            setMmSearchBanner('Gemini API로 조회 중입니다...', 'ok');
+            discoverAndCallGemini('위스키 정보를 한국어 JSON 객체로만 반환하세요: {"name":"","spec":"","desc":"","flavor":{"sweet":3,"smoky":2,"fruity":3,"spicy":3,"body":3,"finish":3}} 검색어: ' + qName + (qSpec ? ' / ' + qSpec : ''))
+              .then(function (data) {
+                var raw = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] ? data.candidates[0].content.parts[0].text : '';
+                var parsed = JSON.parse(String(raw).replace(/```json/gi, '').replace(/```/g, '').trim());
+                var info = { name: parsed.name || qName, spec: parsed.spec || qSpec, desc: parsed.desc || '', flavor: Object.assign(defaultFlavor(), parsed.flavor || {}), sourceLabel: 'Gemini API 조회' };
+                $('mmSearchName').value = info.name;
+                if (info.spec) $('mmManualSpec').value = info.spec;
+                setMmSearchBanner('Gemini API 조회 완료', 'ok');
+                renderMmSearchPreview(info);
+              })
+              .catch(function (err) {
+                if (localHit) {
+                  setMmSearchBanner('API 오류(' + err.message + ') — 내장 DB로 대체했습니다.', 'warn');
+                  renderMmSearchPreview(Object.assign({ sourceLabel: '내장 DB 폴백' }, localHit));
+                } else {
+                  setMmSearchBanner('API 조회 실패: ' + err.message, 'err');
+                }
+              })
+              .finally(function () { sBtn.disabled = false; sBtn.textContent = 'DB/API 검색'; });
             break;
           }
-
-          /* Meetings */
-          case 'meeting-new':
-            openMeetingModal();
+          case 'mm-add-searched':
+            if (state.searchedWhisky) {
+              addBottleToDraft(state.searchedWhisky);
+              $('mmSearchName').value = ''; $('mmManualSpec').value = '';
+              renderMmSearchPreview(null); setMmSearchBanner('');
+            }
+            break;
+          case 'mm-add-archive':
+            addBottleToDraft({ name: btn.getAttribute('data-name'), spec: btn.getAttribute('data-spec') || '' });
             break;
           case 'mm-add-manual': {
-            var mn = $('mmManualName').value.trim();
-            if (!mn) { toast('위스키명을 입력하세요.', true); break; }
-            state.meetingDraft.bottles.push({
-              cellarId: '',
-              name: mn,
-              vault: $('mmManualVault').value || '선용보관함',
-              score: 85,
-              note: ''
+            var nm = $('mmSearchName').value.trim();
+            if (!nm) { toast('위스키명을 입력하세요.', true); break; }
+            var sp = $('mmManualSpec').value.trim();
+            var dbMatch = lookupReferenceDb(nm);
+            addBottleToDraft({
+              name: nm,
+              spec: sp || (dbMatch && dbMatch.spec) || ''
             });
-            $('mmManualName').value = '';
-            renderMeetingBottles();
+            $('mmSearchName').value = ''; $('mmManualSpec').value = '';
+            hideSuggestDropdown(); renderMmSearchPreview(null); setMmSearchBanner('');
             break;
           }
-          case 'mm-remove-bottle':
-            state.meetingDraft.bottles.splice(Number(btn.getAttribute('data-idx')) || 0, 1);
-            renderMeetingPicker();
-            renderMeetingBottles();
+          case 'mm-rm-bottle':
+            state.draft.bottles.splice(Number(btn.getAttribute('data-idx')) || 0, 1);
+            renderDraftBottles();
             break;
           case 'mm-save':
-            state.meetingDraft.title = $('mmTitle').value.trim() || '제목 없는 모임';
-            state.meetingDraft.date = $('mmDate').value;
-            state.meetingDraft.location = $('mmLocation').value.trim();
-            meetings.unshift(state.meetingDraft);
-            safeWriteJson(KEYS.MEETINGS, meetings);
-            updateHeader();
-            renderMeetings();
-            closeModal('meetingModal');
-            toast('모임 테이스팅 노트를 저장했습니다.');
+            state.draft.title = $('mmTitle').value.trim() || '제목 없는 모임';
+            state.draft.date = $('mmDate').value;
+            state.draft.location = $('mmLocation').value.trim();
+            if (state.editingId) {
+              var idx = meetings.findIndex(function (x) { return x.id === state.editingId; });
+              if (idx !== -1) meetings[idx] = state.draft; else meetings.unshift(state.draft);
+            } else {
+              meetings.unshift(state.draft);
+            }
+            writeJson(KEYS.MEETINGS, meetings);
+            rebuildArchiveFromMeetings();
+            $('meetingModal').classList.remove('open');
+            hideSuggestDropdown();
+            renderAll();
+            toast('모임 노트와 누적 위스키 횟수가 저장되었습니다.');
             break;
-          case 'mdel-ask':
-            state.meetingDelConfirmId = id;
-            renderMeetings();
-            break;
-          case 'mdel-cancel':
-            state.meetingDelConfirmId = null;
-            renderMeetings();
-            break;
+          case 'mdel-ask': state.delMeetingId = id; renderAll(); break;
+          case 'mdel-cancel': state.delMeetingId = null; renderAll(); break;
           case 'mdel-confirm':
-            meetings = meetings.filter(function (m) { return m.id !== id; });
-            state.meetingDelConfirmId = null;
-            safeWriteJson(KEYS.MEETINGS, meetings);
-            updateHeader();
-            renderMeetings();
+            meetings = meetings.filter(function (x) { return x.id !== id; });
+            state.delMeetingId = null;
+            if (state.selectedMeetingId === id) state.selectedMeetingId = '';
+            writeJson(KEYS.MEETINGS, meetings);
+            rebuildArchiveFromMeetings();
+            renderAll();
+            toast('모임 노트가 삭제되었습니다.');
             break;
+          case 'export-json': {
+            var blob = new Blob([JSON.stringify({ meetings: meetings, archive: archiveList }, null, 2)], { type: 'application/json' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a'); a.href = url; a.download = 'andamiro_meetings.json';
+            document.body.appendChild(a); a.click(); document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+            break;
+          }
         }
       });
 
-      /* Delegated Change Events */
       document.addEventListener('change', function (e) {
         var t = e.target;
-        if (t.id === 'batchCheckAll') {
-          state.batchRows.forEach(function (r) { r.checked = t.checked; });
-          renderBatchTable();
-        } else if (t.id === 'batchPhotoInput') {
-          if (t.files && t.files.length) handleBatchPhotoFiles(t.files);
-          t.value = '';
-        } else if (t.id === 'importJsonInput') {
-          var f = t.files && t.files[0];
-          if (f) {
-            var r = new FileReader();
-            r.onload = function (ev) {
-              try {
-                var arr = JSON.parse(ev.target.result);
-                if (!Array.isArray(arr)) throw new Error('배열 형식 아님');
-                var norm = arr.filter(function (x) { return x && x.name; }).map(function (x) {
-                  var p = getUnitPrice(x);
-                  return {
-                    id: uid('c'),
-                    name: String(x.name),
-                    spec: String(x.spec || x.distillery || ''),
-                    qty: Math.max(1, Number(x.qty) || 1),
-                    status: STATUS_CYCLE.indexOf(x.status === '완음' ? '바틀킬' : x.status) !== -1 ? (x.status === '완음' ? '바틀킬' : x.status) : '미개봉',
-                    vault: VAULTS.indexOf(x.vault === '계비바틀' ? '모임바틀' : x.vault) !== -1 ? (x.vault === '계비바틀' ? '모임바틀' : x.vault) : '선용보관함',
-                    domesticPriceKrw: p,
-                    purchasePrice: p,
-                    price: p
-                  };
-                });
-                cellars = norm.concat(cellars);
-                safeWriteJson(KEYS.CELLARS, cellars);
-                updateHeader();
-                renderCellars();
-                toast(norm.length + '건을 복원했습니다.');
-              } catch (err) {
-                toast('JSON 복원 실패: ' + err.message, true);
-              }
-            };
-            r.readAsText(f);
-          }
-          t.value = '';
-        } else if (t.getAttribute('data-bf')) {
-          var tr = t.closest('tr[data-row-id]');
-          var row = tr && state.batchRows.find(function (x) { return x.id === tr.getAttribute('data-row-id'); });
-          if (row) {
-            var bf = t.getAttribute('data-bf');
-            if (bf === 'checked') row.checked = t.checked;
-            else if (bf === 'qty') row.qty = Math.max(1, Number(t.value) || 1);
-            else if (bf === 'estimatedPriceKrw') row.estimatedPriceKrw = parseKrwNumber(t.value);
-            else row[bf] = t.value;
-            updateBatchSummary();
-          }
-        } else if (t.getAttribute('data-action') === 'mm-toggle-cellar' && state.meetingDraft) {
-          var cid = t.getAttribute('data-id');
-          if (t.checked) {
-            var item = cellars.find(function (c) { return c.id === cid; });
-            if (item && !state.meetingDraft.bottles.some(function (b) { return b.cellarId === cid; })) {
-              state.meetingDraft.bottles.push({
-                cellarId: item.id,
-                name: item.name,
-                vault: item.vault,
-                score: 85,
-                note: ''
-              });
+        if (t && t.id === 'importJsonInput' && t.files && t.files[0]) {
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            try {
+              var parsed = JSON.parse(ev.target.result);
+              var importedMeetings = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.meetings) ? parsed.meetings : []);
+              if (!importedMeetings.length) throw new Error('모임 데이터 없음');
+              meetings = importedMeetings.concat(meetings);
+              writeJson(KEYS.MEETINGS, meetings);
+              rebuildArchiveFromMeetings();
+              renderAll();
+              toast(importedMeetings.length + '개 모임 데이터를 복원했습니다.');
+            } catch (err) {
+              toast('JSON 복원 실패: ' + err.message, true);
             }
-          } else {
-            state.meetingDraft.bottles = state.meetingDraft.bottles.filter(function (b) { return b.cellarId !== cid; });
-          }
-          renderMeetingBottles();
+          };
+          reader.readAsText(t.files[0]);
+          t.value = '';
         }
       });
 
-      /* Delegated Input Events (live summary without losing focus) */
       document.addEventListener('input', function (e) {
         var t = e.target;
-        var bf = t.getAttribute('data-bf');
-        if (bf === 'name' || bf === 'spec' || bf === 'qty' || bf === 'estimatedPriceKrw') {
-          var tr = t.closest('tr[data-row-id]');
-          var row = tr && state.batchRows.find(function (x) { return x.id === tr.getAttribute('data-row-id'); });
-          if (row) {
-            if (bf === 'qty') row.qty = Math.max(1, Number(t.value) || 1);
-            else if (bf === 'estimatedPriceKrw') row.estimatedPriceKrw = parseKrwNumber(t.value);
-            else row[bf] = t.value;
-            updateBatchSummary();
-          }
-        } else if (t.getAttribute('data-mb-idx') !== null && state.meetingDraft) {
-          var idx = Number(t.getAttribute('data-mb-idx'));
-          var mf = t.getAttribute('data-mb-field');
-          if (state.meetingDraft.bottles[idx] && mf) {
-            state.meetingDraft.bottles[idx][mf] = t.value;
-          }
+        if (t.id === 'archiveFilterInput') { state.archiveFilter = t.value; renderAll(); return; }
+        if (t.id === 'mmSearchName') { renderSuggestDropdown(true); return; }
+        if (!state.draft || !t.hasAttribute('data-bidx')) return;
+        var idx = Number(t.getAttribute('data-bidx')), b = state.draft.bottles[idx];
+        if (!b) return;
+        if (t.hasAttribute('data-mem')) {
+          var mem = t.getAttribute('data-mem'), part = t.getAttribute('data-part');
+          if (!b.scores) b.scores = emptyScores();
+          b.scores[mem][part] = clampScore(t.value);
+          var mt = $('mtot_' + idx + '_' + mem);
+          if (mt) mt.textContent = memberTotal(b.scores[mem]).toFixed(1) + '/30';
+          updateLiveBottleAverages(idx, b);
+        } else if (t.hasAttribute('data-note')) {
+          b.note = t.value;
         }
       });
 
-      /* Init */
-      updateHeader();
-      renderBatchTable();
-      renderCellars();
-      renderMeetings();
-    });
+      document.addEventListener('focusin', function (e) {
+        if (e.target && e.target.id === 'mmSearchName') renderSuggestDropdown(true);
+      });
+
+      rebuildArchiveFromMeetings();
+      renderAll();
+    })();
   </script>
 </body>
 </html>
